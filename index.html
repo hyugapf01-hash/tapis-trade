@@ -146,22 +146,12 @@
         font-weight: 700; font-size: 13.5px; color: var(--ink-2); min-height: 2.25rem;
       }
       .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.14); }
-      .chip-zona {
-        display: inline-flex; align-items: center; gap: 7px;
-        border: 1.5px dashed var(--line-strong); background: transparent;
-        border-radius: 999px; padding: 0 14px; height: 40px; font-weight: 800; font-size: 13.5px;
-      }
-      .chip-zona[aria-pressed="true"] { background: var(--aman-bg); border: 1.5px solid var(--aman); color: var(--aman); }
       .strip select {
         height: 40px; border-radius: 10px; border: 1px solid var(--line-strong);
         background: var(--surface); padding: 0 10px; font-weight: 600; font-size: 13.5px;
       }
       .strip .spacer { flex: 1; }
       .updated { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-      .zona-note { font-size: 13px; color: var(--ink-2); margin: 10px 2px 0; display: none; }
-      .zona-note.show { display: block; }
-      .zona-note b { color: var(--aman); }
-
       /* ---------- Layout ---------- */
       .layout {
         max-width: 1440px; margin: 0 auto; padding: 12px 16px 40px;
@@ -533,10 +523,6 @@
           <button type="button" id="tabTrending" aria-pressed="true">Trending</button>
           <button type="button" id="tabBaru" aria-pressed="false">Baru Rilis</button>
         </div>
-        <button class="chip-zona" id="zonaBtn" type="button" aria-pressed="false" title="Saring pakai kriteria keamanan ketat">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          Zona Aman
-        </button>
         <select id="sortSel" aria-label="Urutkan daftar">
           <option value="vol">Volume tertinggi</option>
           <option value="score">Skor risiko terbaik</option>
@@ -548,7 +534,6 @@
         <span class="spacer"></span>
         <span class="updated mono" id="updatedAt">Memuat data…</span>
       </div>
-      <p class="zona-note" id="zonaNote"><b>Zona Aman aktif.</b> Hanya koin dengan market cap $5 rb–$30 rb yang lolos verifikasi on-chain yang ditampilkan: holder teratas &lt; 25%, 10 holder teratas ≤ 70%, dan minimal 10 holder. Koin yang datanya belum terverifikasi tidak ditampilkan di mode ini.</p>
     </div>
 
     <section class="launch-wrap" id="launchView" aria-label="Luncurkan koin baru">
@@ -1067,12 +1052,9 @@
     CHAINS.forEach(function (c) { CHAIN_MAP[c.id] = c; });
     function curChain() { return CHAIN_MAP[state.chain]; }
 
-    var ZONA = { mcMin: 5000, mcMax: 30000, top1Max: 25, top10Max: 70, minHolders: 10 };
-
     var state = {
       chain: "solana",
       tab: "trending",           // 'trending' | 'baru' | 'search'
-      zona: false,
       sort: "vol",
       datasets: {},              // chainId -> { trending: pairs|null, baru: pairs|null }
       feedRaw: {},               // 'trending'|'baru' -> daftar mentah DexScreener (semua chain)
@@ -1257,49 +1239,10 @@
     function currentPairs() {
       if (state.tab === "search") return state.searchPairs || [];
       var d = ds();
-      if (state.zona) {
-        var seen = {}, out = [];
-        (d.trending || []).concat(d.baru || []).forEach(function (p) {
-          var k = p.baseToken.address.toLowerCase();
-          if (!seen[k]) { seen[k] = 1; out.push(p); }
-        });
-        return out;
-      }
       return d[state.tab] || [];
-    }
-    function zonaChecks(p) {
-      var mc = p.marketCap || p.fdv || 0;
-      var oc = getOc(p.baseToken.address);
-      var c = [{ name: "Market cap $5 rb – $30 rb", ok: mc >= ZONA.mcMin && mc <= ZONA.mcMax, val: fmtUsd(mc) }];
-      if (!oc || oc.status === "loading") {
-        c.push({ name: "Data holder on-chain", ok: null, val: "memuat…" });
-        return { list: c, pass: false, pending: true };
-      }
-      if (oc.status !== "ok") {
-        c.push({ name: "Data holder on-chain", ok: null, val: "belum bisa dicek" });
-        return { list: c, pass: false, pending: true };
-      }
-      if (oc.source === "goplus" && oc.honeypot) {
-        c.push({ name: "Bukan honeypot", ok: false, val: "HONEYPOT" });
-        return { list: c, pass: false, pending: false };
-      }
-      c.push({ name: "Holder teratas < 25%", ok: oc.top1Pct < ZONA.top1Max, val: idNum(oc.top1Pct, 1) + "%" });
-      c.push({ name: "10 holder teratas ≤ 70%", ok: oc.top10Pct <= ZONA.top10Max, val: idNum(oc.top10Pct, 1) + "%" });
-      var hc = holderCountOf(oc);
-      c.push({ name: "Minimal 10 holder", ok: hc >= ZONA.minHolders, val: hc >= 1000 ? idNum(hc) : String(hc) });
-      var pass = c.every(function (x) { return x.ok === true; });
-      return { list: c, pass: pass, pending: false };
     }
     function visiblePairs() {
       var pairs = currentPairs().slice();
-      if (state.zona) {
-        pairs = pairs.filter(function (p) {
-          var mc = p.marketCap || p.fdv || 0;
-          return mc >= ZONA.mcMin && mc <= ZONA.mcMax;
-        });
-        pairs.forEach(function (p) { ensureOnchain(p.baseToken.address); });
-        pairs = pairs.filter(function (p) { return zonaChecks(p).pass; });
-      }
       var s = state.sort;
       pairs.sort(function (x, y) {
         if (s === "mc") return (y.marketCap || 0) - (x.marketCap || 0);
@@ -1360,15 +1303,12 @@
       var el = $("#tokenList");
       var pairs = visiblePairs();
       var d = ds();
-      if (state.tab !== "search" && !d[state.tab] && !state.zona) { renderSkeleton(); return; }
-      if (state.zona && (!d.trending || !d.baru)) { renderSkeleton(); return; }
+      if (state.tab !== "search" && !d[state.tab]) { renderSkeleton(); return; }
       if (!pairs.length) {
         var title = "Tidak ada koin yang cocok";
         var body = state.tab === "search"
           ? "Pencarian tidak menemukan pair di chain " + curChain().name + " untuk kata kunci itu. Coba nama lain, tempel alamat kontrak (CA) yang lengkap, atau ganti chain di atas."
-          : state.zona
-            ? "Belum ada koin di daftar " + curChain().name + " saat ini yang lolos semua kriteria Zona Aman (market cap $5 rb–$30 rb + holder terverifikasi). Kriteria ini memang ketat — coba lagi beberapa menit lagi, koin baru muncul terus."
-            : "Daftar kosong dari sumber data untuk chain " + curChain().name + ". Coba segarkan sebentar lagi.";
+          : "Daftar kosong dari sumber data untuk chain " + curChain().name + ". Coba segarkan sebentar lagi.";
         el.innerHTML = '<div class="list-msg"><div class="big">' + title + '</div><div>' + body + "</div></div>";
         return;
       }
@@ -1601,7 +1541,6 @@
       var ocOk = oc && oc.status === "ok" ? oc : null;
       var sc = scoreFactors(p, ocOk);
       var lb = scoreLabel(sc.total);
-      var zc = zonaChecks(p);
 
       var links = "";
       if (p.url) links += '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">DexScreener</a>';
@@ -1623,14 +1562,6 @@
           (oc && oc.status === "loading" ? "memuat…" : "belum termasuk") + '</span></div>' +
           '<div class="factor-note">' + (oc && oc.status === "loading" ? "Sedang mengambil data verifikasi…" : "Data verifikasi belum berhasil diambil, jadi skor di atas dihitung tanpa komponen holder & kontrak. Tekan tombol cek ulang di bagian Verifikasi On-Chain.") + "</div></div>";
       }
-
-      var zonaHtml = zc.list.map(function (c) {
-        return "<li>" + checkIcon(c.ok) + esc(c.name) + '<span class="val">' + esc(c.val) + "</span></li>";
-      }).join("");
-      zonaHtml = '<ul class="check-list">' + zonaHtml + "</ul>" +
-        (zc.pass ? '<div style="margin-top:9px;font-weight:800;color:var(--aman)">Koin ini LOLOS Zona Aman.</div>'
-          : zc.pending ? '<div style="margin-top:9px;color:var(--muted);font-weight:600">Menunggu verifikasi on-chain untuk keputusan final.</div>'
-          : '<div style="margin-top:9px;color:var(--ink-2);font-weight:600">Koin ini tidak lolos Zona Aman.</div>');
 
       var theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       var chartSrc = "https://dexscreener.com/" + chain.id + "/" + encodeURIComponent(p.pairAddress) + "?embed=1&theme=" + theme + "&info=0";
@@ -1661,8 +1592,6 @@
         "</div>" +
 
         '<div class="d-sec"><h3>Verifikasi On-Chain</h3>' + onchainHtmlFor(p, oc) + "</div>" +
-
-        '<div class="d-sec"><h3>Checklist Zona Aman</h3>' + zonaHtml + "</div>" +
 
         '<div class="d-sec"><h3>Analisis Dev</h3><div id="devSec"><p class="sub" style="color:var(--muted);font-size:13px">Memuat riwayat dev…</p></div></div>' +
 
@@ -2340,12 +2269,6 @@
     }
     $("#tabTrending").addEventListener("click", function () { setTab("trending"); });
     $("#tabBaru").addEventListener("click", function () { setTab("baru"); });
-    $("#zonaBtn").addEventListener("click", function () {
-      state.zona = !state.zona;
-      this.setAttribute("aria-pressed", state.zona ? "true" : "false");
-      $("#zonaNote").classList.toggle("show", state.zona);
-      renderList();
-    });
     $("#sortSel").addEventListener("change", function () { state.sort = this.value; renderList(); });
     $("#refreshBtn").addEventListener("click", function () {
       if (state.tab === "search") { toast("Mode pencarian tidak disegarkan otomatis — cari ulang untuk data terbaru"); return; }
