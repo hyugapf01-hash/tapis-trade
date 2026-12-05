@@ -555,6 +555,172 @@
         .prog-fill { transition: none; }
         .toggle-btn .track, .toggle-btn .track::after { transition: none; }
       }
+
+      /* ================================================================
+         FOMO layer — premium design polish + new components.
+         Later rules intentionally refine the base system above:
+         one radius scale, soft layered shadows, tabular numerals,
+         a calmer dark mode, entry animations, one-handed mobile nav.
+         ================================================================ */
+      :root {
+        --radius: 16px;
+        --radius-s: 10px;
+        --radius-xs: 8px;
+        --shadow-sm: 0 1px 2px rgba(60, 45, 10, 0.05), 0 4px 14px rgba(60, 45, 10, 0.05);
+        --shadow-md: 0 2px 6px rgba(60, 45, 10, 0.06), 0 14px 34px rgba(60, 45, 10, 0.10);
+        --ease: cubic-bezier(0.22, 0.68, 0.32, 1);
+        --bg: #f7f3ea;
+        --line: #e7dfc9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #100e09;
+          --surface: #1b1811;
+          --surface-2: #232017;
+          --surface-3: #2e2a1c;
+          --line: #322d1e;
+          --line-strong: #4a432c;
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.30);
+          --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 38px rgba(0, 0, 0, 0.45);
+        }
+      }
+      body { font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
+      ::selection { background: var(--accent-soft); }
+
+      /* Header & navigation — cleaner, calmer */
+      .toolbar { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); }
+      .toolbar-in { padding-top: 9px; padding-bottom: 9px; }
+      .brand-name { font-size: 20px; }
+      .view-nav { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+      .view-nav button {
+        border: 0; background: transparent; border-radius: 9px; padding: 0 13px; height: 36px; min-height: 2.25rem;
+        font-weight: 700; font-size: 13.5px; color: var(--ink-2); transition: background 0.15s var(--ease), color 0.15s var(--ease);
+      }
+      .view-nav button:hover { color: var(--ink); }
+      .view-nav button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14); }
+      .btn, .mini-btn, .amt-chip, .chain-chip, .toggle-btn { transition: border-color 0.15s var(--ease), background 0.15s var(--ease), transform 0.12s var(--ease), box-shadow 0.15s var(--ease); }
+      .btn:active, .mini-btn:active, .amt-chip:active, .chain-chip:active { transform: scale(0.97); }
+
+      /* Cards & surfaces — one radius, soft shadow */
+      .list-card, .feat-card, .launch-card { border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+      .feat-card { padding: 20px; }
+      .feat-head h2 { font-size: 24px; letter-spacing: -0.02em; }
+      .feat-head p { font-size: 14.5px; line-height: 1.55; }
+      .trench-card { border-radius: var(--radius); transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease), border-color 0.16s var(--ease); }
+      .trench-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+      .feed-card, .order-row { border-radius: 12px; }
+      .detail .d-sec { border-radius: 0; }
+      .d-price { font-family: "Sora", sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+      .stat .v { font-size: 16.5px; }
+      .stat .k { letter-spacing: 0.05em; }
+
+      /* Token rows — roomier buy cell, two-line quick buy */
+      .thead, .trow { grid-template-columns: minmax(170px, 2.1fr) 1.05fr 0.95fr 0.95fr 0.95fr 128px 104px; }
+      .trow { transition: background 0.15s var(--ease); }
+      .trow .btn-buy {
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+        height: auto; min-height: 40px; padding: 5px 10px; line-height: 1.15; gap: 1px;
+      }
+      .trow .btn-buy .qb-amt { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+      .trow .btn-buy:hover .qb-amt { color: var(--aman); }
+      .c-skor { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+
+      /* Herd Score chip */
+      .herd-chip {
+        display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 7px;
+        font-size: 11px; font-weight: 800; background: var(--surface-2); color: var(--muted); white-space: nowrap;
+      }
+      .herd-chip .hn { font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+      .herd-chip .hdot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+      .herd-mid { background: var(--waspada-bg); color: var(--waspada); }
+      .herd-high { background: var(--aman-bg); color: var(--aman); }
+      .herd-hot { background: var(--accent); color: var(--accent-ink); }
+      .herd-bar { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin: 8px 0 4px; }
+      .herd-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.5s var(--ease); }
+
+      /* Entry animations for live content */
+      @keyframes riseIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes flashBg { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
+      .anim-in { animation: riseIn 0.38s var(--ease) both; }
+      .trench-card.is-new { animation: riseIn 0.45s var(--ease) both; }
+      .snipe-card { animation: riseIn 0.38s var(--ease) both; }
+
+      /* ---------- Live Trade Tape ---------- */
+      .tape-list { display: flex; flex-direction: column; gap: 7px; }
+      .tape-row {
+        display: flex; align-items: center; gap: 11px; flex-wrap: wrap;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 13px; font-size: 13.5px;
+      }
+      .tape-row.fresh { animation: riseIn 0.4s var(--ease) both, flashBg 1.4s var(--ease) both; }
+      .tape-side { font-weight: 900; font-size: 11px; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 7px; flex: none; }
+      .tape-side.buy { background: var(--aman-bg); color: var(--aman); }
+      .tape-side.sell { background: var(--bahaya-bg); color: var(--bahaya); }
+      .tape-side.flow { background: var(--surface-3); color: var(--ink-2); }
+      .tape-main { flex: 1 1 220px; min-width: 0; }
+      .tape-amt { font-family: "IBM Plex Mono", monospace; font-weight: 600; text-align: right; }
+      .tape-meta { font-size: 12px; color: var(--muted); }
+      .chain-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--ink-2); background: var(--surface-3); border-radius: 999px; padding: 1px 8px 1px 6px; }
+      .chain-tag .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+      .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--aman); margin-right: 6px; animation: pulse 1.6s ease-in-out infinite; vertical-align: 1px; }
+
+      /* ---------- Exit ladder ---------- */
+      .ladder-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+      .ladder-row .tin { display: inline-flex; align-items: center; gap: 5px; }
+      .ladder-row input { width: 74px; height: 38px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); padding: 0 9px; font-weight: 700; }
+      .ladder-row .lx { font-weight: 800; color: var(--muted); }
+      .ladder-x { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 8px; width: 32px; height: 32px; min-height: 2rem; font-weight: 800; color: var(--bahaya); }
+
+      /* ---------- Rules ---------- */
+      .rule-row { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 9px; font-size: 13.5px; }
+      .rule-row .grow { flex: 1 1 230px; min-width: 0; }
+      .rule-badge { display: inline-flex; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; }
+      .rule-badge.tab { background: var(--aman-bg); color: var(--aman); }
+      .rule-badge.server { background: var(--waspada-bg); color: var(--waspada); }
+      .rule-badge.off { background: var(--surface-3); color: var(--muted); }
+      .rule-form { display: flex; gap: 9px; flex-wrap: wrap; align-items: flex-end; margin-top: 12px; }
+      .rule-form .fld { display: flex; flex-direction: column; gap: 5px; }
+      .rule-form label { font-size: 12px; font-weight: 800; color: var(--ink-2); }
+      .rule-form input, .rule-form select { height: 40px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); padding: 0 10px; font-weight: 600; }
+
+      /* ---------- Unified portfolio ---------- */
+      .pf-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+      .pf-stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+      .pf-stat .k { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+      .pf-stat .v { font-family: "Sora", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -0.015em; margin-top: 3px; }
+      .pf-stat .s { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+      /* ---------- Thesis in social feed ---------- */
+      .thesis-box { flex: 1 1 100%; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 9px 12px; font-size: 13px; }
+      .thesis-box .th-t { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+      .thesis-box textarea { width: 100%; min-height: 58px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: 8px 10px; font: inherit; font-size: 13.5px; resize: vertical; }
+
+      /* ---------- Mobile bottom navigation (one-handed) ---------- */
+      .mobile-nav { display: none; }
+      @media (max-width: 860px) {
+        body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+        .mobile-nav {
+          display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+          background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px);
+          border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        }
+        .mobile-nav button {
+          flex: 1 1 0; border: 0; background: transparent; border-radius: 10px; min-height: 52px;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+          font-size: 10px; font-weight: 700; color: var(--muted); padding: 4px 1px;
+        }
+        .mobile-nav button svg { width: 20px; height: 20px; }
+        .mobile-nav button[aria-pressed="true"] { color: var(--accent-strong); background: var(--accent-soft); }
+        .view-nav { display: none; }
+        .d-price { font-size: 29px; }
+        .feat-card { padding: 16px; }
+        .tape-amt { text-align: left; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-in, .trench-card.is-new, .snipe-card, .tape-row.fresh { animation: none; }
+        .trench-card:hover { transform: none; }
+        .btn:active, .mini-btn:active, .amt-chip:active, .chain-chip:active { transform: none; }
+        .herd-fill { transition: none; }
+      }
     </style>
   </head>
   <body>
@@ -573,6 +739,7 @@
           <button type="button" id="navLaunch" aria-pressed="false">Launch Token</button>
           <button type="button" id="navDompet" aria-pressed="false">Wallet Tracker</button>
           <button type="button" id="navSosial" aria-pressed="false">Social Feed</button>
+          <button type="button" id="navTape" aria-pressed="false">Live Tape</button>
           <button type="button" id="navPosisi" aria-pressed="false">Positions &amp; Orders</button>
         </div>
         <div class="search-wrap">
@@ -926,8 +1093,8 @@
 
       <div id="wpaneBoard" style="display:none">
         <div class="feat-card">
-          <h3>This session leaderboard</h3>
-          <p class="sub">No free public API provides a per-chain trader leaderboard that can be verified from a browser. So this board only ranks wallets you already analyzed or followed in Tapis this session, using their own on-chain analysis numbers — no fabricated data.</p>
+          <h3>Leaderboard — ranked by followers results</h3>
+          <p class="sub">FOMO-style: traders are ranked by <b>the PnL their shared trades generated for the people watching them</b> — the live result of every buy that appeared in your Social Feed from that wallet — not just by their own wallet PnL. The board covers wallets you follow or analyzed in Tapis this session; no free public API provides a verifiable global trader leaderboard from a browser, so nothing here is fabricated or imported.</p>
           <div id="boardResult"></div>
         </div>
       </div>
@@ -936,7 +1103,7 @@
     <section class="feat-wrap" id="socialView" aria-label="Social feed of followed wallets">
       <div class="feat-head">
         <h2>Social Feed</h2>
-        <p>Latest trade activity from wallets you follow — entries, position sizes, and live PnL — shown read-only with a button to open the token in Market if you want to evaluate &amp; trade it yourself. The feed is assembled by polling those wallets on-chain transactions.</p>
+        <p>Latest trade activity from wallets you follow — entry price, position size, live PnL, and a <b>thesis / note</b> field on every trade where you write down why the move matters — shown read-only with a button to open the token in Market if you want to evaluate &amp; trade it yourself. The feed is assembled by polling those wallets on-chain transactions.</p>
       </div>
       <div class="feat-card">
         <h3>Follow &amp; Activity Alerts</h3>
@@ -957,12 +1124,32 @@
       </div>
     </section>
 
+    <section class="feat-wrap" id="tapeView" aria-label="Live trade tape across all chains">
+      <div class="feat-head">
+        <h2><span class="live-dot" aria-hidden="true"></span>Live Trade Tape</h2>
+        <p>Trades streaming in from all 11 chains while Tapis is open — buys and sells with the wallet, token, size, and price wherever the chain data exposes them.</p>
+      </div>
+      <div class="feat-card">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <h3 style="margin:0">Streaming trades</h3>
+          <span class="spacer" style="flex:1"></span>
+          <span class="updated mono" id="tapeStatus">Warming up the streams…</span>
+        </div>
+        <div class="tape-list" id="tapeList" style="margin-top:12px"><p class="sub">Collecting the first trades — wallet-level trades come from Solana pool transactions and the wallets you follow; pool-level trades come from GeckoTerminal on the chains it covers; Robinhood &amp; Elysium show estimated buy/sell flow from DexScreener (no public wallet-level trade feed exists for them from a browser).</p></div>
+        <div class="honest" style="margin-top:12px"><b>Honest about the stream:</b> the tape only flows <b>while this tab is open</b> — Tapis has no server watching the chains 24/7 for this page. Entries are labelled by source so you can tell a real wallet trade from an aggregate flow estimate.</div>
+      </div>
+    </section>
+
     <section class="feat-wrap" id="positionsView" aria-label="Positions, trade history, orders, and alerts">
       <div class="feat-head">
         <h2>Positions &amp; Orders</h2>
-        <p>The positions and history below are recorded from trades <b>you executed yourself through Tapis in this browser session</b>, complete with a Share PnL button to create an image/video card. Limit orders, TP/SL, trailing, and price alerts are monitored from the browser while Tapis is open.</p>
+        <p>One unified portfolio across all 11 chains, recorded from trades <b>you executed yourself through Tapis in this browser session</b>, complete with a Share PnL button to create an image/video card. Limit orders, TP/SL, exit ladders, price alerts, and your own rules are monitored from the browser while Tapis is open.</p>
       </div>
-      <div class="honest"><b>Why this session only?</b> Tapis stores no one data — there is no server and no permanent browser storage. Closing the tab means this session position/history/order records are gone; your real token balances stay safe in your wallet and can be viewed again from on-chain data.</div>
+      <div class="honest"><b>Why this session only?</b> This page keeps its records in this tab only. Closing the tab means this session position/history/order records are gone; your real token balances stay safe in your wallet and can be viewed again from on-chain data.</div>
+      <div class="feat-card">
+        <h3>Unified Portfolio — All Chains</h3>
+        <div id="portfolioSummary"><p class="sub">No positions from this session yet. Buy a token on any chain from the Trading panel in Market — it lands here, combined with every other chain.</p></div>
+      </div>
       <div class="feat-card">
         <h3>Open positions</h3>
         <div id="openPosList"><p class="sub">No positions from this session yet. Buy a token from the Trading panel in Market — the position is recorded here.</p></div>
@@ -972,14 +1159,47 @@
         <div id="tradeHistList"><p class="sub">No trades executed through Tapis in this session yet.</p></div>
       </div>
       <div class="feat-card">
-        <h3>Active orders (limit / TP / SL / trailing)</h3>
+        <h3>Active orders (limit / TP / SL / trailing / exit ladders)</h3>
         <div id="orderList"><p class="sub">No orders yet. Set them from the Trading panel on the token detail page — orders are checked every ±20 seconds while Tapis is open, and execution still needs your wallet signature.</p></div>
       </div>
       <div class="feat-card">
         <h3>Active price alerts</h3>
         <div id="alertList"><p class="sub">No alerts yet. Set them from the token detail page — you will get a browser notification + an on-page marker when the target is hit.</p></div>
       </div>
+      <div class="feat-card">
+        <h3>Rules &amp; Workflows</h3>
+        <p class="sub">Your own automation, built by you. A rule that fires <b>prepares the trade and still asks for your wallet signature</b> — nothing ever executes silently, and Tapis never trades on another wallet behalf. Rules run from this browser while the tab is open; flipping a rule to 24/7 shows exactly what that takes.</p>
+        <div class="rule-form">
+          <div class="fld"><label for="ruleType">Rule</label>
+            <select id="ruleType">
+              <option value="devsell">Sell when the dev sells</option>
+              <option value="migration">Alert when a token migrates</option>
+              <option value="followbuy">Buy when a followed wallet buys a new token</option>
+            </select>
+          </div>
+          <div class="fld" id="ruleCaWrap"><label for="ruleCa">Token CA (dev-sell rule)</label><input id="ruleCa" type="text" placeholder="Paste the token contract address…" style="width:250px" autocomplete="off" spellcheck="false" /></div>
+          <div class="fld" id="ruleWalletWrap" style="display:none"><label for="ruleWallet">Followed wallet</label><select id="ruleWallet" style="min-width:190px"></select></div>
+          <div class="fld" id="ruleAmtWrap" style="display:none"><label for="ruleAmt">Buy amount (native)</label><input id="ruleAmt" type="text" inputmode="decimal" value="0.1" style="width:110px" /></div>
+          <div class="fld" id="rulePctWrap"><label for="rulePct">Sell size (% of position)</label><input id="rulePct" type="text" inputmode="decimal" value="100" style="width:110px" /></div>
+          <div class="fld" id="ruleScopeWrap" style="display:none"><label for="ruleScope">Migration scope</label>
+            <select id="ruleScope"><option value="held">Only tokens I hold</option><option value="any">Any token</option></select>
+          </div>
+          <button class="btn btn-accent" type="button" id="ruleAddBtn" style="height:40px">Create Rule</button>
+        </div>
+        <div id="ruleList"><p class="sub" style="margin-top:12px">No rules yet. Examples: sell a pump.fun position the moment its dev dumps, get alerted the second a token you hold migrates, or have a buy prepared when a wallet you follow apes into something new.</p></div>
+        <div class="honest" style="margin-top:12px"><b>About 24/7:</b> a browser tab cannot watch the chain while it is closed. Rules marked <b>24/7</b> need the <b>Tapis server</b> — the watcher server is built, but its hookup to this page is still in progress, so for now a 24/7 rule honestly runs <b>only while this tab is open</b>, exactly like the others.</div>
+      </div>
     </section>
+
+    <nav class="mobile-nav" aria-label="Primary views">
+      <button type="button" data-mnav="pasar" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg>Market</button>
+      <button type="button" data-mnav="trenches" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Trenches</button>
+      <button type="button" data-mnav="tape" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Tape</button>
+      <button type="button" data-mnav="dompet" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>Wallets</button>
+      <button type="button" data-mnav="sosial" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M15.5 3.1a4 4 0 0 1 0 7.8"/></svg>Social</button>
+      <button type="button" data-mnav="posisi" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Positions</button>
+      <button type="button" data-mnav="launch" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.9.7-2.2 0-3s-2.1-.8-3 0Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.7 12.7 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-5c1.6-2.3 5-3 5-3"/><path d="M12 15v5s3-.6 5-2c2.3-1.6 3-5 3-5"/></svg>Launch</button>
+    </nav>
 
     <div class="profile-backdrop" id="profileBackdrop"></div>
     <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-label="Profile and settings menu">
@@ -1345,7 +1565,7 @@
       evmMeta: {},               // "chain:addr" -> { decimals }
       wallet: { provider: null, pubkey: null, solBal: null, tokenBal: {} },
       evmWallet: { address: null, nativeBal: null, tokenBal: {} },
-      trade: { side: "buy", amount: "", sellPct: 100, slippage: 100, quote: null, busy: false, tpPct: null, slPct: null, trailOn: false, trailPct: 10, tpslPct: 100 },
+      trade: { side: "buy", amount: "", sellPct: 100, slippage: 100, quote: null, busy: false, tpPct: null, slPct: null, trailOn: false, trailPct: 10, tpslPct: 100, ladderRungs: [{ pct: 25, mult: 2 }, { pct: 25, mult: 3 }, { pct: 50, mult: 5 }], ladderArm: false },
       launch: { devBuy: 0.1, slippage: 10, imgFile: null, busy: false, lastMint: null },
       evLaunch: { pool: true, busy: false, lastToken: null },
       settings: { prioFee: "normal", antiMev: false, slippageBps: 100, quickSol: [0.1, 0.25, 0.5, 1], quickEvm: [0.05, 0.1, 0.25, 0.5], tpPct: 50, slPct: 20 },
@@ -1368,6 +1588,13 @@
       feed: [],              // aktivitas wallet follow: {id, wallet, chain, side, mint, symbol, amountNative, priceUsd, time, sig}
       analyses: {},          // hasil analisis wallet (untuk leaderboard sesi)
       nativeUsd: {},         // chainId -> harga USD koin native (cache)
+      tape: [],              // Live Trade Tape: {id, chain, side, symbol, mint, wallet, amountTxt, usd, priceUsd, time, source}
+      tapeSnap: {},          // snapshot aliran agregat per pair (chain:pairAddr -> {b, s, v}) untuk Robinhood & Elysium
+      tapeSolSig: {},        // pairAddress -> signature terakhir yang sudah masuk tape (Solana)
+      tapeSeenIds: {},       // id entri tape yang sudah dirender (untuk animasi entri baru saja)
+      rules: [],             // aturan user: {id, type, enabled, h24, ca, symbol, chain, sellPct, wallet, amount, scope, fired}
+      feedEditId: null,      // id entri feed yang thesis-nya sedang diedit
+      followSeenMints: {},   // "wallet|chain|mint" -> true, deteksi "token baru" untuk rule follow-buy
       pnlStudio: { data: null, bg: { type: "preset", idx: 0 }, img: null, icon: null }
     };
     /* ================= Pengaturan Profil persisten (localStorage browser ini) ================= */
@@ -1643,6 +1870,52 @@
       return scoreFactors(p, verifyUsable(oc)).total;
     }
 
+    /* ================= Herd Score =================
+       Seberapa ramai wallet masuk ke token ini secara bersamaan. DexScreener tidak
+       mempublikasikan jumlah wallet unik per token, jadi skor ini adalah ESTIMASI
+       berbasis aliran dari data DexScreener yang sama: jumlah beli 1 jam (kerumunan),
+       dominasi beli vs jual (arah kawanan), dan akselerasi beli 5 menit vs rata-rata
+       1 jam (lonjakan). Di halaman detail komponennya ditampilkan terbuka. */
+    function herdData(p) {
+      var tx = (p && p.txns) || {};
+      var h1 = tx.h1 || {}, m5 = tx.m5 || {}, h24 = tx.h24 || {};
+      var b1 = h1.buys || 0, s1 = h1.sells || 0;
+      if (!b1 && !s1) { b1 = Math.round((h24.buys || 0) / 24); s1 = Math.round((h24.sells || 0) / 24); }
+      var b5 = m5.buys || 0;
+      var crowd = Math.min(1, b1 / 300) * 55;
+      var share = (b1 + s1) > 0 ? b1 / (b1 + s1) : 0;
+      var dominance = share * 25;
+      var baseRate = b1 / 12; /* beli per 5 menit rata-rata dalam 1 jam terakhir */
+      var accel = baseRate > 0 ? Math.min(1, Math.max(0, (b5 - baseRate) / (baseRate * 3))) : (b5 > 0 ? 0.5 : 0);
+      var score = Math.round(Math.min(100, crowd + dominance + accel * 20));
+      return { score: score, buys1h: b1, sells1h: s1, buys5m: b5, share: Math.round(share * 100), hasData: (b1 + s1) > 0 || b5 > 0 };
+    }
+    function herdLabel(score) {
+      if (score >= 75) return { txt: " stampede", cls: "herd-hot" };
+      if (score >= 50) return { txt: " crowded", cls: "herd-high" };
+      if (score >= 28) return { txt: " gathering", cls: "herd-mid" };
+      return { txt: " quiet", cls: "" };
+    }
+    function herdChip(p) {
+      var h = herdData(p);
+      if (!h.hasData) return '<span class="herd-chip"><span class="hdot"></span>Herd —</span>';
+      var lb = herdLabel(h.score);
+      return '<span class="herd-chip ' + lb.cls + '" title="Herd Score — crowding estimate from buy flow: ' + h.buys1h + ' buys vs ' + h.sells1h + ' sells in 1h, ' + h.buys5m + ' buys in 5m"><span class="hdot"></span>Herd <span class="hn">' + h.score + "</span>" + lb.txt + "</span>";
+    }
+    function herdSectionHtml(p) {
+      var h = herdData(p);
+      if (!h.hasData) return '<p class="sub" style="font-size:13px;color:var(--muted)">No transaction flow read for this token yet, so no Herd Score can be estimated.</p>';
+      var lb = herdLabel(h.score);
+      return '<div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:Sora,sans-serif;font-size:30px;font-weight:800;letter-spacing:-0.02em">' + h.score + '</span><span class="herd-chip ' + lb.cls + '"><span class="hdot"></span>' + lb.txt.trim() + '</span></div>' +
+        '<div class="herd-bar"><div class="herd-fill" style="width:' + h.score + '%"></div></div>' +
+        '<div class="stat-grid" style="margin-top:10px">' +
+        '<div class="stat"><div class="k">Buys (1h)</div><div class="v">' + idNum(h.buys1h) + '</div></div>' +
+        '<div class="stat"><div class="k">Sells (1h)</div><div class="v">' + idNum(h.sells1h) + '</div></div>' +
+        '<div class="stat"><div class="k">Buy share (1h)</div><div class="v">' + h.share + '%</div></div>' +
+        '<div class="stat"><div class="k">Buys (5m)</div><div class="v">' + idNum(h.buys5m) + '</div></div></div>' +
+        '<p class="sub" style="font-size:12.5px;color:var(--muted);margin-top:10px">The Herd Score estimates how crowded a token is right now — how much buying is piling in at the same time — from DexScreener flow data (buy counts, buy share, and 5-minute acceleration). DexScreener does not publish distinct-wallet counts per token, so this is a flow-based estimate of crowding, not a wallet census. A stampede means many buyers at once; it says nothing about whether the token is safe — check the Risk Score for that.</p>';
+    }
+
     /* ================= Render daftar ================= */
     function iconHtml(p, big) {
       var sym = (p.baseToken.symbol || "?").slice(0, 2).toUpperCase();
@@ -1663,18 +1936,35 @@
       var b = p.baseToken, pc = p.priceChange || {};
       var chg = pc.h24 || 0;
       var sel = state.selectedAddr === b.address ? " selected" : "";
+      var herd = herdData(p);
       var sub = fmtPrice(p.priceUsd) + ' · <span class="' + (chg >= 0 ? "up" : "down") + '">' + fmtPct(chg) + " 24h</span>" +
-        " · MC " + fmtUsd(p.marketCap || p.fdv) + " · Liq " + fmtUsd(p.liquidity && p.liquidity.usd) + " · " + timeAgo(p.pairCreatedAt);
+        " · MC " + fmtUsd(p.marketCap || p.fdv) + " · Liq " + fmtUsd(p.liquidity && p.liquidity.usd) + " · Herd " + (herd.hasData ? herd.score : "—") + " · " + timeAgo(p.pairCreatedAt);
+      var chain = curChain();
+      var qbAmt = chain.type === "solana" ? state.settings.quickSol[0] : state.settings.quickEvm[0];
       return '<button type="button" class="trow' + sel + '" data-mint="' + esc(b.address) + '" aria-label="View details of ' + esc(b.name) + '">' +
         '<span class="c-tok tok">' + iconHtml(p) + '<span style="min-width:0"><span class="tok-name">' + esc(b.name) + '</span><br><span class="tok-sub">$' + esc(b.symbol) + " · " + timeAgo(p.pairCreatedAt) + " · " + esc(p.dexId || "") + "</span></span></span>" +
         '<span class="c-harga r"><span class="cell-main mono">' + fmtPrice(p.priceUsd) + '</span><br><span class="cell-sub ' + (chg >= 0 ? "up" : "down") + '">' + fmtPct(chg) + "</span></span>" +
         '<span class="c-mc r cell-main mono">' + fmtUsd(p.marketCap || p.fdv) + "</span>" +
         '<span class="c-liq r cell-main mono">' + fmtUsd(p.liquidity && p.liquidity.usd) + "</span>" +
         '<span class="c-vol r cell-main mono">' + fmtUsd(p.volume && p.volume.h24) + "</span>" +
-        '<span class="c-skor">' + scorePill(p) + "</span>" +
-        '<span class="c-beli"><span class="btn-buy" data-buy="' + esc(b.address) + '" role="button" tabindex="0">Buy</span></span>' +
+        '<span class="c-skor">' + scorePill(p) + herdChip(p) + "</span>" +
+        '<span class="c-beli"><span class="btn-buy" data-buy="' + esc(b.address) + '" role="button" tabindex="0" title="One-click buy with your Profile quick-buy preset">Buy<span class="qb-amt">' + idNum(qbAmt, 3) + " " + esc(chain.native) + "</span></span></span>" +
         '<span class="c-sub mono">' + sub + "</span>" +
         "</button>";
+    }
+    /* Beli satu tap dari daftar Market: jumlah dari preset Quick Buy di Profil,
+       dieksekusi lewat jalur trade yang sama (user tetap tanda tangan di wallet). */
+    function quickBuyMarket(addr) {
+      var p = findPair(addr);
+      if (!p) { openDetail(addr, true); return; }
+      openDetail(addr, true);
+      var chain = curChain();
+      var amt = chain.type === "solana" ? state.settings.quickSol[0] : state.settings.quickEvm[0];
+      state.trade.side = "buy";
+      state.trade.amount = String(amt);
+      renderDetail(false);
+      if (!walletConnected()) { toast("Connect your wallet to finish this one-click buy — the amount (" + idNum(amt, 3) + " " + chain.native + ") is already filled in from your Profile preset."); return; }
+      runTrade(p);
     }
     function renderSkeleton() {
       var html = "";
@@ -2730,6 +3020,8 @@
           factorsHtml +
         "</div>" +
 
+        '<div class="d-sec"><h3>Herd Score — How Crowded Is It?</h3>' + herdSectionHtml(p) + "</div>" +
+
         '<div class="d-sec"><h3>On-Chain Verification</h3>' + onchainHtmlFor(p, oc) + "</div>" +
 
         '<div class="d-sec"><h3>Bubble Maps — Holder Distribution</h3>' + bubbleSectionHtml(p, oc) + "</div>" +
@@ -3013,6 +3305,28 @@
         '<div class="set-row"><button type="button" class="mini-btn" id="tpslBtn">Set TP/SL from Current Price</button>' +
         '<span class="sub" style="font-size:12px;color:var(--muted)">Clear TP or SL (set 0) if you only want one of them. Active orders can be viewed &amp; cancelled in the Positions &amp; Orders tab.</span></div>' +
         "</div>";
+      var ladderTotal = t.ladderRungs.reduce(function (s, r) { return s + (r.pct || 0); }, 0);
+      var ladderRows = t.ladderRungs.map(function (r, i) {
+        return '<div class="ladder-row"><span class="lbl">Rung ' + (i + 1) + '</span>' +
+          '<span class="tin"><span class="lbl">Sell</span><input type="text" data-lad-pct="' + i + '" inputmode="decimal" value="' + esc(String(r.pct)) + '" aria-label="Ladder rung ' + (i + 1) + ' sell percent of position" /><span class="unit">%</span></span>' +
+          '<span class="lx">at</span>' +
+          '<span class="tin"><input type="text" data-lad-mult="' + i + '" inputmode="decimal" value="' + esc(String(r.mult)) + '" aria-label="Ladder rung ' + (i + 1) + ' price multiple" /><span class="unit">× entry</span></span>' +
+          '<span class="sub mono" style="font-size:12px;color:var(--muted)">= ' + fmtPrice((parseFloat(p.priceUsd) || 0) * (r.mult || 0)) + '</span>' +
+          (t.ladderRungs.length > 1 ? '<button type="button" class="ladder-x" data-lad-del="' + i + '" aria-label="Remove ladder rung ' + (i + 1) + '">×</button>' : "") +
+          "</div>";
+      }).join("");
+      var ladderHtml =
+        '<div style="margin-top:16px;border-top:1px dashed var(--line-strong);padding-top:13px">' +
+        '<div style="font-weight:800;font-size:13.5px;margin-bottom:4px">Exit Ladder — Sell in Steps</div>' +
+        '<div style="font-size:12.5px;color:var(--ink-2)">Sell your position in stages as the price multiplies — e.g. 25% at 2×, 25% at 3×, the rest at 5×. Multiples are counted from your average entry if you already hold the token, otherwise from the current price (' + fmtPrice(p.priceUsd) + '). Each rung is watched like a TP order every ±20 seconds <b>while this tab is open</b>, sells that percent of your <b>original</b> position size, and still needs your wallet signature when it fires.</div>' +
+        ladderRows +
+        '<div class="set-row" style="margin-top:10px"><button type="button" class="mini-btn" id="ladAddBtn">+ Add rung</button>' +
+        '<span class="sub" style="font-size:12px;color:var(--muted)">Total: ' + idNum(ladderTotal, 0) + '% of position' + (ladderTotal > 100 ? ' — over 100%: later rungs sell whatever is left' : "") + '</span></div>' +
+        '<div class="set-row"><button type="button" class="toggle-btn" id="ladArmBtn" aria-pressed="' + t.ladderArm + '"><span class="track"></span>Place this ladder right after my next buy</button>' +
+        '<span class="sub" style="font-size:12px;color:var(--muted)">Arm it, then buy — the ladder is placed automatically on the filled amount at your entry price.</span></div>' +
+        '<div class="set-row"><button type="button" class="mini-btn" id="ladPlaceBtn">Place Exit Ladder Now</button>' +
+        '<span class="sub" style="font-size:12px;color:var(--muted)">Places the rungs against the token balance you hold right now.</span></div>' +
+        "</div>";
       var ordersHtml =
         '<div style="margin-top:16px;border-top:1px dashed var(--line-strong);padding-top:13px">' +
         '<div style="font-weight:800;font-size:13.5px;margin-bottom:4px">Advanced Orders &amp; Price Alerts</div>' +
@@ -3047,6 +3361,7 @@
         mainBtn +
         '<div class="trade-status" id="tradeStatus"></div>' +
         tpslHtml +
+        ladderHtml +
         ordersHtml +
         '<p class="trade-note">' + note + "</p>" +
         "</div>";
@@ -3061,6 +3376,13 @@
       var t = state.trade;
       t.busy = false;
       recordTrade(p, txUrl);
+      /* Exit Ladder yang di-arm sebelum beli: pasang otomatis pada jumlah yang baru terisi. */
+      if (t.ladderArm && t.side === "buy") {
+        t.ladderArm = false;
+        var lastRec = null;
+        state.trades.forEach(function (tr) { if (tr.addr === p.baseToken.address && tr.side === "buy") lastRec = tr; });
+        if (lastRec && lastRec.tokenAmt > 0) createLadder(p, lastRec.tokenAmt);
+      }
       var st = $("#tradeStatus");
       if (st) {
         st.className = "trade-status show ok";
@@ -3416,6 +3738,42 @@
       });
       var tb = $("#tpslBtn");
       if (tb) tb.addEventListener("click", function () { createTpSlOrders(p); });
+      /* Kontrol Exit Ladder: rung tersimpan di state.trade.ladderRungs */
+      document.querySelectorAll("[data-lad-pct]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          var v = parseFloat(String(el.value).replace(",", "."));
+          var i = parseInt(el.getAttribute("data-lad-pct"), 10);
+          if (!isNaN(v) && v > 0 && v <= 100) state.trade.ladderRungs[i].pct = v;
+        });
+      });
+      document.querySelectorAll("[data-lad-mult]").forEach(function (el) {
+        el.addEventListener("change", function () {
+          var v = parseFloat(String(el.value).replace(",", "."));
+          var i = parseInt(el.getAttribute("data-lad-mult"), 10);
+          if (!isNaN(v) && v > 1 && v <= 1000) state.trade.ladderRungs[i].mult = v;
+        });
+      });
+      document.querySelectorAll("[data-lad-del]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          state.trade.ladderRungs.splice(parseInt(el.getAttribute("data-lad-del"), 10), 1);
+          renderDetail(false);
+        });
+      });
+      var ladAdd = $("#ladAddBtn");
+      if (ladAdd) ladAdd.addEventListener("click", function () {
+        if (state.trade.ladderRungs.length >= 6) { toast("Maximum 6 ladder rungs."); return; }
+        var last = state.trade.ladderRungs[state.trade.ladderRungs.length - 1];
+        state.trade.ladderRungs.push({ pct: 25, mult: (last ? last.mult : 2) + 1 });
+        renderDetail(false);
+      });
+      var ladArm = $("#ladArmBtn");
+      if (ladArm) ladArm.addEventListener("click", function () {
+        state.trade.ladderArm = !state.trade.ladderArm;
+        ladArm.setAttribute("aria-pressed", String(state.trade.ladderArm));
+        toast(state.trade.ladderArm ? "Exit ladder armed — it will be placed on your next filled buy of this token." : "Exit ladder disarmed.");
+      });
+      var ladPlace = $("#ladPlaceBtn");
+      if (ladPlace) ladPlace.addEventListener("click", function () { createLadder(p, null); });
       var ob = $("#ordBtn");
       if (ob) ob.addEventListener("click", function () { createOrderFromPanel(p); });
       var ab = $("#alertBtn");
@@ -3488,7 +3846,7 @@
     $("#tokenList").addEventListener("click", function (e) {
       var buyEl = e.target.closest ? e.target.closest("[data-buy]") : null;
       var row = e.target.closest ? e.target.closest(".trow") : null;
-      if (buyEl) { e.stopPropagation(); openDetail(buyEl.getAttribute("data-buy"), true); return; }
+      if (buyEl) { e.stopPropagation(); quickBuyMarket(buyEl.getAttribute("data-buy")); return; }
       if (row) openDetail(row.getAttribute("data-mint"), false);
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDetail(); });
@@ -3559,8 +3917,8 @@
       if (html) el.innerHTML = msg; else el.textContent = msg || "";
       el.className = "launch-status" + (msg ? " show " + (kind || "info") : "");
     }
-    var VIEW_IDS = { pasar: null, trenches: "trenchesView", launch: "launchView", dompet: "walletView", sosial: "socialView", posisi: "positionsView" };
-    var NAV_IDS = { pasar: "navPasar", trenches: "navTrenches", launch: "navLaunch", dompet: "navDompet", sosial: "navSosial", posisi: "navPosisi" };
+    var VIEW_IDS = { pasar: null, trenches: "trenchesView", launch: "launchView", dompet: "walletView", sosial: "socialView", tape: "tapeView", posisi: "positionsView" };
+    var NAV_IDS = { pasar: "navPasar", trenches: "navTrenches", launch: "navLaunch", dompet: "navDompet", sosial: "navSosial", tape: "navTape", posisi: "navPosisi" };
     var currentView = "pasar";
     function setView(view) {
       if (!VIEW_IDS.hasOwnProperty(view)) view = "pasar";
@@ -3573,10 +3931,12 @@
         if (id) $("#" + id).classList.toggle("show", k === view);
         $("#" + NAV_IDS[k]).setAttribute("aria-pressed", k === view ? "true" : "false");
       });
+      document.querySelectorAll("[data-mnav]").forEach(function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-mnav") === view ? "true" : "false"); });
       if (view === "launch") renderLaunchMode();
       if (view === "trenches") loadTrenches();
-      if (view === "posisi") renderPositionsView();
+      if (view === "posisi") { renderPositionsView(); renderRules(); }
       if (view === "sosial") { renderFollowList(); renderFeed(); }
+      if (view === "tape") { renderTape(); tapeTick(); }
       if (view === "dompet") renderBoard();
       window.scrollTo({ top: 0 });
     }
@@ -3832,7 +4192,11 @@
       $("#navTrenches").addEventListener("click", function () { setView("trenches"); });
       $("#navDompet").addEventListener("click", function () { setView("dompet"); });
       $("#navSosial").addEventListener("click", function () { setView("sosial"); });
+      $("#navTape").addEventListener("click", function () { setView("tape"); });
       $("#navPosisi").addEventListener("click", function () { setView("posisi"); });
+      document.querySelectorAll("[data-mnav]").forEach(function (el) {
+        el.addEventListener("click", function () { setView(el.getAttribute("data-mnav")); });
+      });
       $("#launchForm").addEventListener("submit", runLaunchPump);
       $("#launchFallbackBtn").addEventListener("click", runLaunchDirect);
       $("#lnImgBtn").addEventListener("click", function () { $("#lnImgFile").click(); });
@@ -4311,6 +4675,7 @@
           '<span><span class="k">Liquidity</span><span class="v">' + fmtUsd(p.liquidity && p.liquidity.usd) + "</span></span>" +
           '<span><span class="k">24h Vol</span><span class="v">' + fmtUsd(p.volume && p.volume.h24) + "</span></span>" +
           '<span><span class="k">Holders</span><span class="v">' + holdersVal + "</span></span>" +
+          '<span><span class="k">Herd</span><span class="v">' + (function () { var hd = herdData(p); return hd.hasData ? hd.score + "/100" : "—"; })() + "</span></span>" +
           '<span><span class="k">Top holder</span><span class="v">' + top1Val + "</span></span>" +
           '<span><span class="k">Dev holds</span><span class="v">' + devVal + "</span></span>" +
           "</span>" +
@@ -4366,6 +4731,7 @@
       migrated.slice(0, 3).forEach(function (p) {
         pushSnipeAlert("migrated", p, "This pump.fun token was detected as migrated to " + (p.dexId || "DEX") + " — liquidity moved from the bonding curve to a pool. MC " + fmtUsd(p.marketCap || p.fdv) + ", liquidity " + fmtUsd(p.liquidity && p.liquidity.usd) + ". Check its Risk Score before entering.");
         notifyUser("Migrated Snipe $" + p.baseToken.symbol, "Just migrated to " + (p.dexId || "DEX") + " · MC " + fmtUsd(p.marketCap || p.fdv) + " on " + curChain().name + ".", "migrated");
+        rulesOnMigration(p);
       });
       fresh.slice(0, 2).forEach(function (p) {
         notifyUser("New token $" + p.baseToken.symbol, "Appeared " + timeAgo(p.pairCreatedAt) + " in Trenches (" + curChain().name + ") · MC " + fmtUsd(p.marketCap || p.fdv) + ".", "newcoin");
@@ -4669,16 +5035,59 @@
     function renderBoard() {
       var box = $("#boardResult");
       if (!box) return;
-      var rows = Object.keys(state.analyses).map(function (k) { return state.analyses[k]; });
-      rows.sort(function (a, b) { return (b.realizedUsd == null ? -Infinity : b.realizedUsd) - (a.realizedUsd == null ? -Infinity : a.realizedUsd); });
+      /* FOMO-style: peringkat utama = "Followers PnL" — hasil gabungan live dari semua
+         BUY yang dibagikan wallet itu di Social Feed sesi ini (ukuran posisi USD saat
+         entry × perubahan harga sampai sekarang). Wallet yang hanya dianalisis (belum
+         di-follow) tetap tampil dengan PnL analisisnya sendiri, diberi label sumbernya. */
+      var byWallet = {};
+      function rowFor(addr, chain) {
+        var k = chain + ":" + addr.toLowerCase();
+        if (!byWallet[k]) byWallet[k] = { key: k, addr: addr, chain: chain, label: "", calls: 0, wins: 0, pnlUsd: 0, stakeUsd: 0, hasFeed: false, ownPnl: null, ownWr: null, ownTrades: null };
+        return byWallet[k];
+      }
+      state.feed.forEach(function (f) {
+        if (f.side !== "buy" || !f.priceUsd || !(f.tokens > 0)) return;
+        var r = rowFor(f.wallet, f.chain);
+        r.hasFeed = true;
+        r.calls++;
+        var stake = f.tokens * f.priceUsd;
+        r.stakeUsd += stake;
+        if (f.curPriceUsd) {
+          var pnl = stake * (f.curPriceUsd / f.priceUsd - 1);
+          r.pnlUsd += pnl;
+          if (pnl > 0) r.wins++;
+        }
+      });
+      state.follows.forEach(function (fw) {
+        var r = rowFor(fw.addr, fw.chain);
+        if (fw.label && !r.label) r.label = fw.label;
+      });
+      Object.keys(state.analyses).forEach(function (k) {
+        var a = state.analyses[k];
+        var r = rowFor(a.addr, a.chain);
+        r.ownPnl = a.realizedUsd; r.ownWr = a.winRate; r.ownTrades = a.trades;
+        if (a.labels && a.labels.length && !r.label) r.label = a.labels.join(", ");
+      });
+      var rows = Object.keys(byWallet).map(function (k) { return byWallet[k]; });
+      rows.forEach(function (r) {
+        r.metric = r.hasFeed ? r.pnlUsd : r.ownPnl;
+        r.metricPct = r.hasFeed && r.stakeUsd > 0 ? r.pnlUsd / r.stakeUsd * 100 : null;
+        r.winRate = r.hasFeed ? (r.calls ? Math.round(r.wins / r.calls * 100) : null) : r.ownWr;
+        r.tradesShown = r.hasFeed ? r.calls : r.ownTrades;
+      });
+      rows = rows.filter(function (r) { return r.metric != null || r.hasFeed; });
+      rows.sort(function (a, b) { return (b.metric == null ? -Infinity : b.metric) - (a.metric == null ? -Infinity : a.metric); });
       if (!rows.length) {
-        box.innerHTML = '<div class="list-msg"><div class="big">No wallets analyzed this session yet</div><div>Run Smart Money Tracker on a few wallets — their analysis results automatically enter this board, ranked by estimated PnL.</div></div>';
+        box.innerHTML = '<div class="list-msg"><div class="big">No ranked traders yet</div><div>Follow wallets in the Social Feed — every buy they share is scored live here as Followers PnL — or analyze wallets in Smart Money Tracker to add them with their own on-chain PnL.</div></div>';
         return;
       }
-      box.innerHTML = '<div class="table-scroll"><table class="mini-table"><thead><tr><th>#</th><th>Wallet</th><th>Chain</th><th>Label</th><th class="r">Est. PnL (USD)</th><th class="r">Win rate</th><th class="r">Trades</th></tr></thead><tbody>' +
+      box.innerHTML = '<div class="table-scroll"><table class="mini-table"><thead><tr><th>#</th><th>Trader</th><th>Chain</th><th class="r">Followers PnL</th><th class="r">Return on shared calls</th><th class="r">Win rate</th><th class="r">Calls</th><th>Source</th></tr></thead><tbody>' +
         rows.map(function (r, i) {
-          return "<tr><td>" + (i + 1) + '</td><td><span class="mono">' + shortAddr(r.addr) + "</span></td><td>" + esc(CHAIN_MAP[r.chain] ? CHAIN_MAP[r.chain].name : r.chain) + "</td><td>" + (r.labels && r.labels.length ? esc(r.labels.join(", ")) : "—") + '</td><td class="r mono">' + (r.realizedUsd != null ? fmtUsd(r.realizedUsd) : "—") + '</td><td class="r mono">' + (r.winRate != null ? r.winRate + "%" : "—") + '</td><td class="r mono">' + (r.trades != null ? r.trades : "—") + "</td></tr>";
-        }).join("") + "</tbody></table></div>";
+          var pnlTxt = r.metric != null ? (r.metric >= 0 ? "+" : "−") + fmtUsd(Math.abs(r.metric)) : "—";
+          var pnlCol = r.metric == null ? "var(--muted)" : (r.metric >= 0 ? "var(--aman)" : "var(--bahaya)");
+          return "<tr><td>" + (i + 1) + '</td><td><span class="mono" style="font-weight:700">' + shortAddr(r.addr) + "</span>" + (r.label ? '<br><span class="sub" style="font-size:11.5px;color:var(--muted)">' + esc(r.label) + "</span>" : "") + "</td><td>" + esc(CHAIN_MAP[r.chain] ? CHAIN_MAP[r.chain].name : r.chain) + '</td><td class="r mono" style="font-weight:800;color:' + pnlCol + '">' + pnlTxt + '</td><td class="r mono">' + (r.metricPct != null ? (r.metricPct >= 0 ? "+" : "") + idNum(r.metricPct, 1) + "%" : "—") + '</td><td class="r mono">' + (r.winRate != null ? r.winRate + "%" : "—") + '</td><td class="r mono">' + (r.tradesShown != null ? r.tradesShown : "—") + '</td><td>' + (r.hasFeed ? "Shared feed trades" : "Wallet analysis") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+        '<p class="sub" style="font-size:12.5px;color:var(--muted);margin-top:10px">Followers PnL = the combined live result of every buy that wallet shared in your Social Feed this session (position size at entry × price move since). It measures what following that trader would have produced here — not a promise about the future, and it resets with the session.</p>';
     }
 
     /* ================= Pencatatan trade & posisi sesi ================= */
@@ -4804,12 +5213,56 @@
       var closed = positions.filter(function (p) { return p.qty <= 0.000001 && p.soldQty > 0; });
       renderOrderList();
       renderAlertList();
+      var pfBox = $("#portfolioSummary");
       if (!state.trades.length) {
+        if (pfBox) pfBox.innerHTML = '<p class="sub">No positions from this session yet. Buy a token on any chain from the Trading panel in Market — it lands here, combined with every other chain.</p>';
         openBox.innerHTML = '<p class="sub">No positions from this session yet. Buy a token from the Trading panel in Market — the position is recorded here.</p>';
         histBox.innerHTML = '<p class="sub">No trades executed through Tapis in this session yet.</p>';
         return;
       }
       livePriceMap(open.concat(closed)).then(function (prices) {
+        /* ---------- Unified Portfolio: semua chain dalam satu angka ---------- */
+        if (pfBox) {
+          var totValue = 0, totUnreal = 0, totRealized = 0, pricedCount = 0;
+          var perChain = {};
+          positions.forEach(function (pos) {
+            if (!perChain[pos.chain]) perChain[pos.chain] = { value: 0, unreal: 0, realized: 0, count: 0 };
+            var pc2 = perChain[pos.chain];
+            pc2.realized += pos.realizedUsd;
+            totRealized += pos.realizedUsd;
+            if (pos.qty > 0.000001) {
+              pc2.count++;
+              var cur2 = prices[pos.key];
+              if (cur2 != null) {
+                var avg2 = pos.costUsd / pos.qty;
+                pc2.value += cur2 * pos.qty;
+                pc2.unreal += (cur2 - avg2) * pos.qty;
+                totValue += cur2 * pos.qty;
+                totUnreal += (cur2 - avg2) * pos.qty;
+                pricedCount++;
+              }
+            }
+          });
+          var totPnl = totUnreal + totRealized;
+          var chainRows = Object.keys(perChain).map(function (cid) {
+            var c = perChain[cid], ch = CHAIN_MAP[cid];
+            return '<div class="order-row"><span class="chain-tag"><span class="dot" style="background:' + (ch ? ch.color : "#999") + '"></span>' + esc(ch ? ch.name : cid) + '</span>' +
+              '<span class="grow"><b>' + c.count + ' open position' + (c.count === 1 ? "" : "s") + '</b><br><span class="sub" style="font-size:12.5px;color:var(--ink-2)">value ' + fmtUsd(c.value) + ' · realized ' + (c.realized >= 0 ? "+" : "−") + fmtUsd(Math.abs(c.realized)) + '</span></span>' +
+              '<span class="mono" style="font-weight:800;color:var(--' + (c.unreal >= 0 ? "aman" : "bahaya") + ')">' + (c.unreal >= 0 ? "+" : "−") + fmtUsd(Math.abs(c.unreal)) + ' unreal.</span></div>';
+          }).join("");
+          var balBits = [];
+          if (state.wallet.pubkey && state.wallet.solBal != null) balBits.push(idNum(state.wallet.solBal, 4) + " SOL in Phantom" + (state.nativeUsd.solana ? " (≈ " + fmtUsd(state.wallet.solBal * state.nativeUsd.solana) + ")" : ""));
+          if (state.evmWallet.address && state.evmWallet.nativeBal != null) balBits.push(idNum(state.evmWallet.nativeBal, 4) + " native in MetaMask (active EVM chain)");
+          pfBox.innerHTML =
+            '<div class="pf-summary">' +
+            '<div class="pf-stat"><div class="k">Total value · all chains</div><div class="v">' + fmtUsd(totValue) + '</div><div class="s">' + open.length + ' open position' + (open.length === 1 ? "" : "s") + ' across ' + Object.keys(perChain).length + ' chain' + (Object.keys(perChain).length === 1 ? "" : "s") + (pricedCount < open.length ? ' · ' + (open.length - pricedCount) + ' without a live price yet' : "") + '</div></div>' +
+            '<div class="pf-stat"><div class="k">Unrealized PnL</div><div class="v" style="color:var(--' + (totUnreal >= 0 ? "aman" : "bahaya") + ')">' + (totUnreal >= 0 ? "+" : "−") + fmtUsd(Math.abs(totUnreal)) + '</div><div class="s">open positions at live prices</div></div>' +
+            '<div class="pf-stat"><div class="k">Realized PnL</div><div class="v" style="color:var(--' + (totRealized >= 0 ? "aman" : "bahaya") + ')">' + (totRealized >= 0 ? "+" : "−") + fmtUsd(Math.abs(totRealized)) + '</div><div class="s">from closed trades this session</div></div>' +
+            '<div class="pf-stat"><div class="k">Total PnL</div><div class="v" style="color:var(--' + (totPnl >= 0 ? "aman" : "bahaya") + ')">' + (totPnl >= 0 ? "+" : "−") + fmtUsd(Math.abs(totPnl)) + '</div><div class="s">unrealized + realized, all chains</div></div>' +
+            '</div>' +
+            (chainRows ? '<div style="margin-top:6px">' + chainRows + "</div>" : "") +
+            (balBits.length ? '<p class="sub" style="font-size:12.5px;color:var(--muted);margin-top:10px">Connected wallet cash: ' + balBits.join(" · ") + ".</p>" : "");
+        }
         if (open.length) {
           openBox.innerHTML = open.map(function (pos) {
             var cur = prices[pos.key];
@@ -4845,7 +5298,9 @@
       if (!state.orders.length) { box.innerHTML = '<p class="sub">No orders yet. Set them from the Trading panel on the token detail page — orders are checked every ±20 seconds while Tapis is open, and execution still needs your wallet signature.</p>'; return; }
       var names = { "limit-buy": "Limit buy", "tp": "Take profit", "sl": "Stop loss", "trail": "Trailing TP/SL" };
       box.innerHTML = state.orders.map(function (o) {
-        return '<div class="order-row"><span class="grow"><b>' + names[o.type] + " $" + esc(o.symbol) + "</b> · " + esc(CHAIN_MAP[o.chain].name) + '<br><span class="sub" style="font-size:12.5px;color:var(--ink-2)">Target ' + fmtPrice(o.target) + (o.type === "trail" ? " · trailing " + idNum(o.trailPct, 1) + "%" + (o.armed ? " · ARMED (price passed the target)" : " · waiting for price to pass the target") : "") + " · " + (o.type === "limit-buy" ? idNum(o.amountNative, 4) + " " + esc(CHAIN_MAP[o.chain].native) : "sell " + o.sellPct + "% of balance") + " · placed " + new Date(o.createdAt).toLocaleTimeString("en-US") + '</span></span>' +
+        var title = o.ladder ? "Exit ladder · rung " + o.ladder.rung + "/" + o.ladder.total + " $" + esc(o.symbol) : names[o.type] + " $" + esc(o.symbol);
+        var sizeTxt = o.ladder ? "sell " + idNum(o.ladder.pct, 0) + "% of original position at " + idNum(o.ladder.mult, 1) + "× entry" : (o.type === "limit-buy" ? idNum(o.amountNative, 4) + " " + esc(CHAIN_MAP[o.chain].native) : "sell " + o.sellPct + "% of balance");
+        return '<div class="order-row"><span class="grow"><b>' + title + "</b> · " + esc(CHAIN_MAP[o.chain].name) + '<br><span class="sub" style="font-size:12.5px;color:var(--ink-2)">Target ' + fmtPrice(o.target) + (o.type === "trail" ? " · trailing " + idNum(o.trailPct, 1) + "%" + (o.armed ? " · ARMED (price passed the target)" : " · waiting for price to pass the target") : "") + " · " + sizeTxt + " · placed " + new Date(o.createdAt).toLocaleTimeString("en-US") + '</span></span>' +
           '<button class="mini-btn danger" type="button" data-cancel-order="' + esc(o.id) + '">Cancel</button></div>';
       }).join("");
     }
@@ -4943,6 +5398,38 @@
       toast("Placed for $" + p.baseToken.symbol + ": " + made.map(function (m) { return names[m]; }).join(" · ") + " (sell " + sellPct + "% of balance) — watched while Tapis is open");
       renderOrderList();
     }
+    /* Exit Ladder: tiap rung menjadi order "tp" di state.orders dengan ladderQty =
+       jumlah token absolut (persen dari posisi AWAL), supaya rung berikutnya tidak
+       menyusut karena dihitung dari sisa saldo. Dipantau monitorTick seperti TP/SL. */
+    function createLadder(p, boughtQty) {
+      var chain = curChain();
+      var addr = p.baseToken.address;
+      var cur = parseFloat(p.priceUsd) || 0;
+      if (!(cur > 0)) { toast("Current price not read yet — try again shortly."); return; }
+      var rungs = state.trade.ladderRungs.filter(function (r) { return r.pct > 0 && r.pct <= 100 && r.mult > 1; });
+      if (!rungs.length) { toast("Add at least one valid ladder rung (sell % and a multiple above 1×)."); return; }
+      var pos = posByKey(chain.id + ":" + addr.toLowerCase());
+      var base = pos && pos.qty > 0.000001 ? pos.costUsd / pos.qty : cur;
+      function finish(qty) {
+        if (!(qty > 0)) { toast("No token balance read for $" + p.baseToken.symbol + " — buy first (or arm the ladder before buying), then place the ladder."); return; }
+        var lid = "L" + Date.now();
+        rungs.forEach(function (r, i) {
+          state.orders.push({
+            id: "o" + Date.now() + Math.floor(Math.random() * 1e4) + "r" + i, chain: chain.id,
+            addr: addr, symbol: p.baseToken.symbol, type: "tp", target: base * r.mult,
+            trailPct: 10, amountNative: 0, sellPct: r.pct,
+            ladder: { id: lid, rung: i + 1, total: rungs.length, mult: r.mult, pct: r.pct },
+            ladderQty: qty * r.pct / 100,
+            peak: cur, armed: false, notified: false, createdAt: Date.now()
+          });
+        });
+        toast("Exit ladder placed for $" + p.baseToken.symbol + ": " + rungs.map(function (r) { return idNum(r.pct, 0) + "% at " + idNum(r.mult, 1) + "×"; }).join(" · ") + " (base " + fmtPrice(base) + ") — watched while Tapis is open");
+        renderOrderList();
+      }
+      if (boughtQty != null) { finish(boughtQty); return; }
+      if (chain.type === "solana") fetchSolTokenBalance(addr).then(function (bal) { finish(bal ? bal.ui : 0); });
+      else fetchEvmTokenBalance(chain, addr).then(function (bal) { finish(bal ? bal.ui : 0); });
+    }
     function createAlertFromPanel(p) {
       var target = panelPrice("ordPrice");
       var cur = parseFloat(p.priceUsd) || 0;
@@ -4985,8 +5472,15 @@
       } else {
         state.trade.side = "sell";
         state.trade.sellPct = o.sellPct;
-        if (chain.type === "solana") fetchSolTokenBalance(o.addr).then(function () { runTrade(pseudo); });
-        else fetchEvmTokenBalance(chain, o.addr).then(function () { runTrade(pseudo); });
+        var sellReady = function (bal) {
+          /* Rung Exit Ladder menjual jumlah absolut dari posisi awal — konversi ke % saldo saat ini. */
+          if (o.ladderQty && bal && bal.ui > 0) {
+            state.trade.sellPct = Math.max(1, Math.min(100, Math.round(o.ladderQty / bal.ui * 100)));
+          }
+          runTrade(pseudo);
+        };
+        if (chain.type === "solana") fetchSolTokenBalance(o.addr).then(sellReady);
+        else fetchEvmTokenBalance(chain, o.addr).then(sellReady);
       }
     }
     var monitorBusy = false;
@@ -5036,6 +5530,160 @@
       }).catch(function () { /* abaikan */ }).then(function () { monitorBusy = false; });
     }
 
+    /* ================= Rules & Workflows =================
+       Aturan buatan user. Prinsip yang sama dengan order terpantau: rule yang
+       terpicu MEMPERSIAPKAN trade dan user tetap tanda tangan sendiri di wallet —
+       tidak ada eksekusi senyap, tidak ada copy trading. Rule jalan client-side
+       selagi tab terbuka; mode 24/7 jujur membutuhkan server Tapis. */
+    function syncRuleForm() {
+      var type = $("#ruleType").value;
+      $("#ruleCaWrap").style.display = type === "devsell" ? "" : "none";
+      $("#rulePctWrap").style.display = type === "devsell" ? "" : "none";
+      $("#ruleScopeWrap").style.display = type === "migration" ? "" : "none";
+      $("#ruleWalletWrap").style.display = type === "followbuy" ? "" : "none";
+      $("#ruleAmtWrap").style.display = type === "followbuy" ? "" : "none";
+      if (type === "followbuy") {
+        var sel = $("#ruleWallet");
+        sel.innerHTML = state.follows.length
+          ? state.follows.map(function (f) { return '<option value="' + esc(f.chain + "|" + f.addr) + '">' + shortAddr(f.addr) + " · " + esc(CHAIN_MAP[f.chain] ? CHAIN_MAP[f.chain].name : f.chain) + "</option>"; }).join("")
+          : '<option value="">— follow a wallet first —</option>';
+      }
+    }
+    function createRuleFromForm() {
+      var type = $("#ruleType").value;
+      var rule = { id: "r" + Date.now() + Math.floor(Math.random() * 1e4), type: type, enabled: true, h24: false, createdAt: Date.now(), fired: {} };
+      if (type === "devsell") {
+        var ca = $("#ruleCa").value.trim();
+        if (!isSolAddr(ca)) { toast("The dev-sell rule needs a Solana token CA — dev balances are read from Solana RPC (pump.fun tokens)."); return; }
+        var pct = parseFloat(String($("#rulePct").value).replace(",", "."));
+        rule.ca = ca; rule.chain = "solana";
+        rule.sellPct = !isNaN(pct) && pct > 0 && pct <= 100 ? Math.round(pct) : 100;
+        rule.symbol = "";
+        pairsForAddresses([ca], "solana").then(function (pairs) {
+          if (pairs[0]) { rule.symbol = pairs[0].baseToken.symbol; renderRules(); }
+        });
+      } else if (type === "migration") {
+        rule.scope = $("#ruleScope").value;
+        rule.chain = null;
+      } else if (type === "followbuy") {
+        var wv = $("#ruleWallet").value;
+        if (!wv) { toast("Follow a wallet first (Social Feed tab), then create this rule."); return; }
+        var parts = wv.split("|");
+        rule.chain = parts[0]; rule.wallet = parts[1];
+        var amt = parseFloat(String($("#ruleAmt").value).replace(",", "."));
+        rule.amount = !isNaN(amt) && amt > 0 ? amt : 0.1;
+      }
+      state.rules.push(rule);
+      renderRules();
+      toast("Rule created — it runs while this Tapis tab is open" + (rule.h24 ? " (24/7 needs the Tapis server)" : "") + ".");
+    }
+    function ruleTitle(r) {
+      if (r.type === "devsell") return "Sell when the dev sells — " + (r.symbol ? "$" + esc(r.symbol) : shortAddr(r.ca || ""));
+      if (r.type === "migration") return "Alert when a token migrates" + (r.scope === "held" ? " (tokens I hold)" : " (any token)");
+      return "Buy when " + shortAddr(r.wallet || "") + " buys a new token";
+    }
+    function ruleDesc(r) {
+      if (r.type === "devsell") {
+        var st = !r.creator ? "Resolving the dev/creator wallet from pump.fun data…" : (r.baseline != null ? "Watching dev " + shortAddr(r.creator) + " · baseline " + fmtTokAmt(r.baseline) + " tokens · fires at −50% or more." : "Reading the dev baseline balance…");
+        return "Solana · sells " + r.sellPct + "% of your session position in this token when the dev dumps. " + st;
+      }
+      if (r.type === "migration") return "Watches the Trenches stream on the active chain; fires a notification the moment a " + (r.scope === "held" ? "token in your session portfolio" : "token") + " is detected migrated to a DEX pool.";
+      return "When this followed wallet buys a token it has never bought in this session, a buy of " + idNum(r.amount, 3) + " " + esc(CHAIN_MAP[r.chain] ? CHAIN_MAP[r.chain].native : "") + " is prepared for your signature on " + esc(CHAIN_MAP[r.chain] ? CHAIN_MAP[r.chain].name : r.chain) + ".";
+    }
+    function renderRules() {
+      var box = $("#ruleList");
+      if (!box) return;
+      syncRuleForm();
+      if (!state.rules.length) {
+        box.innerHTML = '<p class="sub" style="margin-top:12px">No rules yet. Examples: sell a pump.fun position the moment its dev dumps, get alerted the second a token you hold migrates, or have a buy prepared when a wallet you follow apes into something new.</p>';
+        return;
+      }
+      box.innerHTML = state.rules.map(function (r) {
+        var badge = !r.enabled ? '<span class="rule-badge off">PAUSED</span>'
+          : r.h24 ? '<span class="rule-badge server">24/7 · NEEDS TAPIS SERVER</span>'
+          : '<span class="rule-badge tab">RUNS IN THIS TAB</span>';
+        return '<div class="rule-row"><span class="grow"><b>' + ruleTitle(r) + '</b> ' + badge + '<br><span class="sub" style="font-size:12.5px;color:var(--ink-2)">' + ruleDesc(r) + (r.h24 && r.enabled ? '<br><span style="color:var(--waspada);font-weight:700">24/7 is on: the Tapis watcher server is built, but its hookup to this page is still in progress — until then this rule honestly runs only while this tab is open.</span>' : "") + '</span></span>' +
+          (r.type === "devsell" && r.ca ? '<button class="mini-btn" type="button" data-rule-open="solana:' + esc(r.ca) + '">Open token</button>' : "") +
+          '<button class="mini-btn" type="button" data-rule-h24="' + esc(r.id) + '">' + (r.h24 ? "24/7: on" : "24/7: off") + '</button>' +
+          '<button class="mini-btn" type="button" data-rule-toggle="' + esc(r.id) + '">' + (r.enabled ? "Pause" : "Resume") + '</button>' +
+          '<button class="mini-btn danger" type="button" data-rule-del="' + esc(r.id) + '">Delete</button></div>';
+      }).join("");
+    }
+    function rulePrepareSell(chainId, addr, symbol, sellPct, why) {
+      if (state.chain !== chainId) {
+        notifyUser("Rule fired: " + why, "Switch the active chain to " + CHAIN_MAP[chainId].name + " to execute the sell of $" + symbol + " — rules only execute on the active chain, with your signature.");
+        return;
+      }
+      var pseudo = { baseToken: { address: addr, symbol: symbol, name: symbol }, priceUsd: "0", info: null };
+      pairsForAddresses([addr], chainId).then(function (pairs) {
+        if (pairs[0]) pseudo.priceUsd = pairs[0].priceUsd;
+        state.trade.side = "sell";
+        state.trade.sellPct = sellPct;
+        notifyUser("Rule fired: " + why, "A sell of " + sellPct + "% of your $" + symbol + " position is prepared — sign in your wallet to complete it.");
+        var chain = curChain();
+        if (chain.type === "solana") fetchSolTokenBalance(addr).then(function () { runTrade(pseudo); });
+        else fetchEvmTokenBalance(chain, addr).then(function () { runTrade(pseudo); });
+      });
+    }
+    var devRuleBusy = false;
+    function evalDevSellRules() {
+      var active = state.rules.filter(function (r) { return r.enabled && r.type === "devsell"; });
+      if (!active.length || devRuleBusy) return;
+      devRuleBusy = true;
+      var seq = Promise.resolve();
+      active.forEach(function (r) {
+        seq = seq.then(function () {
+          if (!r.creator) {
+            return fetchJson("https://frontend-api-v3.pump.fun/coins/" + encodeURIComponent(r.ca)).then(function (coin) {
+              if (coin && coin.creator) { r.creator = coin.creator; if (!r.symbol && coin.symbol) r.symbol = coin.symbol; }
+            }).catch(function () { /* coba lagi siklus berikut */ });
+          }
+          if (!r.creator) return;
+          return rpcCall("getTokenAccountsByOwner", [r.creator, { mint: r.ca }, { encoding: "jsonParsed" }]).then(function (res) {
+            var total = 0;
+            ((res && res.value) || []).forEach(function (acc) { total += acc.account.data.parsed.info.tokenAmount.uiAmount || 0; });
+            if (r.baseline == null) { r.baseline = total; if (currentView === "posisi") renderRules(); return; }
+            if (r.baseline > 0 && total <= r.baseline * 0.5 && !r.episode) {
+              r.episode = true;
+              var pos = posByKey("solana:" + r.ca.toLowerCase());
+              if (pos && pos.qty > 0.000001) {
+                rulePrepareSell("solana", r.ca, r.symbol || pos.symbol, r.sellPct, "dev of $" + (r.symbol || pos.symbol) + " sold ≥50% of their stack");
+              } else {
+                notifyUser("Rule: dev sold $" + (r.symbol || ""), "The dev of " + shortAddr(r.ca) + " dropped ≥50% of their holdings, but you hold no session position in it — nothing to sell.");
+              }
+            }
+            if (total > r.baseline * 0.5) r.episode = false;
+            if (total > r.baseline) r.baseline = total;
+          }).catch(function () { /* RPC sibuk */ });
+        });
+      });
+      seq.then(function () { devRuleBusy = false; }, function () { devRuleBusy = false; });
+    }
+    function rulesOnMigration(p) {
+      state.rules.forEach(function (r) {
+        if (!r.enabled || r.type !== "migration") return;
+        if (r.scope === "held") {
+          var pos = posByKey(state.chain + ":" + p.baseToken.address.toLowerCase());
+          if (!pos || pos.qty <= 0.000001) return;
+        }
+        notifyUser("Rule: $" + p.baseToken.symbol + " migrated", "A token " + (r.scope === "held" ? "in your portfolio " : "") + "just migrated to " + (p.dexId || "a DEX pool") + " on " + curChain().name + " · MC " + fmtUsd(p.marketCap || p.fdv) + ".", "migrated");
+      });
+    }
+    function rulesOnFollowBuy(entry) {
+      state.rules.forEach(function (r) {
+        if (!r.enabled || r.type !== "followbuy") return;
+        if (r.wallet !== entry.wallet || r.chain !== entry.chain) return;
+        if (state.chain !== entry.chain) {
+          notifyUser("Rule: followed wallet bought a new token", shortAddr(entry.wallet) + " bought $" + entry.symbol + " on " + CHAIN_MAP[entry.chain].name + ". Switch the active chain to prepare the rule buy — rules execute on the active chain only, with your signature.", "follow");
+          return;
+        }
+        notifyUser("Rule: followed wallet bought a new token", shortAddr(entry.wallet) + " bought $" + entry.symbol + " — a buy of " + idNum(r.amount, 3) + " " + curChain().native + " is prepared. Sign in your wallet to complete it.", "follow");
+        state.trade.side = "buy";
+        state.trade.amount = String(r.amount);
+        runTrade({ baseToken: { address: entry.mint, symbol: entry.symbol, name: entry.symbol }, priceUsd: String(entry.priceUsd || 0), info: null });
+      });
+    }
+
     /* ================= Follow & Feed Sosial ================= */
     function addFollow(addr, chainId, label) {
       addr = (addr || "").trim();
@@ -5070,13 +5718,26 @@
         var pnlHtml = "";
         if (f.side === "buy" && f.curPriceUsd && f.priceUsd) {
           var pct = (f.curPriceUsd / f.priceUsd - 1) * 100;
-          pnlHtml = ' · PnL live <b class="mono" style="color:var(--' + (pct >= 0 ? "aman" : "bahaya") + ')">' + (pct >= 0 ? "+" : "") + idNum(pct, 1) + "%</b>";
+          pnlHtml = ' · live PnL <b class="mono" style="color:var(--' + (pct >= 0 ? "aman" : "bahaya") + ')">' + (pct >= 0 ? "+" : "") + idNum(pct, 1) + "%</b>";
+        }
+        var thesisHtml;
+        if (state.feedEditId === f.id) {
+          thesisHtml = '<div class="thesis-box"><div class="th-t">Your thesis / note on this trade</div>' +
+            '<textarea id="thesisEditor" placeholder="Why does this move matter? e.g. third add-on buy, dev wallet linked, narrative heating up…" maxlength="600">' + esc(f.thesis || "") + '</textarea>' +
+            '<div style="display:flex;gap:7px;margin-top:8px"><button class="mini-btn" type="button" data-thesis-save="' + esc(f.id) + '">Save thesis</button><button class="mini-btn" type="button" data-thesis-cancel="1">Cancel</button></div></div>';
+        } else if (f.thesis) {
+          thesisHtml = '<div class="thesis-box"><div class="th-t">Thesis / note</div><div>' + esc(f.thesis) + '</div>' +
+            '<button class="mini-btn" type="button" data-thesis-edit="' + esc(f.id) + '" style="margin-top:7px">Edit thesis</button></div>';
+        } else {
+          thesisHtml = '<div class="thesis-box"><div class="th-t">Thesis / note</div><div class="sub" style="font-size:12.5px;color:var(--muted)">No thesis written yet — jot down why this wallet move matters to you.</div>' +
+            '<button class="mini-btn" type="button" data-thesis-edit="' + esc(f.id) + '" style="margin-top:7px">Add thesis</button></div>';
         }
         return '<div class="feed-card"><span class="tok-icon"><span class="fallback">' + esc((f.symbol || "?").slice(0, 2).toUpperCase()) + '</span></span>' +
-          '<div class="fc-main"><b class="' + (f.side === "buy" ? "up" : f.side === "sell" ? "down" : "") + '">' + (f.side === "buy" ? "BUY" : f.side === "sell" ? "SELL" : "TRANSACTION") + "</b> <b>$" + esc(f.symbol || shortAddr(f.mint || "")) + "</b> by <span class=\"mono\">" + shortAddr(f.wallet) + "</span>" +
-          '<div class="sub" style="font-size:12.5px;color:var(--ink-2)">' + (f.amountNative != null ? idNum(f.amountNative, 4) + " " + esc(f.nativeSym || "") + " · " : "") + (f.tokens ? fmtTokAmt(f.tokens) + " tokens · " : "") + (f.priceUsd ? "price " + fmtPrice(f.priceUsd) : "") + pnlHtml + " · " + timeAgo(f.time) + "</div></div>" +
+          '<div class="fc-main"><b class="' + (f.side === "buy" ? "up" : f.side === "sell" ? "down" : "") + '">' + (f.side === "buy" ? "BUY" : f.side === "sell" ? "SELL" : "TRANSACTION") + "</b> <b>$" + esc(f.symbol || shortAddr(f.mint || "")) + "</b> by <span class=\"mono\">" + shortAddr(f.wallet) + "</span> · " + esc(CHAIN_MAP[f.chain] ? CHAIN_MAP[f.chain].name : f.chain) +
+          '<div class="sub" style="font-size:12.5px;color:var(--ink-2)">' + (f.amountNative != null ? idNum(f.amountNative, 4) + " " + esc(f.nativeSym || "") + " · " : "") + (f.tokens ? fmtTokAmt(f.tokens) + " tokens · " : "") + (f.priceUsd ? "entry " + fmtPrice(f.priceUsd) : "") + (f.curPriceUsd && f.side === "buy" ? " · now " + fmtPrice(f.curPriceUsd) : "") + pnlHtml + " · " + timeAgo(f.time) + "</div></div>" +
           '<div class="fc-act">' + (f.mint ? '<button class="mini-btn" type="button" data-feed-open="' + esc(f.chain) + ":" + esc(f.mint) + '">Open in Market</button>' : "") +
-          (f.sig ? '<a class="mini-btn" href="https://solscan.io/tx/' + esc(f.sig) + '" target="_blank" rel="noopener" style="text-decoration:none">Transaction</a>' : "") + "</div></div>";
+          (f.sig ? '<a class="mini-btn" href="https://solscan.io/tx/' + esc(f.sig) + '" target="_blank" rel="noopener" style="text-decoration:none">Transaction</a>' : "") + "</div>" +
+          thesisHtml + "</div>";
       }).join("");
     }
     var pollBusy = false;
@@ -5121,6 +5782,12 @@
                 if (state.feed.length > 60) state.feed.length = 60;
                 notifyUser("Followed wallet " + (ev.side === "buy" ? "bought" : "sold") + " $" + entry.symbol, "Size " + idNum(ev.sol, 4) + " SOL · price " + (entry.priceUsd ? fmtPrice(entry.priceUsd) : "—") + " · " + shortAddr(fw.addr), "follow");
                 renderFeed();
+                /* Rule follow-buy: token yang pertama kali dibeli wallet ini dalam sesi ini = "token baru" */
+                var seenKey = fw.addr + "|" + ev.mint;
+                var isNewMint = !state.followSeenMints[seenKey];
+                state.followSeenMints[seenKey] = 1;
+                if (entry.side === "buy" && isNewMint) rulesOnFollowBuy(entry);
+                if (currentView === "tape") renderTape();
               });
             }).catch(function () { /* abaikan */ });
           });
@@ -5153,6 +5820,212 @@
         state.feed.forEach(function (f) { if (m[f.mint]) { f.curPriceUsd = m[f.mint]; changed = true; } });
         if (changed && currentView === "sosial") renderFeed();
       }).catch(function () { /* abaikan */ });
+    }
+
+    /* ================= Live Trade Tape =================
+       Tiga sumber jujur, semuanya selagi tab terbuka:
+       1) Solana: transaksi pool nyata via RPC — wallet trader dibaca dari pemilik
+          akun token yang saldonya bergerak berlawanan dengan vault pool.
+       2) Chain yang dicakup GeckoTerminal: trade per-pool dari endpoint trades GT
+          (wallet = tx_from_address bila GT menyediakannya).
+       3) Robinhood & Elysium (tidak ada feed trade publik per-wallet dari browser):
+          estimasi aliran beli/jual agregat dari delta hitungan transaksi DexScreener.
+       Trade wallet yang di-follow ikut tampil dari state.feed. */
+    var tapeBusy = false, tapeRot = 0;
+    function tapeAddrsFor(chainId) {
+      var seen = {}, out = [];
+      ["trending", "baru"].forEach(function (kind) {
+        (state.feedRaw[kind] || []).forEach(function (it) {
+          if (it.chainId === chainId && it.tokenAddress && !seen[it.tokenAddress]) { seen[it.tokenAddress] = 1; out.push(it.tokenAddress); }
+        });
+      });
+      return out.slice(0, 24);
+    }
+    function tapePush(entry) {
+      if (!entry || !entry.id) return;
+      if (state.tape.some(function (x) { return x.id === entry.id; })) return;
+      state.tape.unshift(entry);
+      state.tape.sort(function (a, b) { return b.time - a.time; });
+      if (state.tape.length > 90) state.tape.length = 90;
+      if (currentView === "tape") renderTape();
+    }
+    function solTraderOf(tx, baseMint) {
+      var meta = tx && tx.meta;
+      if (!meta) return null;
+      var byOwner = {};
+      function apply(list, sign) {
+        (list || []).forEach(function (b) {
+          if (b.mint !== baseMint || !b.owner) return;
+          var ui = (b.uiTokenAmount && b.uiTokenAmount.uiAmount) || 0;
+          byOwner[b.owner] = (byOwner[b.owner] || 0) + sign * ui;
+        });
+      }
+      apply(meta.preTokenBalances, -1);
+      apply(meta.postTokenBalances, 1);
+      var owners = Object.keys(byOwner).filter(function (o) { return Math.abs(byOwner[o]) > 0; });
+      if (!owners.length) return null;
+      owners.sort(function (a, b) { return Math.abs(byOwner[b]) - Math.abs(byOwner[a]); });
+      for (var i = 1; i < owners.length; i++) {
+        if (Math.sign(byOwner[owners[i]]) !== Math.sign(byOwner[owners[0]])) return owners[i];
+      }
+      return owners.length > 1 ? owners[1] : owners[0];
+    }
+    function tapeSolana(pairs) {
+      var hot = pairs.slice().sort(function (a, b) { return ((b.volume && b.volume.h24) || 0) - ((a.volume && a.volume.h24) || 0); }).slice(0, 2);
+      var seq = Promise.resolve();
+      hot.forEach(function (p) {
+        seq = seq.then(function () {
+          if (!p.pairAddress) return;
+          return rpcCall("getSignaturesForAddress", [p.pairAddress, { limit: 10 }]).then(function (sigs) {
+            sigs = (sigs || []).filter(function (s) { return !s.err; });
+            if (!sigs.length) return;
+            var last = state.tapeSolSig[p.pairAddress];
+            var fresh = [];
+            for (var i = 0; i < sigs.length; i++) {
+              if (last && sigs[i].signature === last) break;
+              fresh.push(sigs[i].signature);
+            }
+            state.tapeSolSig[p.pairAddress] = sigs[0].signature;
+            if (!last) return; /* putaran pertama hanya mem-prime */
+            fresh = fresh.slice(0, 6).reverse();
+            var chainP = Promise.resolve();
+            fresh.forEach(function (sg) {
+              chainP = chainP.then(function () {
+                return rpcCall("getTransaction", [sg, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]).then(function (tx) {
+                  var tr = solPoolTrade(p, tx);
+                  if (!tr) return;
+                  /* solPoolTrade memakai delta vault pool: basis bertambah = ada yang menjual */
+                  var db = 0;
+                  (function () {
+                    var byAcct = {};
+                    function apply(list, sign) {
+                      (list || []).forEach(function (b, ix) {
+                        if (b.mint !== p.baseToken.address) return;
+                        var ui = (b.uiTokenAmount && b.uiTokenAmount.uiAmount) || 0;
+                        var key = b.accountIndex != null ? b.accountIndex : ix;
+                        byAcct[key] = (byAcct[key] || 0) + sign * ui;
+                      });
+                    }
+                    apply(tx.meta.preTokenBalances, -1); apply(tx.meta.postTokenBalances, 1);
+                    Object.keys(byAcct).forEach(function (k) { if (Math.abs(byAcct[k]) > Math.abs(db)) db = byAcct[k]; });
+                  })();
+                  var side = db > 0 ? "sell" : "buy";
+                  var priceUsd = parseFloat(p.priceUsd) || 0;
+                  tapePush({
+                    id: "sol:" + sg, chain: "solana", side: side, symbol: p.baseToken.symbol, mint: p.baseToken.address,
+                    wallet: solTraderOf(tx, p.baseToken.address),
+                    amountTxt: fmtTokAmt(tr.baseAmt) + " $" + p.baseToken.symbol,
+                    usd: priceUsd > 0 ? tr.baseAmt * priceUsd : null, priceUsd: priceUsd || null,
+                    time: tr.t, source: "Solana pool tx"
+                  });
+                }).catch(function () { /* abaikan */ });
+              });
+            });
+            return chainP;
+          }).catch(function () { /* RPC sibuk */ });
+        });
+      });
+      return seq;
+    }
+    function tapeGtChain(chain, pairs) {
+      var net = GT_NETWORK[chain.id];
+      if (!net) return Promise.resolve();
+      var hot = pairs.slice().sort(function (a, b) { return ((b.volume && b.volume.h24) || 0) - ((a.volume && a.volume.h24) || 0); }).slice(0, 2);
+      return Promise.all(hot.map(function (p) {
+        if (!p.pairAddress) return Promise.resolve();
+        return fetchJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/trades").then(function (j) {
+          var list = (j && j.data) || [];
+          list.slice(0, 8).forEach(function (tr) {
+            var a = tr.attributes || {};
+            var base = (p.baseToken.address || "").toLowerCase();
+            var toBase = String(a.to_token_address || "").toLowerCase() === base;
+            var price = parseFloat(toBase ? a.price_to_in_usd : a.price_from_in_usd) || parseFloat(a.price_from_in_usd) || parseFloat(a.price_to_in_usd) || null;
+            var amt = parseFloat(toBase ? a.to_token_amount : a.from_token_amount) || 0;
+            tapePush({
+              id: "gt:" + (a.tx_hash || tr.id), chain: chain.id, side: a.kind === "sell" ? "sell" : "buy",
+              symbol: p.baseToken.symbol, mint: p.baseToken.address,
+              wallet: a.tx_from_address || a.from_address || null,
+              amountTxt: amt > 0 ? fmtTokAmt(amt) + " $" + p.baseToken.symbol : "",
+              usd: parseFloat(a.volume_in_usd) || null, priceUsd: price,
+              time: a.block_timestamp ? Date.parse(a.block_timestamp) : Date.now(), source: "GeckoTerminal pool"
+            });
+          });
+        }).catch(function () { /* GT membatasi laju — siklus berikut */ });
+      }));
+    }
+    function tapeFlowChain(chainId, pairs) {
+      pairs.forEach(function (p) {
+        if (!p.pairAddress) return;
+        var key = chainId + ":" + p.pairAddress;
+        var h1 = (p.txns && p.txns.h1) || { buys: 0, sells: 0 };
+        var cur = { b: h1.buys || 0, s: h1.sells || 0, v: (p.volume && p.volume.h1) || 0 };
+        var prev = state.tapeSnap[key];
+        state.tapeSnap[key] = cur;
+        if (!prev) return;
+        var dB = cur.b - prev.b, dS = cur.s - prev.s, dV = cur.v - prev.v;
+        if (dB + dS < 2 || dV <= 0) return;
+        tapePush({
+          id: "flow:" + key + ":" + Math.floor(Date.now() / 30000), chain: chainId,
+          side: dB >= dS ? "buy" : "sell", symbol: p.baseToken.symbol, mint: p.baseToken.address, wallet: null,
+          amountTxt: dB + " buys / " + dS + " sells (1h window delta)",
+          usd: dV, priceUsd: parseFloat(p.priceUsd) || null, time: Date.now(), source: "DexScreener flow estimate"
+        });
+      });
+    }
+    function tapeTick() {
+      if (tapeBusy || document.hidden) return;
+      tapeBusy = true;
+      Promise.all([loadFeedRaw("trending"), loadFeedRaw("baru")]).then(function () {
+        var jobs = [];
+        var solAddrs = tapeAddrsFor("solana");
+        if (solAddrs.length) jobs.push(pairsForAddresses(solAddrs, "solana").then(tapeSolana).catch(function () { /* abaikan */ }));
+        var gtChains = CHAINS.filter(function (c) { return GT_NETWORK[c.id] && c.id !== "solana"; });
+        for (var i = 0; i < 3; i++) {
+          (function (chain) {
+            var addrs = tapeAddrsFor(chain.id);
+            if (addrs.length) jobs.push(pairsForAddresses(addrs, chain.id).then(function (pairs) { return tapeGtChain(chain, pairs); }).catch(function () { /* abaikan */ }));
+          })(gtChains[(tapeRot + i) % gtChains.length]);
+        }
+        tapeRot = (tapeRot + 3) % gtChains.length;
+        ["robinhood", "elysium"].forEach(function (cid) {
+          var addrs = tapeAddrsFor(cid);
+          if (addrs.length) jobs.push(pairsForAddresses(addrs, cid).then(function (pairs) { tapeFlowChain(cid, pairs); }).catch(function () { /* abaikan */ }));
+        });
+        return Promise.all(jobs);
+      }).then(function () {
+        var st = $("#tapeStatus");
+        if (st) st.textContent = "Live · updated " + new Date().toLocaleTimeString("en-US") + " · refreshes every ±30s while this tab is open";
+      }).catch(function () { /* abaikan */ }).then(function () { tapeBusy = false; });
+    }
+    function renderTape() {
+      var box = $("#tapeList");
+      if (!box) return;
+      var entries = state.tape.slice();
+      state.feed.forEach(function (f) {
+        entries.push({
+          id: "feed:" + f.id, chain: f.chain, side: f.side === "tx" ? "flow" : f.side, symbol: f.symbol || "", mint: f.mint,
+          wallet: f.wallet, amountTxt: (f.amountNative != null ? idNum(f.amountNative, 4) + " " + (f.nativeSym || "") : "") + (f.tokens ? " · " + fmtTokAmt(f.tokens) + " tokens" : ""),
+          usd: null, priceUsd: f.priceUsd, time: f.time, source: "Followed wallet"
+        });
+      });
+      entries.sort(function (a, b) { return b.time - a.time; });
+      entries = entries.slice(0, 60);
+      if (!entries.length) {
+        box.innerHTML = '<p class="sub">No trades captured yet — the tape primes on its first pass, then new trades stream in every ±30 seconds. Follow wallets and keep this tab open.</p>';
+        return;
+      }
+      box.innerHTML = entries.map(function (e) {
+        var ch = CHAIN_MAP[e.chain];
+        var fresh = !state.tapeSeenIds[e.id];
+        state.tapeSeenIds[e.id] = 1;
+        var sideBadge = e.side === "buy" ? '<span class="tape-side buy">BUY</span>' : e.side === "sell" ? '<span class="tape-side sell">SELL</span>' : '<span class="tape-side flow">FLOW</span>';
+        return '<div class="tape-row' + (fresh ? " fresh" : "") + '">' + sideBadge +
+          '<span class="tape-main"><b>$' + esc(e.symbol || "?") + '</b> <span class="chain-tag"><span class="dot" style="background:' + (ch ? ch.color : "#999") + '"></span>' + esc(ch ? ch.name : e.chain) + '</span>' +
+          '<div class="tape-meta">' + (e.wallet ? 'wallet <span class="mono">' + shortAddr(e.wallet) + "</span> · " : "aggregate · ") + esc(e.source) + " · " + timeAgo(e.time) + "</div></span>" +
+          '<span class="tape-amt">' + esc(e.amountTxt || "") + (e.usd ? '<div class="tape-meta">≈ ' + fmtUsd(e.usd) + "</div>" : "") + (e.priceUsd ? '<div class="tape-meta">@ ' + fmtPrice(e.priceUsd) + "</div>" : "") + "</span>" +
+          (e.mint ? '<button class="mini-btn" type="button" data-tape-open="' + esc(e.chain) + ":" + esc(e.mint) + '">Open</button>' : "") +
+          "</div>";
+      }).join("");
     }
 
     /* ================= Analisis Dev ================= */
@@ -6071,13 +6944,70 @@
         toast("Unfollowed");
       });
       $("#feedList").addEventListener("click", function (e) {
-        var btn = e.target.closest ? e.target.closest("[data-feed-open]") : null;
+        var t = e.target.closest ? e.target : null;
+        if (!t) return;
+        var thEdit = t.closest("[data-thesis-edit]");
+        if (thEdit) { state.feedEditId = thEdit.getAttribute("data-thesis-edit"); renderFeed(); return; }
+        var thCancel = t.closest("[data-thesis-cancel]");
+        if (thCancel) { state.feedEditId = null; renderFeed(); return; }
+        var thSave = t.closest("[data-thesis-save]");
+        if (thSave) {
+          var fid = thSave.getAttribute("data-thesis-save");
+          var ta = $("#thesisEditor");
+          state.feed.forEach(function (f) { if (f.id === fid) f.thesis = ta ? ta.value.trim() : f.thesis; });
+          state.feedEditId = null;
+          renderFeed();
+          toast("Thesis saved on this feed entry (kept for this session).");
+          return;
+        }
+        var btn = t.closest("[data-feed-open]");
         if (!btn) return;
         var parts = btn.getAttribute("data-feed-open").split(":");
         if (state.chain !== parts[0]) setChain(parts[0]);
         setView("pasar");
         $("#searchInput").value = parts[1];
         runSearch(parts[1]);
+      });
+      $("#tapeList").addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-tape-open]") : null;
+        if (!btn) return;
+        var parts = btn.getAttribute("data-tape-open").split(":");
+        if (state.chain !== parts[0]) setChain(parts[0]);
+        setView("pasar");
+        $("#searchInput").value = parts[1];
+        runSearch(parts[1]);
+      });
+      /* ---------- Rules & Workflows ---------- */
+      $("#ruleType").addEventListener("change", syncRuleForm);
+      $("#ruleAddBtn").addEventListener("click", createRuleFromForm);
+      $("#ruleList").addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : null;
+        if (!t) return;
+        var tog = t.closest("[data-rule-toggle]");
+        if (tog) {
+          state.rules.forEach(function (r) { if (r.id === tog.getAttribute("data-rule-toggle")) r.enabled = !r.enabled; });
+          renderRules(); return;
+        }
+        var h24 = t.closest("[data-rule-h24]");
+        if (h24) {
+          state.rules.forEach(function (r) { if (r.id === h24.getAttribute("data-rule-h24")) r.h24 = !r.h24; });
+          renderRules();
+          toast("24/7 noted — this rule still runs only while the tab is open until the Tapis server hookup lands.");
+          return;
+        }
+        var del = t.closest("[data-rule-del]");
+        if (del) {
+          state.rules = state.rules.filter(function (r) { return r.id !== del.getAttribute("data-rule-del"); });
+          renderRules(); toast("Rule deleted"); return;
+        }
+        var open = t.closest("[data-rule-open]");
+        if (open) {
+          var parts = open.getAttribute("data-rule-open").split(":");
+          if (state.chain !== parts[0]) setChain(parts[0]);
+          setView("pasar");
+          $("#searchInput").value = parts[1];
+          runSearch(parts[1]);
+        }
       });
       $("#positionsView").addEventListener("click", function (e) {
         var t = e.target.closest ? e.target : null;
@@ -6176,6 +7106,10 @@
     }, 5000);
     setInterval(refreshFeedPrices, 60000);
     setInterval(function () { if (currentView === "trenches") loadTrenches(true); }, 30000);
+    setInterval(tapeTick, 30000);
+    setTimeout(tapeTick, 5000);
+    setInterval(evalDevSellRules, 60000);
+    setTimeout(evalDevSellRules, 9000);
     </script>
   </body>
 </html>
