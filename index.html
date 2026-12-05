@@ -663,6 +663,17 @@
       .chain-tag .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
       .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--aman); margin-right: 6px; animation: pulse 1.6s ease-in-out infinite; vertical-align: 1px; }
 
+      /* ---------- Indikator status LIVE per chain ---------- */
+      .live-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+      .live-badge .lb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+      .live-badge.live { color: var(--aman); border-color: var(--aman); }
+      .live-badge.live .lb-dot { background: var(--aman); animation: pulse 1.6s ease-in-out infinite; }
+      .live-badge.slow { color: var(--waspada); border-color: var(--waspada); }
+      .live-badge.slow .lb-dot { background: var(--waspada); }
+      .live-pip { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); margin-left: 2px; flex: none; display: inline-block; }
+      .live-pip.on { background: var(--aman); animation: pulse 1.6s ease-in-out infinite; }
+      .live-pip.slow { background: var(--waspada); }
+
       /* ---------- Exit ladder ---------- */
       .ladder-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
       .ladder-row .tin { display: inline-flex; align-items: center; gap: 5px; }
@@ -780,6 +791,8 @@
           <option value="chg">24h gain</option>
         </select>
         <span class="spacer"></span>
+        <span class="live-badge" id="liveBadge" hidden></span>
+        <button type="button" class="mini-btn" id="liveRetryBtn" style="display:none">Retry live</button>
         <span class="updated mono" id="updatedAt">Loading data…</span>
       </div>
     </div>
@@ -1023,7 +1036,7 @@
     <section class="feat-wrap" id="trenchesView" aria-label="Trenches — new tokens from launchpads">
       <div class="feat-head">
         <h2>Trenches</h2>
-        <p>Feed of the newest tokens appearing from launchpads &amp; DEXes (on Solana, mostly pump.fun) — auto-refreshed. Each row shows age, MC, 5m/1h moves, security badges, holder stats, and dev holdings from on-chain verification. Tap a row to open the full token detail (chart, Bubble Maps, Dev Analysis). Quick Buy uses your first Profile quick-buy amount — you sign it yourself in your wallet.</p>
+        <p>Feed of the newest tokens appearing from launchpads &amp; DEXes (on Solana, mostly pump.fun). On EVM chains new pairs are detected <b>live on-chain</b> — Tapis polls the main DEX factories (PairCreated/PoolCreated logs) and the Uniswap V4 PoolManager (Initialize logs) every ±12 seconds, so a pair appears here seconds after it is created, on top of the GeckoTerminal/DexScreener lists. Each row shows age, MC, 5m/1h moves, security badges, holder stats, and dev holdings from on-chain verification. Tap a row to open the full token detail (chart, Bubble Maps, Dev Analysis). Quick Buy uses your first Profile quick-buy amount — you sign it yourself in your wallet.</p>
       </div>
       <div class="seg" role="group" aria-label="Trenches mode" style="margin-top:14px">
         <button type="button" id="ttabSemua" aria-pressed="true">All New</button>
@@ -1031,7 +1044,7 @@
       </div>
       <div class="feat-card" id="trenchAlertCard">
         <h3>Trenches Alerts — Migrated Snipe &amp; Dev Sell</h3>
-        <p class="sub">Two automatic watches that run <b>while the Tapis tab is open</b> (refreshed every ±30 seconds). <b>Migrated Snipe</b> alerts you as soon as a pump.fun token is detected as migrated/graduated to Raydium/PumpSwap — the <b>Migrating</b> tab above collects them. <b>Dev Sell</b> watches the dev/creator balance of tokens whose Dev Analysis you opened: if the dev holding drops ≥50% from the initial watch value, you are alerted right away. Both can also be toggled in Profile → Notification Settings.</p>
+        <p class="sub">Two automatic watches that run <b>while the Tapis tab is open</b> (list refreshed every ±30 seconds; on EVM chains new pairs also stream in live from on-chain factory &amp; Uniswap V4 PoolManager logs every ±12 seconds). <b>Migrated Snipe</b> alerts you as soon as a pump.fun token is detected as migrated/graduated to Raydium/PumpSwap — the <b>Migrating</b> tab above collects them. <b>Dev Sell</b> watches the dev/creator balance of tokens whose Dev Analysis you opened: if the dev holding drops ≥50% from the initial watch value, you are alerted right away. Both can also be toggled in Profile → Notification Settings.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <button type="button" class="toggle-btn" id="tgMigrated" aria-pressed="true"><span class="track"></span>Migrated Snipe Alert</button>
           <button type="button" class="toggle-btn" id="tgDevSell" aria-pressed="true"><span class="track"></span>Dev Sell Alert</button>
@@ -1135,8 +1148,8 @@
           <span class="spacer" style="flex:1"></span>
           <span class="updated mono" id="tapeStatus">Warming up the streams…</span>
         </div>
-        <div class="tape-list" id="tapeList" style="margin-top:12px"><p class="sub">Collecting the first trades — wallet-level trades come from Solana pool transactions and the wallets you follow; pool-level trades come from GeckoTerminal on every EVM chain listed here, Robinhood &amp; Elysium included.</p></div>
-        <div class="honest" style="margin-top:12px"><b>Honest about the stream:</b> the tape only flows <b>while this tab is open</b> — Tapis has no server watching the chains 24/7 for this page. Entries are labelled by source so you can tell a real wallet trade from an aggregate flow estimate.</div>
+        <div class="tape-list" id="tapeList" style="margin-top:12px"><p class="sub">Collecting the first trades — wallet-level trades come from Solana pool transactions and the wallets you follow; on EVM chains they are read directly from on-chain Swap logs of the hottest pools (GeckoTerminal pool trades are the fallback when a chain RPC refuses).</p></div>
+        <div class="honest" style="margin-top:12px"><b>Honest about the stream:</b> the tape only flows <b>while this tab is open</b> — Tapis has no server watching the chains 24/7 for this page. Entries are labelled by source so you can tell a real on-chain swap from a GeckoTerminal-reported trade. If a chain RPC rate-limits, that chain tape slows down and the Market status badge says so.</div>
       </div>
     </section>
 
@@ -1421,7 +1434,7 @@
 
     <footer>
       <div class="disc">
-        <span><strong>How it works:</strong> price, liquidity, and volume data come directly from DexScreener on Solana, and on EVM chains from GeckoTerminal's per-chain trending/new pool lists (with DexScreener as fallback) — the active source is shown above the token list. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data (it covers every chain listed here, including HyperEVM, Robinhood, and Elysium); when GeckoTerminal has no candles for a pool, candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
+        <span><strong>How it works:</strong> price, liquidity, and volume data come directly from DexScreener on Solana, and on EVM chains from GeckoTerminal's per-chain trending/new pool lists (with DexScreener as fallback) — the active source is shown above the token list. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data (it covers every chain listed here, including HyperEVM, Robinhood, and Elysium); when GeckoTerminal has no candles for a pool, candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Live engine: on EVM chains Tapis also polls the main DEX factories and the Uniswap V4 PoolManager directly via each chain public RPC (PairCreated/PoolCreated + Initialize logs, ±12s on the active chain) so brand-new pairs — including Uniswap V4 pools, which have no factory — stream into New Releases/Trenches within seconds, reads pool Swap logs on-chain for the Live Trade Tape, and refreshes the prices of visible tokens every ±12 seconds (DexScreener first, GeckoTerminal as fallback). Polling is adaptive per chain: when an RPC rate-limits, that chain slows down with backoff and the status badge honestly reads LIVE SLOW with a retry button instead of pretending to be live; Elysium has no standard public DEX factory, so there the live layer is price refresh only and new pools arrive via the GeckoTerminal lists. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
         <span><strong>Important:</strong> memecoins are extremely risky — prices can fall to zero in minutes and some tokens are scams. The Risk Score is a screening aid from public data, not a safety guarantee and not financial advice. Always do your own research (DYOR) and only use funds you can afford to lose.</span>
       </div>
     </footer>
@@ -1537,6 +1550,68 @@
        tampilan (ethereum/polygon/avalanche/…) membuat API GT menjawab 404. Pemetaan di
        bawah terverifikasi live (trending_pools, new_pools, OHLCV, trades) untuk semua chain. */
     var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana", hyperevm: "hyperevm", robinhood: "robinhood", elysium: "elysium" };
+    /* Factory DEX utama per chain EVM untuk deteksi pair baru on-chain (log PairCreated/PoolCreated).
+       Semua alamat diverifikasi on-chain saat build: kode kontrak ada + allPairsLength()/owner() menjawab,
+       HyperSwap & Robinhood & QuickSwap & Uniswap V2 Arbitrum diselesaikan dari factory() milik router/NPM chain itu sendiri,
+       dan PairCreated Uniswap V2 Base + Arbitrum terbukti cocok dengan pool yang benar-benar baru dibuat.
+       Elysium tidak punya factory DEX publik standar (likuiditasnya di PoolManager launchpad) — tidak dikarang;
+       chain itu ditandai jujur sebagai meta-live (harga tetap refresh cepat, pair baru lewat daftar GeckoTerminal). */
+    var LIVE_FACTORIES = {
+      ethereum: [
+        { addr: "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f", kind: "v2", dex: "Uniswap V2" },
+        { addr: "0x1f98431c8ad98523631ae4a59f267346ea31f984", kind: "v3", dex: "Uniswap V3" }
+      ],
+      base: [
+        { addr: "0x8909dc15e40173ff4699343b6eb8132c65e18ec6", kind: "v2", dex: "Uniswap V2" },
+        { addr: "0x33128a8fc17869897dce68ed026d694621f6fdfd", kind: "v3", dex: "Uniswap V3" }
+      ],
+      bsc: [
+        { addr: "0xca143ce32fe78f1f7019d7d551a6402fc5350c73", kind: "v2", dex: "PancakeSwap V2" },
+        { addr: "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865", kind: "v3", dex: "PancakeSwap V3" }
+      ],
+      arbitrum: [
+        { addr: "0xf1d7cc64fb4452f05c498126312ebe29f30fbcf9", kind: "v2", dex: "Uniswap V2" },
+        { addr: "0xc35dadb65012ec5796536bd9864ed8773abc74c4", kind: "v2", dex: "SushiSwap V2" },
+        { addr: "0x6eccab422d763ac031210895c81787e87b43a652", kind: "v2", dex: "Camelot V2" },
+        { addr: "0x1f98431c8ad98523631ae4a59f267346ea31f984", kind: "v3", dex: "Uniswap V3" }
+      ],
+      optimism: [
+        { addr: "0x1f98431c8ad98523631ae4a59f267346ea31f984", kind: "v3", dex: "Uniswap V3" }
+      ],
+      polygon: [
+        { addr: "0x5757371414417b8c6caad45baef941abc7d3ab32", kind: "v2", dex: "QuickSwap V2" },
+        { addr: "0x1f98431c8ad98523631ae4a59f267346ea31f984", kind: "v3", dex: "Uniswap V3" }
+      ],
+      avalanche: [
+        { addr: "0x9ad6c38be94206ca50bb0d90783181662f0cfa10", kind: "v2", dex: "Trader Joe" }
+      ],
+      hyperevm: [
+        { addr: "0x724412c00059bf7d6ee7d4a1d0d5cd4de3ea1c48", kind: "v2", dex: "HyperSwap V2" }
+      ],
+      robinhood: [
+        { addr: "0x1f7d7550b1b028f7571e69a784071f0205fd2efa", kind: "v3", dex: "Uniswap V3" }
+      ]
+    };
+    /* PoolManager Uniswap V4 per chain. Pool V4 TIDAK dibuat lewat factory — pool lahir dari
+       event Initialize di kontrak singleton PoolManager, jadi deteksinya memantau log Initialize
+       di alamat ini. Alamat dari halaman deployments resmi Uniswap v4, diverifikasi on-chain saat
+       build: eth_getCode menjawab 24.009 byte (bytecode PoolManager yang sama) di semua chain di
+       bawah dan log Initialize benar-benar terbit — Ethereum 108 log/2.000 blok, Optimism 45/2.000,
+       Base 6/500, Polygon 1/500, Avalanche 33/50.000; di Arbitrum sebuah poolId Initialize cocok
+       1:1 dengan pool uniswap-v4 di GeckoTerminal new_pools, dan di BNB Chain GT menampilkan pool
+       uniswap-v4-bsc yang baru dibuat beberapa menit sebelum build (tarik log langsung dari
+       sandbox kena limit RPC dataseed/publicnode, bukan karena alamatnya salah).
+       Chain tanpa deployment V4 resmi (HyperEVM, Robinhood, Elysium) TIDAK dikarang — di sana
+       pair V4 tetap masuk lewat daftar GeckoTerminal seperti sebelumnya. */
+    var LIVE_V4_MANAGERS = {
+      ethereum: "0x000000000004444c5dc75cb358380d2e3de08a90",
+      base: "0x498581ff718922c3f8e6a244956af099b2652b2b",
+      bsc: "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
+      arbitrum: "0x360e68faccca8ca495c1b759fd9eee466db9fb32",
+      optimism: "0x9a13f98cb987694c9f086b1f5eb990eea8264ec3",
+      polygon: "0x67366782805870060151383f4bbff9dab53e5cd6",
+      avalanche: "0x06380c0e0912312b5150364b9dc4542ba0dbbc85"
+    };
     /* Semua panggilan GeckoTerminal lewat sini: rate limit gratis GT (HTTP 429 — paling
        sering menimpa Elysium) di-retry SEKALI setelah jeda, bukan langsung menyerah ke fallback. */
     function fetchGtJson(url) {
@@ -1703,10 +1778,18 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })
       }, 12000).then(function (r) {
-        if (!r.ok) throw new Error("RPC HTTP " + r.status);
+        if (!r.ok) {
+          var err = new Error("RPC HTTP " + r.status);
+          err.status = r.status;
+          throw err;
+        }
         return r.json();
       }).then(function (j) {
-        if (j.error) throw new Error(j.error.message || "RPC error");
+        if (j.error) {
+          var jerr = new Error(j.error.message || "RPC error");
+          if (j.error.code === 429 || /rate|too many|limit/i.test(jerr.message)) jerr.status = 429;
+          throw jerr;
+        }
         return j.result;
       }).catch(function (e) {
         if (idx + 1 < chain.rpcs.length) return evmRpc(chain, method, params, idx + 1);
@@ -1947,6 +2030,7 @@
       }).then(function (pairs) {
         if (!state.datasets[chainId]) state.datasets[chainId] = { trending: null, baru: null };
         state.datasets[chainId][kind] = pairs;
+        if (kind === "baru") liveReapply(chainId);
         return pairs;
       });
     }
@@ -2054,7 +2138,10 @@
         " · MC " + fmtUsd(p.marketCap || p.fdv) + " · Liq " + fmtUsd(p.liquidity && p.liquidity.usd) + " · Herd " + (herd.hasData ? herd.score : "—") + " · " + timeAgo(p.pairCreatedAt);
       var chain = curChain();
       var qbAmt = chain.type === "solana" ? state.settings.quickSol[0] : state.settings.quickEvm[0];
-      return '<button type="button" class="trow' + sel + '" data-mint="' + esc(b.address) + '" aria-label="View details of ' + esc(b.name) + '">' +
+      var freshCls = "";
+      var fk = state.chain + ":" + (p.pairAddress || "").toLowerCase();
+      if (typeof liveFresh !== "undefined" && liveFresh[fk] && Date.now() - liveFresh[fk] < 30000) freshCls = " anim-in";
+      return '<button type="button" class="trow' + sel + freshCls + '" data-mint="' + esc(b.address) + '" aria-label="View details of ' + esc(b.name) + '">' +
         '<span class="c-tok tok">' + iconHtml(p) + '<span style="min-width:0"><span class="tok-name">' + esc(b.name) + '</span><br><span class="tok-sub">$' + esc(b.symbol) + " · " + timeAgo(p.pairCreatedAt) + " · " + esc(p.dexId || "") + "</span></span></span>" +
         '<span class="c-harga r"><span class="cell-main mono">' + fmtPrice(p.priceUsd) + '</span><br><span class="cell-sub ' + (chg >= 0 ? "up" : "down") + '">' + fmtPct(chg) + "</span></span>" +
         '<span class="c-mc r cell-main mono">' + fmtUsd(p.marketCap || p.fdv) + "</span>" +
@@ -2107,10 +2194,7 @@
       }
       el.innerHTML = pairs.map(rowHtml).join("");
     }
-    function setUpdated() {
-      var fs = state.feedStatus[state.chain] || {};
-      $("#updatedAt").textContent = "Updated " + nowWib() + " · " + curChain().name + " · Source: " + (fs.source || "DexScreener");
-    }
+    function setUpdated() { renderLiveStatus(); }
 
     /* ================= Muat data ================= */
     var refreshing = false;
@@ -3911,7 +3995,7 @@
       var wrap = $("#chainChips");
       wrap.innerHTML = CHAINS.map(function (c) {
         return '<button type="button" class="chain-chip" data-chain="' + c.id + '" aria-pressed="' + (state.chain === c.id ? "true" : "false") + '">' +
-          '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.name) + "</button>";
+          '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.name) + '<span class="live-pip" data-pip="' + c.id + '"></span>' + "</button>";
       }).join("");
       wrap.querySelectorAll("[data-chain]").forEach(function (el) {
         el.addEventListener("click", function () { setChain(el.getAttribute("data-chain")); });
@@ -3934,6 +4018,13 @@
       if (curChain().type === "solana") refreshSolBalance(); else refreshEvmBalance();
       renderList();
       refreshAll(false);
+      var lc = curChain();
+      if (lc.type === "evm" && liveSources(lc).length) {
+        var lr = liveRec(lc.id);
+        lr.nextAt = 0;
+        livePollChain(lc);
+      }
+      renderLiveStatus();
     }
 
     /* ================= Event global & init ================= */
@@ -3953,6 +4044,21 @@
       refreshAll(true);
       if (state.selectedAddr) ensureOnchain(state.selectedAddr);
       toast("Refreshing data…");
+    });
+    var liveRetryEl = $("#liveRetryBtn");
+    if (liveRetryEl) liveRetryEl.addEventListener("click", function () {
+      var chain = curChain();
+      if (chain.type === "evm" && liveSources(chain).length) {
+        var L = liveRec(chain.id);
+        L.failStreak = 0;
+        L.interval = LIVE_BASE_MS;
+        L.nextAt = 0;
+        L.lastErr = null;
+        livePollChain(chain);
+        toast("Retrying the live stream for " + chain.name + "…");
+      }
+      fastPriceRefresh();
+      renderLiveStatus();
     });
     $("#walletBtn").addEventListener("click", function () {
       if (curChain().type === "solana") {
@@ -4659,7 +4765,7 @@
           setTimeout(function () { if (state.chain === chainId) ensureOnchain(p.baseToken.address); }, i * 120);
         });
         if (curChain().type === "solana") pairs.slice(0, 12).forEach(loadTrenchDev);
-        $("#trUpdated").textContent = "Updated " + nowWib() + " · chain " + curChain().name + " (switch chains in the Market tab)";
+        renderLiveStatus();
       }).catch(function () {
         trenchBusy = false;
         grid.innerHTML = '<div class="list-msg"><div class="big">Trenches could not be loaded</div><div>The data source (DexScreener) is not responding. Check your connection, then reopen this tab to retry.</div></div>';
@@ -5947,14 +6053,486 @@
       }).catch(function () { /* abaikan */ });
     }
 
+    /* ================= Live Engine: semua chain EVM terasa live seperti Solana =================
+       Tiga jalur, semuanya dari browser selagi tab terbuka:
+       1) Pair baru on-chain: polling eth_getLogs PairCreated/PoolCreated di factory DEX utama
+          tiap chain (LIVE_FACTORIES) + Initialize di PoolManager Uniswap V4 (LIVE_V4_MANAGERS)
+          — chain aktif tiap ±12 detik, chain lain bergiliran ±60 detik.
+          Adaptif: error/429 menaikkan interval per chain (backoff s/d ±90 detik) dan statusnya
+          ditampilkan JUJUR sebagai "LIVE SLOW" + tombol Retry — tidak pura-pura live.
+       2) Harga live: pair yang sedang tampil di-refresh (harga/MC/volume/txns) tiap ±12 detik
+          via DexScreener, fallback GeckoTerminal pools/multi untuk pair yang tak dikenal DexScreener.
+       3) Tape EVM: log Swap on-chain per pool panas (lihat tapeEvmChain di bawah).
+       GeckoTerminal tetap sumber metadata/harga awal + fallback daftar seperti sebelumnya. */
+    var PAIR_CREATED_TOPIC = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9";
+    var POOL_CREATED_TOPIC = "0x783cca1c0412dd0d695e784568c96da2e9c22ff989357a2e8b1d9b2b4e6b7118";
+    /* Initialize(PoolId, currency0, currency1, fee, tickSpacing, hooks, sqrtPriceX96, tick) —
+       event lahirnya pool Uniswap V4 di PoolManager. Terverifikasi live di Arbitrum: poolId
+       dari log ini cocok dengan pool uniswap-v4 di GeckoTerminal new_pools. */
+    var V4_INITIALIZE_TOPIC = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438";
+    var LIVE_BASE_MS = 12000, LIVE_MAX_MS = 90000, LIVE_BG_MS = 60000;
+    var LIVE = {};            // chainId -> { lastBlock, lastOkAt, lastPollAt, nextAt, interval, failStreak, busy, lastErr, scheduled }
+    var liveFresh = {};       // "chain:pairAddr" -> timestamp kemunculan live (animasi baris baru)
+    var livePairCache = {};   // chainId -> [pair] hasil deteksi on-chain (dipertahankan lintas reload dataset)
+    var evmPairMeta = {};     // "chain:pairAddr" -> Promise<meta pool> untuk tape on-chain
+    var tapeEvmCursor = {};   // "chain:pairAddr" -> blok terakhir yang sudah dipindai tape
+    function liveRec(chainId) {
+      if (!LIVE[chainId]) LIVE[chainId] = { lastBlock: null, lastOkAt: 0, lastPollAt: 0, nextAt: 0, interval: LIVE_BASE_MS, failStreak: 0, busy: false, lastErr: null, scheduled: false };
+      return LIVE[chainId];
+    }
+    function liveFactories(chain) { return (chain && LIVE_FACTORIES[chain.id]) || []; }
+    function liveV4Manager(chain) { return (chain && LIVE_V4_MANAGERS[chain.id]) || null; }
+    /* Semua sumber deteksi pair baru satu chain: factory V2/V3 + PoolManager Uniswap V4
+       (bila chain itu punya deployment V4 resmi). Dipakai polling, scheduler, dan status —
+       satu query getLogs gabungan, topic Initialize hanya cocok di PoolManager. */
+    function liveSources(chain) {
+      var src = liveFactories(chain).slice();
+      var pm = liveV4Manager(chain);
+      if (pm) src.push({ addr: pm, kind: "v4", dex: "Uniswap V4" });
+      return src;
+    }
+    function liveErrKind(e) {
+      var m = String((e && e.message) || e || "");
+      if ((e && e.status === 429) || /429|rate|too many requests|limit reached|throttl/i.test(m)) return "rate";
+      if (/range|too many results|block range|exceed|response size/i.test(m)) return "range";
+      return "net";
+    }
+    function liveAgo(ts) {
+      if (!ts) return "—";
+      var s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+      if (s < 5) return "just now";
+      if (s < 60) return s + "s ago";
+      if (s < 3600) return Math.floor(s / 60) + "m ago";
+      return Math.floor(s / 3600) + "h ago";
+    }
+    function liveStatusInfo(chain) {
+      if (!chain) return { mode: "meta", label: "—", detail: "" };
+      if (chain.type === "solana") return { mode: "live", label: "LIVE", detail: "prices refresh ±12s" };
+      if (!liveSources(chain).length) return { mode: "meta", label: "META LIVE", detail: "prices refresh ±12s · no public DEX factory or V4 PoolManager on " + chain.name + " — new pools arrive via GeckoTerminal lists" };
+      var L = liveRec(chain.id);
+      if (L.failStreak > 0) return { mode: "slow", label: "LIVE SLOW", detail: chain.name + " RPC is rate-limiting — refreshing every ±" + Math.round(L.interval / 1000) + "s" };
+      if (!L.lastOkAt) return { mode: "meta", label: "CONNECTING", detail: "starting the on-chain poll…" };
+      return { mode: "live", label: "LIVE", detail: "on-chain new-pair poll ±" + Math.round(L.interval / 1000) + "s · last poll " + liveAgo(L.lastOkAt) };
+    }
+    function renderLiveStatus() {
+      var chain = curChain();
+      if (!chain) return;
+      var info = liveStatusInfo(chain);
+      var fs = state.feedStatus[chain.id] || {};
+      var ua = $("#updatedAt");
+      if (ua) ua.textContent = "Updated " + nowWib() + " · " + chain.name + " · Source: " + (fs.source || "DexScreener") + (info.detail ? " · " + info.detail : "");
+      var badge = $("#liveBadge");
+      if (badge) {
+        badge.hidden = false;
+        badge.className = "live-badge " + info.mode;
+        badge.innerHTML = '<span class="lb-dot"></span>' + esc(info.label);
+      }
+      var btn = $("#liveRetryBtn");
+      if (btn) btn.style.display = info.mode === "slow" ? "" : "none";
+      var tr = $("#trUpdated");
+      if (tr) tr.textContent = "Updated " + nowWib() + " · " + chain.name + " · " + info.label + (info.detail ? " · " + info.detail : "") + " (chain follows the Market tab)";
+      var ts = $("#tapeStatus");
+      if (ts) ts.textContent = "Live · updated " + new Date().toLocaleTimeString("en-US") + " · EVM trades read from on-chain Swap logs, Solana from pool transactions · refreshes every ±15s while this tab is open";
+      document.querySelectorAll("[data-pip]").forEach(function (el) {
+        var c = CHAIN_MAP[el.getAttribute("data-pip")];
+        var m = c ? liveStatusInfo(c).mode : "meta";
+        el.className = "live-pip" + (m === "live" ? " on" : m === "slow" ? " slow" : "");
+      });
+    }
+    function livePollOk(chain) {
+      var L = liveRec(chain.id);
+      L.failStreak = 0;
+      L.interval = LIVE_BASE_MS;
+      L.lastOkAt = Date.now();
+      L.lastErr = null;
+    }
+    function livePollChain(chain) {
+      var L = liveRec(chain.id);
+      var facs = liveSources(chain);
+      if (L.busy || !facs.length) return Promise.resolve();
+      L.busy = true;
+      L.lastPollAt = Date.now();
+      var addrs = facs.map(function (f) { return f.addr; });
+      var topics = [[PAIR_CREATED_TOPIC, POOL_CREATED_TOPIC, V4_INITIALIZE_TOPIC]];
+      return evmRpc(chain, "eth_blockNumber", []).then(function (hex) {
+        var latest = hexNum(hex);
+        if (L.lastBlock == null) { L.lastBlock = latest; livePollOk(chain); return null; }
+        if (latest <= L.lastBlock) { livePollOk(chain); return null; }
+        var from = L.lastBlock + 1;
+        if (latest - from > 6000) from = latest - 6000;
+        var q = { fromBlock: "0x" + from.toString(16), toBlock: "0x" + latest.toString(16), address: addrs, topics: topics };
+        return evmRpc(chain, "eth_getLogs", [q]).then(function (logs) {
+          L.lastBlock = latest;
+          livePollOk(chain);
+          return liveHandleNewLogs(chain, logs || [], facs);
+        }, function (err) {
+          /* Rentang/hasil terlalu besar untuk RPC publik: coba jendela kecil sekali sebelum menyerah ke backoff. */
+          if (liveErrKind(err) === "range" && latest - from > 400) {
+            var q2 = { fromBlock: "0x" + (latest - 400).toString(16), toBlock: "0x" + latest.toString(16), address: addrs, topics: topics };
+            return evmRpc(chain, "eth_getLogs", [q2]).then(function (logs) {
+              L.lastBlock = latest;
+              livePollOk(chain);
+              return liveHandleNewLogs(chain, logs || [], facs);
+            });
+          }
+          throw err;
+        });
+      }).then(function () {
+        L.busy = false;
+        L.nextAt = Date.now() + (chain.id === state.chain ? L.interval : Math.max(L.interval, LIVE_BG_MS));
+        renderLiveStatus();
+      }).catch(function (e) {
+        L.busy = false;
+        L.failStreak++;
+        L.lastErr = e;
+        L.interval = Math.min(LIVE_MAX_MS, LIVE_BASE_MS * Math.pow(2, L.failStreak));
+        L.nextAt = Date.now() + L.interval;
+        renderLiveStatus();
+      });
+    }
+    function decodeAbiString(hex) {
+      if (!hex || hex === "0x") return "";
+      try {
+        if (hex.length >= 130) {
+          var len = parseInt(hex.slice(66, 130), 16);
+          if (len > 0 && len <= 200) {
+            var s = "";
+            for (var i = 0; i < len; i++) {
+              var c = parseInt(hex.slice(130 + i * 2, 132 + i * 2), 16);
+              if (c) s += String.fromCharCode(c);
+            }
+            if (s) return s;
+          }
+        }
+        var out = "";
+        for (var j = 2; j + 1 < hex.length && j < 66; j += 2) {
+          var ch = parseInt(hex.slice(j, j + 2), 16);
+          if (!ch) break;
+          out += String.fromCharCode(ch);
+        }
+        return out;
+      } catch (e) { return ""; }
+    }
+    function liveStubPair(chain, it) {
+      /* Pair sangat baru yang belum diindeks DexScreener: metadata dibaca langsung dari kontrak token. */
+      return Promise.all([
+        evmCall(chain, it.base, "0x06fdde03").then(decodeAbiString).catch(function () { return ""; }),
+        evmCall(chain, it.base, "0x95d89b41").then(decodeAbiString).catch(function () { return ""; })
+      ]).then(function (r) {
+        var sym = (r[1] || "").trim() || "?";
+        var name = (r[0] || "").trim() || sym;
+        return {
+          chainId: chain.id,
+          dexId: it.dex,
+          pairAddress: it.pair,
+          url: chain.explorer + "/token/" + it.base,
+          srcName: "On-chain",
+          baseToken: { address: it.base, name: name, symbol: sym },
+          quoteToken: { address: it.quote, name: "", symbol: it.quote.toLowerCase() === (chain.wrapped || "").toLowerCase() ? "W" + chain.native : "" },
+          priceNative: null, priceUsd: null,
+          txns: { m5: { buys: 0, sells: 0 }, h1: { buys: 0, sells: 0 }, h6: { buys: 0, sells: 0 }, h24: { buys: 0, sells: 0 } },
+          volume: { m5: 0, h1: 0, h6: 0, h24: 0 },
+          priceChange: { m5: 0, h1: 0, h6: 0, h24: 0 },
+          liquidity: { usd: null, base: 0, quote: 0 },
+          fdv: null, marketCap: null,
+          pairCreatedAt: it.createdAt || Date.now(),
+          info: {}
+        };
+      });
+    }
+    function liveHandleNewLogs(chain, logs, facs) {
+      try {
+        var byAddr = {};
+        facs.forEach(function (f) { byAddr[f.addr] = f; });
+        var seen = {}, items = [];
+        (logs || []).forEach(function (lg) {
+          if (!lg.topics || lg.topics.length < 3 || !lg.data) return;
+          var fac = byAddr[(lg.address || "").toLowerCase()];
+          if (!fac) return;
+          var pairAddr = null, tok0 = null, tok1 = null;
+          if (lg.topics[0] === V4_INITIALIZE_TOPIC) {
+            /* Uniswap V4: tidak ada kontrak pair — identitas pool adalah PoolId (topics[1],
+               bytes32 penuh, sama seperti alamat pool V4 di DexScreener/GeckoTerminal);
+               currency0/currency1 adalah topik terindeks di topics[2]/topics[3]. */
+            if (lg.topics.length < 4) return;
+            pairAddr = lg.topics[1].toLowerCase();
+            tok0 = "0x" + lg.topics[2].slice(-40);
+            tok1 = "0x" + lg.topics[3].slice(-40);
+          } else if (lg.topics[0] === PAIR_CREATED_TOPIC) {
+            if (lg.data.length >= 66) pairAddr = "0x" + lg.data.slice(2, 66).slice(-40);
+            tok0 = "0x" + lg.topics[1].slice(-40);
+            tok1 = "0x" + lg.topics[2].slice(-40);
+          } else {
+            if (lg.data.length >= 130) pairAddr = "0x" + lg.data.slice(66, 130).slice(-40);
+            tok0 = "0x" + lg.topics[1].slice(-40);
+            tok1 = "0x" + lg.topics[2].slice(-40);
+          }
+          if (!pairAddr) return;
+          var key = pairAddr.toLowerCase();
+          if (seen[key]) return;
+          seen[key] = 1;
+          items.push({ pair: pairAddr, t0: tok0, t1: tok1, dex: fac.dex, block: hexNum(lg.blockNumber) });
+        });
+        if (!items.length) return Promise.resolve();
+        items = items.slice(-12);
+        var blocks = {};
+        items.forEach(function (it) { blocks[it.block] = 1; });
+        return Promise.all(Object.keys(blocks).map(function (b) {
+          return evmRpc(chain, "eth_getBlockByNumber", ["0x" + Number(b).toString(16), false]).then(function (blk) {
+            blocks[b] = blk && blk.timestamp ? hexNum(blk.timestamp) * 1000 : Date.now();
+          }).catch(function () { blocks[b] = Date.now(); });
+        })).then(function () {
+          var w = (chain.wrapped || "").toLowerCase();
+          var zeroAddr = "0x0000000000000000000000000000000000000000";
+          items.forEach(function (it) {
+            /* Pool V4 native memakai address(0) sebagai currency — perlakukan seperti
+               wrapped native supaya sisi tokennya yang jadi base. */
+            if (it.t0.toLowerCase() === zeroAddr) it.t0 = chain.wrapped;
+            if (it.t1.toLowerCase() === zeroAddr) it.t1 = chain.wrapped;
+            it.base = it.t0.toLowerCase() === w ? it.t1 : it.t0;
+            it.quote = it.base.toLowerCase() === it.t0.toLowerCase() ? it.t1 : it.t0;
+            it.createdAt = blocks[it.block] || Date.now();
+          });
+          var addrs = items.map(function (it) { return it.base; });
+          return pairsForAddresses(addrs, chain.id).then(function (found) {
+            var byPair = {}, byTok = {};
+            (found || []).forEach(function (p) {
+              if (p.pairAddress) byPair[p.pairAddress.toLowerCase()] = p;
+              if (p.baseToken && p.baseToken.address) byTok[p.baseToken.address.toLowerCase()] = p;
+            });
+            var jobs = items.map(function (it) {
+              var hit = byPair[it.pair.toLowerCase()] || byTok[it.base.toLowerCase()];
+              if (hit) return Promise.resolve(hit);
+              return liveStubPair(chain, it).catch(function () { return null; });
+            });
+            return Promise.all(jobs).then(function (pairs) {
+              liveMergePairs(chain, pairs.filter(Boolean));
+            });
+          });
+        }).catch(function () { /* pengayaan gagal — siklus berikut; blok sudah maju agar tidak banjir ulang */ });
+      } catch (e) { return Promise.resolve(); }
+    }
+    function liveMergePairs(chain, pairs) {
+      if (!pairs || !pairs.length) return;
+      var cid = chain.id;
+      if (!state.datasets[cid]) state.datasets[cid] = { trending: null, baru: null };
+      var d = state.datasets[cid];
+      if (!d.baru) d.baru = [];
+      var have = {};
+      d.baru.forEach(function (p) { have[(p.pairAddress || "").toLowerCase()] = 1; });
+      var fresh = [];
+      pairs.forEach(function (p) {
+        var k = (p.pairAddress || "").toLowerCase();
+        if (!k || have[k]) return;
+        have[k] = 1;
+        fresh.push(p);
+        liveFresh[cid + ":" + k] = Date.now();
+      });
+      if (!fresh.length) return;
+      fresh.sort(function (a, b) { return (b.pairCreatedAt || 0) - (a.pairCreatedAt || 0); });
+      d.baru = fresh.concat(d.baru).slice(0, 60);
+      if (!livePairCache[cid]) livePairCache[cid] = [];
+      livePairCache[cid] = fresh.concat(livePairCache[cid]).slice(0, 30);
+      if (cid !== state.chain) return;
+      if (currentView === "trenches" && state.trenchPairs) {
+        var th = {};
+        state.trenchPairs.forEach(function (p) { th[(p.pairAddress || "").toLowerCase()] = 1; });
+        var add = fresh.filter(function (p) { return !th[(p.pairAddress || "").toLowerCase()]; });
+        if (add.length) {
+          state.trenchPairs = add.concat(state.trenchPairs);
+          scanTrenchAlerts(state.trenchPairs);
+          renderTrenches();
+        }
+      } else if (currentView === "pasar" && state.tab !== "search") {
+        renderList();
+      }
+      renderLiveStatus();
+    }
+    function liveReapply(chainId) {
+      var cache = livePairCache[chainId];
+      if (!cache || !cache.length) return;
+      var d = state.datasets[chainId];
+      if (!d || !d.baru) return;
+      var have = {};
+      d.baru.forEach(function (p) { have[(p.pairAddress || "").toLowerCase()] = 1; });
+      var add = cache.filter(function (p) { return !have[(p.pairAddress || "").toLowerCase()]; });
+      if (add.length) d.baru = add.concat(d.baru).slice(0, 60);
+    }
+    function liveScheduler() {
+      if (document.hidden) return;
+      var now = Date.now();
+      Object.keys(liveFresh).forEach(function (k) { if (now - liveFresh[k] > 90000) delete liveFresh[k]; });
+      CHAINS.forEach(function (chain, idx) {
+        if (chain.type !== "evm" || !liveSources(chain).length) return;
+        var L = liveRec(chain.id);
+        if (L.busy) return;
+        if (!L.scheduled) { L.scheduled = true; L.nextAt = now + idx * 1200; return; }
+        if (now >= L.nextAt) livePollChain(chain);
+      });
+    }
+    /* ================= Harga live: refresh pair yang tampil tiap ±12 detik ================= */
+    var priceBusy = false;
+    function mergePairPrices(target, src) {
+      if (!target || !src) return;
+      if (src.priceUsd != null) target.priceUsd = src.priceUsd;
+      if (src.priceNative != null) target.priceNative = src.priceNative;
+      if (src.marketCap != null) target.marketCap = src.marketCap;
+      if (src.fdv != null) target.fdv = src.fdv;
+      if (src.liquidity) target.liquidity = src.liquidity;
+      if (src.volume) target.volume = src.volume;
+      if (src.txns) target.txns = src.txns;
+      if (src.priceChange) target.priceChange = src.priceChange;
+      if (!target.pairCreatedAt && src.pairCreatedAt) target.pairCreatedAt = src.pairCreatedAt;
+      if (src.info && src.info.imageUrl && !(target.info && target.info.imageUrl)) target.info = src.info;
+      if (src.baseToken && src.baseToken.name && (!target.baseToken.name || target.baseToken.name === target.baseToken.symbol || target.baseToken.name === "?")) target.baseToken.name = src.baseToken.name;
+      if (src.dexId && (!target.dexId || target.srcName === "On-chain")) target.dexId = src.dexId;
+    }
+    function afterPriceMerge(chain) {
+      state.lastPriceAt = Date.now();
+      if (chain.id !== state.chain) return;
+      if (currentView === "pasar" && state.tab !== "search") renderList();
+      if (currentView === "trenches") renderTrenches();
+      renderLiveStatus();
+    }
+    function fastPriceRefresh() {
+      if (priceBusy || document.hidden) return;
+      var chain = curChain();
+      if (!chain) return;
+      var d = state.datasets[chain.id];
+      var seen = {}, list = [];
+      function collect(arr) {
+        (arr || []).forEach(function (p) {
+          if (!p || !p.baseToken || !p.baseToken.address) return;
+          var a = p.baseToken.address.toLowerCase();
+          if (seen[a]) return;
+          seen[a] = 1;
+          list.push(p);
+        });
+      }
+      if (d) { collect(d.trending); collect(d.baru); }
+      if (chain.id === state.chain) collect(state.trenchPairs);
+      if (!list.length) return;
+      priceBusy = true;
+      var addrs = list.slice(0, 30).map(function (p) { return p.baseToken.address; });
+      pairsForAddresses(addrs, chain.id).then(function (found) {
+        var byTok = {};
+        (found || []).forEach(function (p) { if (p.baseToken && p.baseToken.address) byTok[p.baseToken.address.toLowerCase()] = p; });
+        var missing = [];
+        list.forEach(function (p) {
+          var f = byTok[p.baseToken.address.toLowerCase()];
+          if (f) mergePairPrices(p, f);
+          else missing.push(p);
+        });
+        var net = GT_NETWORK[chain.id];
+        if (missing.length && net && chain.type === "evm") {
+          var poolAddrs = missing.map(function (p) { return p.pairAddress; }).filter(function (a) { return a && !/^0x[0-9a-f]{64}$/i.test(a); }).slice(0, 30);
+          if (poolAddrs.length) {
+            return fetchGtJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/multi/" + poolAddrs.join(",") + "?include=base_token,quote_token,dex").then(function (j) {
+              var inc = {};
+              (j.included || []).forEach(function (x) { if (x && x.id) inc[x.id] = x.attributes || {}; });
+              var byPool = {};
+              (j.data || []).forEach(function (pool) {
+                var gp = gtPoolToPair(pool, inc, chain);
+                if (gp && gp.pairAddress) byPool[gp.pairAddress.toLowerCase()] = gp;
+              });
+              missing.forEach(function (p) {
+                var g = byPool[(p.pairAddress || "").toLowerCase()];
+                if (g) mergePairPrices(p, g);
+              });
+            }).catch(function () { /* GT membatasi laju — siklus berikut */ }).then(function () { afterPriceMerge(chain); });
+          }
+        }
+        afterPriceMerge(chain);
+      }).catch(function () { /* abaikan — siklus berikut */ }).then(function () { priceBusy = false; });
+    }
+    /* ================= Tape EVM dari log Swap on-chain ================= */
+    function tapeEvmPairMeta(chain, p) {
+      var key = chain.id + ":" + (p.pairAddress || "").toLowerCase();
+      if (evmPairMeta[key]) return evmPairMeta[key];
+      var pairAddr = p.pairAddress;
+      var pr = Promise.all([evmCall(chain, pairAddr, "0x0dfe1681"), evmCall(chain, pairAddr, "0xd21220a7")]).then(function (res) {
+        var t0 = "0x" + String(res[0] || "").slice(-40).toLowerCase();
+        var t1 = "0x" + String(res[1] || "").slice(-40).toLowerCase();
+        if (!/^0x[0-9a-f]{40}$/.test(t0) || !/^0x[0-9a-f]{40}$/.test(t1)) throw new Error("bukan pool standar");
+        var baseAddr = (p.baseToken.address || "").toLowerCase();
+        var baseIs0 = baseAddr === t0;
+        if (!baseIs0 && baseAddr !== t1) throw new Error("token pair tidak cocok");
+        return evmCall(chain, pairAddr, "0x0902f1ac").then(function (hex) {
+          return hex && hex.length >= 194 ? "v2" : "v3";
+        }).catch(function () { return "v3"; }).then(function (proto) {
+          return Promise.all([ensureEvmDecimals(chain, p.baseToken.address), ensureEvmDecimals(chain, baseIs0 ? t1 : t0)]).then(function (decs) {
+            return { proto: proto, baseIs0: baseIs0, decB: decs[0], decQ: decs[1], dec0: baseIs0 ? decs[0] : decs[1], dec1: baseIs0 ? decs[1] : decs[0] };
+          });
+        });
+      });
+      pr.catch(function () { delete evmPairMeta[key]; });
+      evmPairMeta[key] = pr;
+      return pr;
+    }
+    function tapeEvmChain(chain, pairs) {
+      var hot = (pairs || []).filter(function (p) { return p.pairAddress && !/^0x[0-9a-f]{64}$/i.test(p.pairAddress); })
+        .sort(function (a, b) { return ((b.volume && b.volume.h24) || 0) - ((a.volume && a.volume.h24) || 0); }).slice(0, 3);
+      if (!hot.length) return Promise.resolve(false);
+      return evmRpc(chain, "eth_blockNumber", []).then(function (hex) {
+        var latest = hexNum(hex);
+        var jobs = hot.map(function (p) {
+          var key = chain.id + ":" + p.pairAddress.toLowerCase();
+          var cursor = tapeEvmCursor[key];
+          if (cursor == null) { tapeEvmCursor[key] = latest; return Promise.resolve(); }
+          var from = Math.max(cursor + 1, latest - 2500);
+          if (from > latest) { tapeEvmCursor[key] = latest; return Promise.resolve(); }
+          return evmRpc(chain, "eth_getLogs", [{ fromBlock: "0x" + from.toString(16), toBlock: "0x" + latest.toString(16), address: p.pairAddress, topics: [[V2_SWAP_TOPIC, V3_SWAP_TOPIC]] }]).then(function (logs) {
+            tapeEvmCursor[key] = latest;
+            if (!logs || !logs.length) return;
+            var metaRef = null;
+            return tapeEvmPairMeta(chain, p).then(function (meta) {
+              metaRef = meta;
+              return attachEvmTimestamps(chain, logs.slice(-16));
+            }).then(function (lgs) {
+              var meta = metaRef;
+              if (!meta) return;
+              var priceUsd = parseFloat(p.priceUsd) || 0;
+              lgs.slice(-8).forEach(function (lg) {
+                var isV2 = lg.topics && lg.topics[0] === V2_SWAP_TOPIC;
+                var tr = isV2 ? parseV2Swap(lg, meta.baseIs0, meta.decB, meta.decQ) : parseSqrtSwap(lg, meta.baseIs0, meta.dec0, meta.dec1, meta.decB);
+                if (!tr || !lg.ts) return;
+                var side;
+                if (isV2) {
+                  var baseIn = meta.baseIs0 ? wordUint(lg.data, 0) : wordUint(lg.data, 1);
+                  side = baseIn > 0n ? "sell" : "buy";
+                } else {
+                  var aBase = meta.baseIs0 ? wordInt(lg.data, 0) : wordInt(lg.data, 1);
+                  side = aBase > 0n ? "sell" : "buy";
+                }
+                tapePush({
+                  id: "evm:" + lg.transactionHash + ":" + (lg.logIndex || ""),
+                  chain: chain.id, side: side, symbol: p.baseToken.symbol, mint: p.baseToken.address,
+                  wallet: lg.topics && lg.topics[2] ? "0x" + lg.topics[2].slice(-40) : null,
+                  amountTxt: fmtTokAmt(tr.baseAmt) + " $" + p.baseToken.symbol,
+                  usd: priceUsd > 0 ? tr.baseAmt * priceUsd : null, priceUsd: priceUsd || null,
+                  time: lg.ts, source: "On-chain swap · " + (isV2 ? "V2 pool" : "V3 pool")
+                });
+              });
+            }).catch(function () { /* meta/timestamp pool ini belum terbaca — siklus berikut */ });
+          }).catch(function () { /* RPC sibuk — kursor tidak maju, dicoba lagi siklus berikut */ });
+        });
+        return Promise.all(jobs).then(function () { return true; });
+      });
+    }
+    function tapeGtFallback(chain) {
+      var addrs = tapeAddrsFor(chain.id);
+      if (!addrs.length) return Promise.resolve();
+      return pairsForAddresses(addrs, chain.id).then(function (pairs) { return tapeGtChain(chain, pairs); }).catch(function () { /* abaikan */ });
+    }
+
     /* ================= Live Trade Tape =================
-       Tiga sumber jujur, semuanya selagi tab terbuka:
+       Sumber jujur, semuanya selagi tab terbuka:
        1) Solana: transaksi pool nyata via RPC — wallet trader dibaca dari pemilik
           akun token yang saldonya bergerak berlawanan dengan vault pool.
-       2) Chain yang dicakup GeckoTerminal: trade per-pool dari endpoint trades GT
-          (wallet = tx_from_address bila GT menyediakannya).
-       3) Robinhood & Elysium (tidak ada feed trade publik per-wallet dari browser):
-          estimasi aliran beli/jual agregat dari delta hitungan transaksi DexScreener.
+       2) Chain EVM: log Swap on-chain (V2/V3) dari pool-pool panas di dataset chain itu,
+          dipolling via RPC publik — wallet = alamat penerima swap. Bila jalur on-chain
+          chain itu gagal/tidak ada pool standarnya, fallback ke trade per-pool
+          GeckoTerminal (wallet = tx_from_address bila GT menyediakannya).
        Trade wallet yang di-follow ikut tampil dari state.feed. */
     var tapeBusy = false, tapeRot = 0;
     function tapeAddrsFor(chainId) {
@@ -6104,23 +6682,24 @@
         var jobs = [];
         var solAddrs = tapeAddrsFor("solana");
         if (solAddrs.length) jobs.push(pairsForAddresses(solAddrs, "solana").then(tapeSolana).catch(function () { /* abaikan */ }));
-        var gtChains = CHAINS.filter(function (c) { return GT_NETWORK[c.id] && c.id !== "solana"; });
+        var evmChains = CHAINS.filter(function (c) { return c.type === "evm"; });
         for (var i = 0; i < 3; i++) {
           (function (chain) {
-            var addrs = tapeAddrsFor(chain.id);
-            if (addrs.length) jobs.push(pairsForAddresses(addrs, chain.id).then(function (pairs) { return tapeGtChain(chain, pairs); }).catch(function () { /* abaikan */ }));
-          })(gtChains[(tapeRot + i) % gtChains.length]);
+            var dd = state.datasets[chain.id];
+            var dsPairs = dd ? (dd.trending || []).concat(dd.baru || []) : [];
+            if (dsPairs.length) {
+              jobs.push(tapeEvmChain(chain, dsPairs).then(function (ok) {
+                if (!ok) return tapeGtFallback(chain);
+              }).catch(function () { return tapeGtFallback(chain); }));
+            } else {
+              jobs.push(tapeGtFallback(chain));
+            }
+          })(evmChains[(tapeRot + i) % evmChains.length]);
         }
-        tapeRot = (tapeRot + 3) % gtChains.length;
-        ["robinhood", "elysium"].forEach(function (cid) {
-          if (GT_NETWORK[cid]) return; /* sudah dicakup GeckoTerminal — trade aslinya masuk lewat tapeGtChain di atas; estimasi flow hanya untuk chain di luar GT_NETWORK */
-          var addrs = tapeAddrsFor(cid);
-          if (addrs.length) jobs.push(pairsForAddresses(addrs, cid).then(function (pairs) { tapeFlowChain(cid, pairs); }).catch(function () { /* abaikan */ }));
-        });
+        tapeRot = (tapeRot + 3) % evmChains.length;
         return Promise.all(jobs);
       }).then(function () {
-        var st = $("#tapeStatus");
-        if (st) st.textContent = "Live · updated " + new Date().toLocaleTimeString("en-US") + " · refreshes every ±30s while this tab is open";
+        renderLiveStatus();
       }).catch(function () { /* abaikan */ }).then(function () { tapeBusy = false; });
     }
     function renderTape() {
@@ -7232,8 +7811,12 @@
     }, 5000);
     setInterval(refreshFeedPrices, 60000);
     setInterval(function () { if (currentView === "trenches") loadTrenches(true); }, 30000);
-    setInterval(tapeTick, 30000);
+    setInterval(tapeTick, 15000);
     setTimeout(tapeTick, 5000);
+    setInterval(liveScheduler, 4000);
+    setInterval(fastPriceRefresh, 12000);
+    setTimeout(fastPriceRefresh, 6000);
+    renderLiveStatus();
     setInterval(evalDevSellRules, 60000);
     setTimeout(evalDevSellRules, 9000);
     </script>
