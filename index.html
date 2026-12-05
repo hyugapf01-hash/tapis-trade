@@ -1135,7 +1135,7 @@
           <span class="spacer" style="flex:1"></span>
           <span class="updated mono" id="tapeStatus">Warming up the streams…</span>
         </div>
-        <div class="tape-list" id="tapeList" style="margin-top:12px"><p class="sub">Collecting the first trades — wallet-level trades come from Solana pool transactions and the wallets you follow; pool-level trades come from GeckoTerminal on the chains it covers; Robinhood &amp; Elysium show estimated buy/sell flow from DexScreener (no public wallet-level trade feed exists for them from a browser).</p></div>
+        <div class="tape-list" id="tapeList" style="margin-top:12px"><p class="sub">Collecting the first trades — wallet-level trades come from Solana pool transactions and the wallets you follow; pool-level trades come from GeckoTerminal on every EVM chain listed here, Robinhood &amp; Elysium included.</p></div>
         <div class="honest" style="margin-top:12px"><b>Honest about the stream:</b> the tape only flows <b>while this tab is open</b> — Tapis has no server watching the chains 24/7 for this page. Entries are labelled by source so you can tell a real wallet trade from an aggregate flow estimate.</div>
       </div>
     </section>
@@ -1421,7 +1421,7 @@
 
     <footer>
       <div class="disc">
-        <span><strong>How it works:</strong> price, liquidity, and volume data come directly from DexScreener on Solana, and on EVM chains from GeckoTerminal's per-chain trending/new pool lists (with DexScreener as fallback) — the active source is shown above the token list. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data for chains it covers (including HyperEVM), and for chains it does not cover (Robinhood, Elysium) candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
+        <span><strong>How it works:</strong> price, liquidity, and volume data come directly from DexScreener on Solana, and on EVM chains from GeckoTerminal's per-chain trending/new pool lists (with DexScreener as fallback) — the active source is shown above the token list. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data (it covers every chain listed here, including HyperEVM, Robinhood, and Elysium); when GeckoTerminal has no candles for a pool, candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
         <span><strong>Important:</strong> memecoins are extremely risky — prices can fall to zero in minutes and some tokens are scams. The Risk Score is a screening aid from public data, not a safety guarantee and not financial advice. Always do your own research (DYOR) and only use funds you can afford to lose.</span>
       </div>
     </footer>
@@ -1533,7 +1533,18 @@
       if (ctrl) o.signal = ctrl.signal;
       return fetch(url, o).then(function (r) { if (timer) clearTimeout(timer); return r; }, function (e) { if (timer) clearTimeout(timer); throw e; });
     }
-    var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana", hyperevm: "hyperevm" };
+    /* ID network GeckoTerminal TIDAK sama dengan slug tampilan chain — memakai slug
+       tampilan (ethereum/polygon/avalanche/…) membuat API GT menjawab 404. Pemetaan di
+       bawah terverifikasi live (trending_pools, new_pools, OHLCV, trades) untuk semua chain. */
+    var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana", hyperevm: "hyperevm", robinhood: "robinhood", elysium: "elysium" };
+    /* Semua panggilan GeckoTerminal lewat sini: rate limit gratis GT (HTTP 429 — paling
+       sering menimpa Elysium) di-retry SEKALI setelah jeda, bukan langsung menyerah ke fallback. */
+    function fetchGtJson(url) {
+      return fetchJson(url).catch(function (e) {
+        if (e && e.message === "HTTP 429") return sleepMs(2500).then(function () { return fetchJson(url); });
+        throw e;
+      });
+    }
     function sleepMs(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
     var CHAINS = [
       { id: "solana",    name: "Solana",    type: "solana", native: "SOL",  color: "#9945ff", explorer: "https://solscan.io", wrapped: "So11111111111111111111111111111111111111112" },
@@ -1887,7 +1898,7 @@
       if (!net) return Promise.resolve(null);
       var ep = kind === "trending" ? "trending_pools" : "new_pools";
       var url = "https://api.geckoterminal.com/api/v2/networks/" + net + "/" + ep + "?page=1&include=base_token,quote_token,dex";
-      return fetchJson(url).then(function (j) {
+      return fetchGtJson(url).then(function (j) {
         var inc = {};
         (j.included || []).forEach(function (x) { if (x && x.id) inc[x.id] = x.attributes || {}; });
         var pairs = [];
@@ -2273,7 +2284,7 @@
         var gtP = (function () {
           var net = GT_NETWORK[chain.id];
           if (!net) return Promise.resolve(null);
-          return fetchJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/tokens/" + encodeURIComponent(addr)).then(function (j) {
+          return fetchGtJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/tokens/" + encodeURIComponent(addr)).then(function (j) {
             return j && j.data && j.data.attributes ? j.data.attributes : null;
           }).catch(function () { return null; });
         })();
@@ -2509,8 +2520,9 @@
     /* ================= Grafik harga buatan sendiri (canvas) =================
        Candlestick + volume digambar manual di canvas — tanpa iframe/embed DexScreener sama sekali.
        Timeframe 1m/5m/15m/1j/4j/1d, garis MA 7 & 25, garis putus-putus + label harga terakhir.
-       Jalur utama: data OHLCV publik GeckoTerminal untuk chain yang dicakupnya (termasuk HyperEVM).
-       Jalur cadangan untuk chain yang TIDAK dicakup GeckoTerminal (Robinhood, Elysium, dst.):
+       Jalur utama: data OHLCV publik GeckoTerminal — ia mencakup semua chain di daftar ini
+       (termasuk HyperEVM, Robinhood, dan Elysium, lewat ID network di GT_NETWORK).
+       Jalur cadangan bila GeckoTerminal tidak punya candle untuk pool tertentu:
        candle dibangun sendiri dari log swap on-chain lewat RPC publik chain itu — persis cara
        GMGN menyusun grafiknya. Event Swap Uniswap V2/V3 dibaca dari kontrak pair, event Swap
        Uniswap V4 dibaca dari PoolManager berdasarkan pool ID, untuk Solana dibaca perubahan
@@ -2544,7 +2556,7 @@
         '<div class="chart-box"><canvas class="tapis-chart" id="tapisChart" height="300"></canvas></div>' +
         '<div class="chart-legend"><span><span class="sw" style="background:var(--accent)"></span>MA 7</span><span><span class="sw" style="background:#e08a00"></span>MA 25</span><span id="chartLast"></span></div>' +
         '<div class="chart-status" id="chartStatus">Loading chart data…</div>' +
-        '<div class="factor-note" id="chartNote">The chart is drawn by Tapis itself on canvas — not a third-party embed. Candle source: public GeckoTerminal OHLCV when the chain is covered; otherwise built from on-chain swap logs via that chain own RPC.</div>';
+        '<div class="factor-note" id="chartNote">The chart is drawn by Tapis itself on canvas — not a third-party embed. Candle source: public GeckoTerminal OHLCV; if it has no candles for this pool, built from on-chain swap logs via that chain own RPC.</div>';
     }
     function initChart(p) {
       var chain = curChain();
@@ -2608,7 +2620,7 @@
     }
     function fetchGtCandles(net, p, tfDef) {
       var url = "https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/ohlcv/" + tfDef.tf + "?aggregate=" + tfDef.agg + "&limit=180&currency=usd";
-      return fetchJson(url).then(function (j) {
+      return fetchGtJson(url).then(function (j) {
         var list = j && j.data && j.data.attributes && j.data.attributes.ohlcv_list;
         if (!list || !list.length) throw new Error("kosong");
         var candles = list.map(function (r) { return { t: r[0] * 1000, o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; })
@@ -2618,7 +2630,7 @@
         return candles;
       });
     }
-    /* ================= Fallback grafik on-chain (chain tanpa cakupan GeckoTerminal) ================= */
+    /* ================= Fallback grafik on-chain (bila GeckoTerminal tak punya candle pool ini) ================= */
     function loadChartOnchain(tfDef, cacheKey, myKey, gtTried) {
       var p = chartState.pair, chain = curChain();
       var st = $("#chartStatus");
@@ -6046,7 +6058,7 @@
       var hot = pairs.slice().sort(function (a, b) { return ((b.volume && b.volume.h24) || 0) - ((a.volume && a.volume.h24) || 0); }).slice(0, 2);
       return Promise.all(hot.map(function (p) {
         if (!p.pairAddress) return Promise.resolve();
-        return fetchJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/trades").then(function (j) {
+        return fetchGtJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/trades").then(function (j) {
           var list = (j && j.data) || [];
           list.slice(0, 8).forEach(function (tr) {
             var a = tr.attributes || {};
@@ -6101,6 +6113,7 @@
         }
         tapeRot = (tapeRot + 3) % gtChains.length;
         ["robinhood", "elysium"].forEach(function (cid) {
+          if (GT_NETWORK[cid]) return; /* sudah dicakup GeckoTerminal — trade aslinya masuk lewat tapeGtChain di atas; estimasi flow hanya untuk chain di luar GT_NETWORK */
           var addrs = tapeAddrsFor(cid);
           if (addrs.length) jobs.push(pairsForAddresses(addrs, cid).then(function (pairs) { tapeFlowChain(cid, pairs); }).catch(function () { /* abaikan */ }));
         });
