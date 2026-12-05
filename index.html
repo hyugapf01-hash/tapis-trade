@@ -1421,7 +1421,7 @@
 
     <footer>
       <div class="disc">
-        <span><strong>How it works:</strong> price, liquidity, and volume data for all chains are taken directly from DexScreener. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data for chains it covers (including HyperEVM), and for chains it does not cover (Robinhood, Elysium) candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
+        <span><strong>How it works:</strong> price, liquidity, and volume data come directly from DexScreener on Solana, and on EVM chains from GeckoTerminal's per-chain trending/new pool lists (with DexScreener as fallback) — the active source is shown above the token list. Security verification: on Solana it is checked directly against the blockchain (mint/freeze authority + holder concentration via RPC); on EVM chains it is checked via GoPlus Security (honeypot, buy/sell tax, mintable, owner, holder concentration). Solana swaps execute through Jupiter + Phantom; EVM swaps are routed by LiFi and signed in MetaMask. Token launches: on Solana via the pump.fun program (pump.fun IPFS metadata, transactions via PumpPortal) or a direct SPL mint via RPC; on EVM chains via deploying a fixed-supply ERC-20 contract from your own browser + creating a pool on that chain official DEX router (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — on Elysium only token deploy is available because its liquidity is concentrated in launchpad PoolManager V4 setups without a standard public router. Price charts are drawn in-house on canvas: from GeckoTerminal OHLCV data for chains it covers (including HyperEVM), and for chains it does not cover (Robinhood, Elysium) candles are built directly from on-chain swap logs via that chain public RPC — pool Swap events are read from the blockchain, each swap price is computed, then grouped per timeframe. Tracker/feed/order features run client-side from the visitor browser and are only active while the Tapis tab is open. Every transaction is signed by you in your own wallet — Tapis never holds private keys or your funds, and stores no one data.</span>
         <span><strong>Important:</strong> memecoins are extremely risky — prices can fall to zero in minutes and some tokens are scams. The Risk Score is a screening aid from public data, not a safety guarantee and not financial advice. Always do your own research (DYOR) and only use funds you can afford to lose.</span>
       </div>
     </footer>
@@ -1558,6 +1558,7 @@
       sort: "vol",
       datasets: {},              // chainId -> { trending: pairs|null, baru: pairs|null }
       feedRaw: {},               // 'trending'|'baru' -> daftar mentah DexScreener (semua chain)
+      feedStatus: {},            // chainId -> { source, emptyNote } sumber feed Market terakhir + alasan spesifik bila kosong
       searchPairs: null,
       searchLabel: "",
       selectedAddr: null,
@@ -1833,15 +1834,116 @@
         return state.feedRaw[kind];
       });
     }
-    function loadDataset(kind) {
-      var chainId = state.chain;
+    function loadDexPairs(kind, chainId) {
       return loadFeedRaw(kind).then(function (list) {
         var addrs = [];
         (list || []).forEach(function (it) {
           if (it.chainId === chainId && it.tokenAddress && addrs.indexOf(it.tokenAddress) < 0) addrs.push(it.tokenAddress);
         });
         return pairsForAddresses(addrs.slice(0, 60), chainId);
+      });
+    }
+    /* ================= Feed EVM via GeckoTerminal =================
+       Endpoint daftar global DexScreener (token-boosts / token-profiles) isinya hampir
+       selalu token Solana, jadi chain EVM tampil kosong. Untuk chain EVM yang dicakup
+       GeckoTerminal, daftar pair diambil per chain dari trending_pools / new_pools
+       GeckoTerminal lalu dikonversi ke bentuk pair DexScreener supaya baris daftar,
+       Herd Score, Skor Risiko, dan panel detail bekerja persis seperti baris Solana.
+       DexScreener tetap jadi fallback bila GeckoTerminal gagal/kosong. */
+    function gtNum(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+    function gtPoolToPair(pool, inc, chain) {
+      var a = (pool && pool.attributes) || {};
+      var rel = (pool && pool.relationships) || {};
+      function relAttr(r) { var d = r && r.data; return d && inc[d.id] ? inc[d.id] : null; }
+      var base = relAttr(rel.base_token), quote = relAttr(rel.quote_token), dex = relAttr(rel.dex);
+      if (!base || !base.address || !a.address) return null;
+      var txA = a.transactions || {}, volA = a.volume_usd || {}, chgA = a.price_change_percentage || {};
+      function tx(w) { var t = txA[w] || {}; return { buys: t.buys || 0, sells: t.sells || 0 }; }
+      function vol(w) { var n = gtNum(volA[w]); return n == null ? 0 : n; }
+      function chg(w) { var n = gtNum(chgA[w]); return n == null ? 0 : n; }
+      var created = a.pool_created_at ? Date.parse(a.pool_created_at) : NaN;
+      return {
+        chainId: chain.id,
+        dexId: dex && dex.name ? dex.name : "",
+        pairAddress: a.address,
+        url: "https://www.geckoterminal.com/" + GT_NETWORK[chain.id] + "/pools/" + a.address,
+        srcName: "GeckoTerminal",
+        baseToken: { address: base.address, name: base.name || base.symbol || "", symbol: base.symbol || "" },
+        quoteToken: quote && quote.address ? { address: quote.address, name: quote.name || quote.symbol || "", symbol: quote.symbol || "" } : { address: "", name: "", symbol: "" },
+        priceNative: a.base_token_price_native_currency != null ? String(a.base_token_price_native_currency) : null,
+        priceUsd: a.base_token_price_usd != null ? String(a.base_token_price_usd) : null,
+        txns: { m5: tx("m5"), h1: tx("h1"), h6: tx("h6"), h24: tx("h24") },
+        volume: { m5: vol("m5"), h1: vol("h1"), h6: vol("h6"), h24: vol("h24") },
+        priceChange: { m5: chg("m5"), h1: chg("h1"), h6: chg("h6"), h24: chg("h24") },
+        liquidity: { usd: gtNum(a.reserve_in_usd), base: 0, quote: 0 },
+        fdv: gtNum(a.fdv_usd),
+        marketCap: gtNum(a.market_cap_usd),
+        pairCreatedAt: isNaN(created) ? null : created,
+        info: base.image_url ? { imageUrl: base.image_url } : {}
+      };
+    }
+    function loadGtPairs(kind, chain) {
+      var net = GT_NETWORK[chain.id];
+      if (!net) return Promise.resolve(null);
+      var ep = kind === "trending" ? "trending_pools" : "new_pools";
+      var url = "https://api.geckoterminal.com/api/v2/networks/" + net + "/" + ep + "?page=1&include=base_token,quote_token,dex";
+      return fetchJson(url).then(function (j) {
+        var inc = {};
+        (j.included || []).forEach(function (x) { if (x && x.id) inc[x.id] = x.attributes || {}; });
+        var pairs = [];
+        (j.data || []).forEach(function (pool) {
+          var p = gtPoolToPair(pool, inc, chain);
+          if (p) pairs.push(p);
+        });
+        return bestPairsByToken(pairs, chain.id);
+      });
+    }
+    function setFeedStatus(chainId, source, emptyNote) {
+      state.feedStatus[chainId] = { source: source || null, emptyNote: emptyNote || null };
+    }
+    function loadDatasetEvm(kind, chain) {
+      var chainId = chain.id;
+      var label = kind === "trending" ? "trending pools" : "new pools";
+      var gtErr = null, gtEmpty = false;
+      var gtP = GT_NETWORK[chainId]
+        ? loadGtPairs(kind, chain).catch(function (e) { gtErr = e; return null; })
+        : Promise.resolve(null);
+      return gtP.then(function (gtPairs) {
+        if (gtPairs && gtPairs.length) {
+          setFeedStatus(chainId, "GeckoTerminal", null);
+          return gtPairs;
+        }
+        if (gtPairs) gtEmpty = true;
+        return loadDexPairs(kind, chainId).then(function (pairs) {
+          if (pairs.length) {
+            setFeedStatus(chainId, "DexScreener (fallback)", null);
+            return pairs;
+          }
+          var note;
+          if (!GT_NETWORK[chainId]) {
+            note = "GeckoTerminal does not cover the " + chain.name + " chain yet, and DexScreener's global token lists currently contain no " + chain.name + " pairs. Market data for this chain is genuinely thin right now — you can still look up any token by pasting its contract address (CA) in the search box above.";
+          } else if (gtErr) {
+            note = "GeckoTerminal did not respond for " + chain.name + " (" + (gtErr && gtErr.message ? gtErr.message : "network error") + ") and the DexScreener fallback list also has no " + chain.name + " pairs right now. This is usually a temporary API hiccup or the free rate limit — press Try again in a few seconds.";
+          } else {
+            note = "GeckoTerminal returned no " + label + " for " + chain.name + " on this load, and the DexScreener fallback list has no " + chain.name + " pairs either. The data exists — this is usually the free API rate limit — press Try again in a few seconds.";
+          }
+          setFeedStatus(chainId, null, note);
+          return [];
+        }, function () {
+          setFeedStatus(chainId, null, "Both market data sources failed to load for " + chain.name + " — GeckoTerminal " + (gtErr ? "did not respond (" + (gtErr.message || "network error") + ")" : "returned no " + label) + " and DexScreener could not be reached either. Check your connection, then press Try again.");
+          return [];
+        });
       }).then(function (pairs) {
+        if (!state.datasets[chainId]) state.datasets[chainId] = { trending: null, baru: null };
+        state.datasets[chainId][kind] = pairs;
+        return pairs;
+      });
+    }
+    function loadDataset(kind) {
+      var chain = curChain();
+      if (chain && chain.type === "evm") return loadDatasetEvm(kind, chain);
+      var chainId = state.chain;
+      return loadDexPairs(kind, chainId).then(function (pairs) {
         if (!state.datasets[chainId]) state.datasets[chainId] = { trending: null, baru: null };
         state.datasets[chainId][kind] = pairs;
         return pairs;
@@ -1980,15 +2082,24 @@
       if (state.tab !== "search" && !d[state.tab]) { renderSkeleton(); return; }
       if (!pairs.length) {
         var title = "No matching tokens";
-        var body = state.tab === "search"
-          ? "The search found no pair on the " + curChain().name + " chain for that keyword. Try another name, paste the full contract address (CA), or switch chains above."
-          : "Empty list from the data source for the " + curChain().name + " chain. Try refreshing again shortly.";
-        el.innerHTML = '<div class="list-msg"><div class="big">' + title + '</div><div>' + body + "</div></div>";
+        var body, retryBtn = "";
+        if (state.tab === "search") {
+          body = "The search found no pair on the " + curChain().name + " chain for that keyword. Try another name, paste the full contract address (CA), or switch chains above.";
+        } else {
+          var fs = state.feedStatus[state.chain] || {};
+          title = "No " + curChain().name + " tokens loaded";
+          body = fs.emptyNote || ("The data source returned an empty list for the " + curChain().name + " chain on this load. Press Try again — if it stays empty, the source itself is having a problem right now.");
+          retryBtn = '<div style="margin-top:14px"><button type="button" class="btn btn-accent" data-retry="1">Try again</button></div>';
+        }
+        el.innerHTML = '<div class="list-msg"><div class="big">' + title + '</div><div>' + body + "</div>" + retryBtn + "</div>";
         return;
       }
       el.innerHTML = pairs.map(rowHtml).join("");
     }
-    function setUpdated() { $("#updatedAt").textContent = "Updated " + nowWib() + " · " + curChain().name + " · Source: DexScreener"; }
+    function setUpdated() {
+      var fs = state.feedStatus[state.chain] || {};
+      $("#updatedAt").textContent = "Updated " + nowWib() + " · " + curChain().name + " · Source: " + (fs.source || "DexScreener");
+    }
 
     /* ================= Muat data ================= */
     var refreshing = false;
@@ -2969,7 +3080,7 @@
       var lb = scoreLabel(sc.total);
 
       var links = "";
-      if (p.url) links += '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">DexScreener</a>';
+      if (p.url) links += '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.srcName || "DexScreener") + "</a>";
       links += '<a href="' + esc(chain.explorer + "/token/" + b.address) + '" target="_blank" rel="noopener">Explorer</a>';
       if (p.info && p.info.websites && p.info.websites[0]) links += '<a href="' + esc(p.info.websites[0].url) + '" target="_blank" rel="noopener">Website</a>';
       if (p.info && p.info.socials) p.info.socials.forEach(function (s) {
@@ -3844,6 +3955,8 @@
     });
     $("#backdrop").addEventListener("click", closeDetail);
     $("#tokenList").addEventListener("click", function (e) {
+      var retryEl = e.target.closest ? e.target.closest("[data-retry]") : null;
+      if (retryEl) { e.stopPropagation(); renderSkeleton(); refreshAll(true); toast("Reloading " + curChain().name + " market data…"); return; }
       var buyEl = e.target.closest ? e.target.closest("[data-buy]") : null;
       var row = e.target.closest ? e.target.closest(".trow") : null;
       if (buyEl) { e.stopPropagation(); quickBuyMarket(buyEl.getAttribute("data-buy")); return; }
