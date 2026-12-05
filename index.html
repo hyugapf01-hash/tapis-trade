@@ -471,6 +471,52 @@
       .swatch { width: 40px; height: 40px; min-height: 2.5rem; border-radius: 10px; border: 2px solid var(--line-strong); padding: 0; }
       .swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
       .pnl-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      /* ---------- Menu Profil ---------- */
+      .btn-profile { width: 42px; height: 42px; min-height: 2.625rem; padding: 0; border-radius: 50%; flex: none; }
+      .btn-profile svg { display: block; }
+      .profile-backdrop { display: none; position: fixed; inset: 0; background: rgba(10, 8, 4, 0.55); z-index: 82; }
+      .profile-backdrop.show { display: block; }
+      .profile-modal { display: none; position: fixed; z-index: 86; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+      .profile-modal.show { display: block; }
+      .profile-in { padding: 18px 20px 22px; }
+      .profile-menu { list-style: none; margin: 14px 0 0; padding: 0; }
+      .profile-menu li { border-bottom: 1px solid var(--line); }
+      .profile-menu li:last-child { border-bottom: 0; }
+      .profile-menu button {
+        width: 100%; display: flex; align-items: center; gap: 13px; text-align: left;
+        background: transparent; border: 0; padding: 15px 4px; font-size: 15.5px; font-weight: 700; color: var(--ink);
+      }
+      .profile-menu button:hover { color: var(--accent-strong); }
+      .profile-menu .pm-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); }
+      .profile-menu .pm-chev { margin-left: auto; color: var(--muted); flex: none; }
+      .profile-sub { display: none; }
+      .profile-sub.show { display: block; }
+      .profile-back-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; font-weight: 800; font-size: 13.5px; color: var(--accent); padding: 6px 2px; min-height: 2.25rem; }
+      .pf-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 11px 0; border-bottom: 1px solid var(--line); }
+      .pf-row:last-child { border-bottom: 0; }
+      .pf-row .pf-main { flex: 1 1 220px; min-width: 0; }
+      .pf-row .pf-t { font-weight: 800; font-size: 14.5px; }
+      .pf-row .pf-d { font-size: 12.5px; color: var(--ink-2); margin-top: 1px; }
+      .pf-row input[type="text"], .pf-row select {
+        height: 40px; border: 1px solid var(--line-strong); border-radius: 9px; padding: 0 10px;
+        background: var(--surface); font-family: "IBM Plex Mono", monospace; font-size: 13.5px;
+      }
+      .pf-row input[type="text"] { width: 130px; }
+      .pf-status { font-size: 13px; font-weight: 600; border-radius: 10px; padding: 10px 12px; display: none; margin-top: 12px; }
+      .pf-status.show { display: block; }
+      .pf-status.info { background: var(--surface-2); color: var(--ink-2); }
+      .pf-status.err { background: var(--bahaya-bg); color: var(--bahaya); }
+      .pf-status.ok { background: var(--aman-bg); color: var(--aman); }
+      .wallet-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+      .wallet-card .wc-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .wallet-card .wc-addr { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; word-break: break-all; flex: 1 1 200px; }
+      .danger-zone { border: 1px solid var(--bahaya); background: var(--bahaya-bg); border-radius: 12px; padding: 13px 14px; margin-top: 14px; }
+      .danger-zone .dz-t { font-weight: 800; color: var(--bahaya); font-size: 14.5px; }
+      .danger-zone p { margin: 5px 0 0; font-size: 13px; color: var(--ink-2); }
+      /* ---------- Trenches: tab Migrating & alert ---------- */
+      .snipe-card { background: var(--aman-bg); border: 1px solid var(--aman); border-radius: 12px; padding: 12px 14px; margin-top: 10px; font-size: 13.5px; }
+      .snipe-card.devsell { background: var(--bahaya-bg); border-color: var(--bahaya); }
+      .mig-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; background: var(--aman-bg); color: var(--aman); margin-left: 6px; }
       @media (prefers-reduced-motion: reduce) {
         .sk { animation: none; }
         .toast { transition: none; }
@@ -509,6 +555,9 @@
         </div>
         <button class="btn btn-accent btn-wallet" id="walletBtn" type="button">
           <span id="walletBtnLabel">Hubungkan Wallet</span>
+        </button>
+        <button class="btn btn-profile" id="profileBtn" type="button" aria-label="Buka menu Profil dan Pengaturan" title="Profil &amp; Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
         </button>
       </div>
     </header>
@@ -777,6 +826,20 @@
         <h2>Trenches</h2>
         <p>Feed koin paling baru yang muncul dari launchpad &amp; DEX (di Solana didominasi pump.fun) — disegarkan otomatis. Klik kartu untuk membuka koinnya di Pasar dan melihat Skor Risikonya sebelum membeli.</p>
       </div>
+      <div class="seg" role="group" aria-label="Mode trenches" style="margin-top:14px">
+        <button type="button" id="ttabSemua" aria-pressed="true">Semua Baru</button>
+        <button type="button" id="ttabMigrating" aria-pressed="false">Migrating</button>
+      </div>
+      <div class="feat-card" id="trenchAlertCard">
+        <h3>Alert Trenches — Migrated Snipe &amp; Dev Sell</h3>
+        <p class="sub">Dua pantauan otomatis yang jalan <b>selagi tab Tapis terbuka</b> (disegarkan tiap ±30 detik). <b>Migrated Snipe</b> memberi tahu begitu koin pump.fun terdeteksi sudah migrasi/graduate ke Raydium/PumpSwap — tab <b>Migrating</b> di atas menampung daftarnya. <b>Dev Sell</b> memantau saldo dev/creator token yang sudah kamu buka Analisis Dev-nya: kalau pegangan dev anjlok ≥50% dari pantauan awal, kamu langsung diberi tahu. Aktif/nonaktifnya diatur juga di Profil → Pengaturan Pemberitahuan.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="toggle-btn" id="tgMigrated" aria-pressed="true"><span class="track"></span>Alert Migrated Snipe</button>
+          <button type="button" class="toggle-btn" id="tgDevSell" aria-pressed="true"><span class="track"></span>Alert Dev Sell</button>
+          <span class="sub" style="font-size:12.5px;align-self:center" id="devWatchInfo">Dev yang dipantau: 0</span>
+        </div>
+        <div id="snipeList"></div>
+      </div>
       <div class="filter-row" role="group" aria-label="Filter trenches">
         <div class="fld"><label for="trMinMc">MC min ($)</label><input id="trMinMc" type="text" inputmode="numeric" placeholder="0" /></div>
         <div class="fld"><label for="trMaxMc">MC maks ($)</label><input id="trMaxMc" type="text" inputmode="numeric" placeholder="∞" /></div>
@@ -885,6 +948,176 @@
         <div id="alertList"><p class="sub">Belum ada alert. Pasang dari halaman detail koin — kamu akan menerima notifikasi browser + bunyi penanda di halaman saat target tercapai.</p></div>
       </div>
     </section>
+
+    <div class="profile-backdrop" id="profileBackdrop"></div>
+    <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-label="Menu profil dan pengaturan">
+      <div class="profile-in">
+        <!-- ===== Daftar menu ===== -->
+        <div id="pfHome">
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <div>
+              <h2 style="margin:0;font-size:19px">Profil</h2>
+              <p class="sub" style="margin:4px 0 0" id="pfHomeSub">Pengaturan Tapis di browser ini. Tapis tidak punya akun dan tidak menyimpan kunci apa pun — pengaturanmu tersimpan lokal di browser ini (localStorage), jadi tetap berlaku setelah tab ditutup dan langsung dipakai lagi saat Tapis dibuka kembali.</p>
+            </div>
+            <button class="d-close" id="profileCloseBtn" type="button" aria-label="Tutup menu profil" style="display:inline-flex;margin-left:auto">✕</button>
+          </div>
+          <ul class="profile-menu">
+            <li><button type="button" data-pf-open="trade"><span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M17 4l3 3-3 3"/><path d="M20 17H7M7 14l-3 3 3 3"/></svg></span>Pengaturan Perdagangan<span class="pm-chev">›</span></button></li>
+            <li><button type="button" data-pf-open="notif"><span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>Pengaturan Pemberitahuan<span class="pm-chev">›</span></button></li>
+            <li><button type="button" data-pf-open="wallets"><span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>Pengelola Dompet<span class="pm-chev">›</span></button></li>
+            <li><button type="button" data-pf-open="send"><span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>Tarik &amp; kirim<span class="pm-chev">›</span></button></li>
+            <li><button type="button" data-pf-open="security"><span class="pm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3Z"/><path d="M9.5 12h5M12 9.5v5"/></svg></span>Keamanan<span class="pm-chev">›</span></button></li>
+          </ul>
+        </div>
+
+        <!-- ===== Pengaturan Perdagangan ===== -->
+        <div class="profile-sub" id="pfSub-trade">
+          <button class="profile-back-btn" type="button" data-pf-back>‹ Kembali</button>
+          <h2 style="margin:2px 0 4px;font-size:18px">Pengaturan Perdagangan</h2>
+          <p class="sub" style="margin:0">Nilai di sini jadi default setiap kamu membuka panel Trading — masih bisa diubah per trade di panelnya.</p>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Slippage default</div><div class="pf-d">Toleransi selisih harga swap. Koin tipis biasanya butuh lebih besar.</div></div>
+            <span id="pfSlipChips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+            <input type="text" id="pfSlipCustom" inputmode="decimal" placeholder="custom %" aria-label="Slippage default custom dalam persen" style="width:96px" />
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Priority fee (Solana)</div><div class="pf-d">Biaya prioritas agar transaksi diproses lebih dulu saat jaringan ramai.</div></div>
+            <span id="pfPrioChips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Jumlah beli cepat — Solana (SOL)</div><div class="pf-d">Tombol nominal cepat di panel Beli. Pisahkan dengan koma, contoh: 0.1, 0.25, 0.5, 1</div></div>
+            <input type="text" id="pfQuickSol" aria-label="Jumlah beli cepat Solana" style="width:170px" />
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Jumlah beli cepat — EVM (koin native)</div><div class="pf-d">Tombol nominal cepat untuk chain EVM. Contoh: 0.05, 0.1, 0.25, 0.5</div></div>
+            <input type="text" id="pfQuickEvm" aria-label="Jumlah beli cepat EVM" style="width:170px" />
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Take profit default</div><div class="pf-d">Tombol cepat di panel Order menghitung harga TP dari harga sekarang + persen ini.</div></div>
+            <input type="text" id="pfTpPct" inputmode="decimal" aria-label="Take profit default persen" style="width:80px" /><span class="pf-d">%</span>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Stop loss default</div><div class="pf-d">Tombol cepat di panel Order menghitung harga SL dari harga sekarang − persen ini.</div></div>
+            <input type="text" id="pfSlPct" inputmode="decimal" aria-label="Stop loss default persen" style="width:80px" /><span class="pf-d">%</span>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Anti-MEV (Jito, Solana)</div><div class="pf-d">Swap dikirim dengan tip Jito via Jupiter agar tidak lewat mempool publik — mengurangi risiko sandwich attack, bukan jaminan bebas MEV.</div></div>
+            <button type="button" class="toggle-btn" id="pfAntiMev" aria-pressed="false"><span class="track"></span>Anti-MEV</button>
+          </div>
+          <div class="pf-status info show">Pengaturan langsung dipakai panel Trading dan otomatis tersimpan lokal di browser ini (localStorage) setiap kali diubah — menutup tab tidak menghapusnya, dan pengaturan yang sama dipakai lagi saat Tapis dibuka. Untuk mengembalikan semuanya ke default, hapus data situs Tapis dari pengaturan browser.</div>
+        </div>
+
+        <!-- ===== Pengaturan Pemberitahuan ===== -->
+        <div class="profile-sub" id="pfSub-notif">
+          <button class="profile-back-btn" type="button" data-pf-back>‹ Kembali</button>
+          <h2 style="margin:2px 0 4px;font-size:18px">Pengaturan Pemberitahuan</h2>
+          <p class="sub" style="margin:0">Pilih alert mana yang memicu notifikasi browser. Status izin browser saat ini: <b id="pfNotifPerm">—</b></p>
+          <div style="margin-top:10px"><button class="btn" type="button" id="pfNotifAsk">Minta / perbarui izin notifikasi</button></div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Alert harga</div><div class="pf-d">Notifikasi saat harga koin yang kamu pasang alert menyentuh target.</div></div>
+            <button type="button" class="toggle-btn" data-notify-toggle="price" aria-pressed="true"><span class="track"></span>Aktif</button>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Alert wallet yang di-follow</div><div class="pf-d">Notifikasi saat wallet di Feed Sosial bertransaksi lagi.</div></div>
+            <button type="button" class="toggle-btn" data-notify-toggle="follow" aria-pressed="true"><span class="track"></span>Aktif</button>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Alert koin baru</div><div class="pf-d">Notifikasi saat Trenches menemukan koin yang baru muncul (&lt;5 menit) di chain aktif.</div></div>
+            <button type="button" class="toggle-btn" data-notify-toggle="newcoin" aria-pressed="false"><span class="track"></span>Aktif</button>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Alert Migrated Snipe</div><div class="pf-d">Notifikasi saat koin pump.fun terdeteksi migrasi ke Raydium/PumpSwap.</div></div>
+            <button type="button" class="toggle-btn" data-notify-toggle="migrated" aria-pressed="true"><span class="track"></span>Aktif</button>
+          </div>
+          <div class="pf-row">
+            <div class="pf-main"><div class="pf-t">Alert Dev Sell</div><div class="pf-d">Notifikasi saat pegangan dev token yang dipantau anjlok ≥50%.</div></div>
+            <button type="button" class="toggle-btn" data-notify-toggle="devsell" aria-pressed="true"><span class="track"></span>Aktif</button>
+          </div>
+          <div class="honest"><b>Batasan jujur:</b> semua notifikasi di atas <b>hanya jalan selagi tab Tapis terbuka</b> di browser ini — tidak ada server yang memantau 24/7. Menutup tab = tidak ada alert yang dikirim, dan izin notifikasi bisa dicabut kapan saja dari pengaturan browser.</div>
+        </div>
+
+        <!-- ===== Pengelola Dompet ===== -->
+        <div class="profile-sub" id="pfSub-wallets">
+          <button class="profile-back-btn" type="button" data-pf-back>‹ Kembali</button>
+          <h2 style="margin:2px 0 4px;font-size:18px">Pengelola Dompet</h2>
+          <p class="sub" style="margin:0">Wallet yang terhubung untuk tanda tangan, plus wallet pantau (read-only) yang cuma dibaca saldonya. Tapis <b>tidak pernah</b> meminta atau menyimpan seed phrase / private key — koneksi selalu lewat ekstensi wallet resmi.</p>
+          <div id="pfWalletList"></div>
+          <h3 style="margin:18px 0 4px;font-size:14.5px">Tambah wallet pantau (read-only)</h3>
+          <p class="sub" style="margin:0">Tempel alamat publik saja — wallet pantau tidak bisa dipakai tanda tangan dan tidak perlu terhubung.</p>
+          <div class="addr-input" style="margin-top:10px">
+            <input id="pfWatchAddr" type="text" placeholder="Alamat wallet Solana / EVM…" autocomplete="off" spellcheck="false" aria-label="Alamat wallet pantau" />
+          </div>
+          <div class="addr-input" style="margin-top:8px">
+            <input id="pfWatchLabel" type="text" placeholder="Label (opsional), cth. Wallet Dev" maxlength="32" aria-label="Label wallet pantau" />
+            <button class="btn btn-accent" type="button" id="pfWatchAdd">Tambah</button>
+          </div>
+          <div class="pf-status" id="pfWatchStatus" role="status"></div>
+          <div id="pfWatchList"></div>
+        </div>
+
+        <!-- ===== Tarik & kirim ===== -->
+        <div class="profile-sub" id="pfSub-send">
+          <button class="profile-back-btn" type="button" data-pf-back>‹ Kembali</button>
+          <h2 style="margin:2px 0 4px;font-size:18px">Tarik &amp; kirim</h2>
+          <p class="sub" style="margin:0">Kirim koin native atau token dari wallet yang sedang terhubung ke alamat lain. Transaksinya kamu tanda tangani sendiri di wallet — periksa alamat tujuan baik-baik, transfer blockchain <b>tidak bisa dibatalkan</b>.</p>
+          <div id="pfSendWalletInfo" style="margin-top:10px"></div>
+          <div class="fld" style="margin-top:12px">
+            <label for="pfSendKind">Yang dikirim</label>
+            <div class="seg" role="group" aria-label="Jenis kiriman" style="margin-top:6px">
+              <button type="button" id="pfSendNative" aria-pressed="true">Koin native</button>
+              <button type="button" id="pfSendToken" aria-pressed="false">Token</button>
+            </div>
+          </div>
+          <div class="fld" id="pfSendTokenFld" style="display:none;margin-top:12px">
+            <label for="pfSendTokenAddr">Alamat kontrak token (CA)</label>
+            <input type="text" id="pfSendTokenAddr" placeholder="Tempel CA token…" autocomplete="off" spellcheck="false" style="width:100%;height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:var(--surface)" />
+            <div class="hint" id="pfSendTokenInfo">Saldo token akan dibaca setelah CA diisi.</div>
+          </div>
+          <div class="fld" style="margin-top:12px">
+            <label for="pfSendTo">Alamat tujuan</label>
+            <input type="text" id="pfSendTo" placeholder="Tempel alamat tujuan…" autocomplete="off" spellcheck="false" style="width:100%;height:44px;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:var(--surface)" />
+          </div>
+          <div class="fld" style="margin-top:12px">
+            <label for="pfSendAmt">Jumlah</label>
+            <div class="amt-input" style="margin-top:0">
+              <input id="pfSendAmt" type="text" inputmode="decimal" placeholder="0,0" aria-label="Jumlah yang dikirim" />
+              <span class="unit" id="pfSendUnit">—</span>
+            </div>
+            <div class="hint" id="pfSendBal">—</div>
+          </div>
+          <div class="pf-status" id="pfSendStatus" role="status"></div>
+          <button class="btn-launch" type="button" id="pfSendBtn" style="margin-top:14px">Kirim — tanda tangani di wallet</button>
+          <p class="trade-note">Biaya jaringan (gas/rent akun token tujuan bila belum ada) dibayar dari wallet-mu dan ditampilkan wallet sebelum kamu menyetujui. Tapis tidak memotong biaya apa pun dari pengiriman ini.</p>
+        </div>
+
+        <!-- ===== Keamanan ===== -->
+        <div class="profile-sub" id="pfSub-security">
+          <button class="profile-back-btn" type="button" data-pf-back>‹ Kembali</button>
+          <h2 style="margin:2px 0 4px;font-size:18px">Keamanan</h2>
+          <div class="danger-zone" style="margin-top:8px">
+            <div class="dz-t">⚠ Jangan pernah bagikan seed phrase / private key</div>
+            <p>Tapis <b>tidak akan pernah</b> memintanya — tidak di halaman ini, tidak lewat chat, tidak lewat pop-up. Siapa pun yang meminta seed phrase atas nama Tapis adalah penipu. Satu-satunya cara Tapis berinteraksi dengan wallet-mu adalah meminta tanda tangan lewat ekstensi resmi (Phantom/MetaMask), dan setiap transaksi selalu bisa kamu baca dulu isinya di layar wallet sebelum menyetujui.</p>
+          </div>
+          <h3 style="margin:16px 0 4px;font-size:14.5px">Info sesi ini</h3>
+          <div id="pfSessionInfo"></div>
+          <h3 style="margin:16px 0 4px;font-size:14.5px">Cek domain</h3>
+          <p class="sub" style="margin:0">Kamu sedang membuka Tapis dari domain <b class="mono" id="pfDomain">—</b>. Bookmark domain resmi yang kamu percaya dan selalu cocokkan alamat di bilah browser sebelum menghubungkan wallet — situs tiruan (phishing) biasanya beda satu-dua huruf. Kalau domain di atas tidak kamu kenal, jangan hubungkan wallet di sini.</p>
+          <h3 style="margin:16px 0 4px;font-size:14.5px">Cabut izin token (revoke approval)</h3>
+          <p class="sub" style="margin:0">Swap EVM memakai izin (approve) agar router bisa memindahkan tokenmu. Izin yang menumpuk bisa disalahgunakan kontrak jahat — cabut yang tidak dipakai:</p>
+          <ol class="steps" style="margin-top:6px">
+            <li><span class="step-n">1</span><div><div class="st-t">EVM — buka Revoke.cash</div><div class="st-d">Hubungkan wallet di <a href="https://revoke.cash" target="_blank" rel="noopener">revoke.cash</a>, pilih chain, lalu cabut (revoke) allowance untuk kontrak yang tidak kamu kenal atau sudah tidak dipakai.</div></div></li>
+            <li><span class="step-n">2</span><div><div class="st-t">Solana — kelola dari Phantom</div><div class="st-d">Solana tidak memakai allowance ERC-20; yang perlu dijaga adalah koneksi situs: buka Phantom → Settings → Connected Apps, lalu putuskan situs yang tidak kamu pakai. Delegate token yang mencurigakan bisa dicabut dari halaman token di Solscan.</div></div></li>
+            <li><span class="step-n">3</span><div><div class="st-t">Putuskan koneksi situs berkala</div><div class="st-d">Setelah selesai trading, putuskan koneksi wallet dari situs mana pun yang sudah tidak dipakai — termasuk Tapis, pakai tombol di bawah.</div></div></li>
+          </ol>
+          <div class="danger-zone">
+            <div class="dz-t">Putuskan semua koneksi &amp; bersihkan sesi</div>
+            <p>Memutuskan Phantom/MetaMask dari Tapis dan menghapus semua data sesi di tab ini: wallet pantau, follow, order, alert, posisi &amp; riwayat sesi. Dana dan token aslimu di wallet <b>tidak terpengaruh</b>.</p>
+            <button class="btn" type="button" id="pfDisconnectAll" style="margin-top:10px;border-color:var(--down);color:var(--down)">Putuskan semua koneksi</button>
+            <div class="pf-status" id="pfSecStatus" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="pnl-backdrop" id="pnlBackdrop"></div>
     <div class="pnl-modal" id="pnlModal" role="dialog" aria-modal="true" aria-label="Studio kartu PnL">
@@ -1021,7 +1254,7 @@
       }
     }
     function fetchJson(url, opts) {
-      return fetch(url, opts).then(function (r) {
+      return fetchT(url, opts, 15000).then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       });
@@ -1034,7 +1267,22 @@
     var JUP_API = "https://lite-api.jup.ag/swap/v1";
     var GOPLUS_API = "https://api.gopluslabs.io/api/v1";
     var LIFI_API = "https://li.quest/v1";
-    var SOL_RPC_URLS = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
+    var SOL_RPC_URLS = [
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com",
+      "https://solana-mainnet.rpc.extrnode.com",
+      "https://solana.api.onfinality.io/public"
+    ];
+    function fetchT(url, opts, ms) {
+      /* fetch dengan batas waktu — satu endpoint publik yang menggantung tidak boleh menahan seluruh rotasi. */
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 12000) : null;
+      var o = opts || {};
+      if (ctrl) o.signal = ctrl.signal;
+      return fetch(url, o).then(function (r) { if (timer) clearTimeout(timer); return r; }, function (e) { if (timer) clearTimeout(timer); throw e; });
+    }
+    var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana" };
+    function sleepMs(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
     var CHAINS = [
       { id: "solana",    name: "Solana",    type: "solana", native: "SOL",  color: "#9945ff", explorer: "https://solscan.io", wrapped: "So11111111111111111111111111111111111111112" },
       { id: "ethereum",  name: "Ethereum",  type: "evm", chainId: 1,     native: "ETH",  color: "#627eea", explorer: "https://etherscan.io",            rpcs: ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"], wrapped: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", launch: { kind: "v2", dex: "Uniswap V2", router: "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D" } },
@@ -1068,7 +1316,17 @@
       trade: { side: "buy", amount: "", sellPct: 100, slippage: 100, quote: null, busy: false },
       launch: { devBuy: 0.1, slippage: 10, imgFile: null, busy: false, lastMint: null },
       evLaunch: { pool: true, busy: false, lastToken: null },
-      settings: { prioFee: "normal", antiMev: false },
+      settings: { prioFee: "normal", antiMev: false, slippageBps: 100, quickSol: [0.1, 0.25, 0.5, 1], quickEvm: [0.05, 0.1, 0.25, 0.5], tpPct: 50, slPct: 20 },
+      notify: { price: true, follow: true, newcoin: false, migrated: true, devsell: true },
+      watchWallets: [],          // wallet pantau read-only dari Pengelola Dompet: {addr, chain, label, bal}
+      sessionStart: Date.now(),
+      trenchTab: "semua",        // 'semua' | 'migrating'
+      trenchSeen: {},            // alamat yang sudah pernah muncul di trenches (deteksi koin baru & migrasi)
+      trenchPrimed: false,
+      snipeAlerts: [],           // alert Migrated Snipe & Dev Sell terbaru: {kind, symbol, addr, chain, msg, time}
+      devWatch: [],              // pantauan Dev Sell: {creator, mint, symbol, baseline, last, alerted}
+      sendKind: "native",        // 'native' | 'token' (Tarik & kirim)
+      verifyMeta: {},            // "chain:addr" -> {cachedAt, nextRetryAt} untuk cache & cooldown verifikasi
       trades: [],            // trade tereksekusi lewat Tapis sesi ini
       orders: [],            // order limit/TP/SL/trailing yang dipantau client-side
       alerts: [],            // alert harga
@@ -1078,6 +1336,39 @@
       nativeUsd: {},         // chainId -> harga USD koin native (cache)
       pnlStudio: { data: null, bg: { type: "preset", idx: 0 }, img: null, icon: null }
     };
+    /* ================= Pengaturan Profil persisten (localStorage browser ini) ================= */
+    var SETTINGS_KEY = "tapis:pengaturan-profil:v1";
+    function saveProfileSettings() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify({ settings: state.settings, notify: state.notify }));
+      } catch (e) { /* penyimpanan lokal tidak tersedia/ditolak browser — pengaturan tetap berlaku selama sesi ini */ }
+    }
+    function loadProfileSettings() {
+      var raw = null;
+      try { raw = localStorage.getItem(SETTINGS_KEY); } catch (e) { raw = null; }
+      if (!raw) return;
+      var saved = null;
+      try { saved = JSON.parse(raw); } catch (e) { return; }
+      if (!saved || typeof saved !== "object") return;
+      var s = saved.settings || {}, d = state.settings;
+      if (typeof s.slippageBps === "number" && s.slippageBps > 0 && s.slippageBps <= 5000) d.slippageBps = Math.round(s.slippageBps);
+      if (s.prioFee === "normal" || s.prioFee === "cepat" || s.prioFee === "turbo") d.prioFee = s.prioFee;
+      if (typeof s.antiMev === "boolean") d.antiMev = s.antiMev;
+      ["quickSol", "quickEvm"].forEach(function (k) {
+        if (Array.isArray(s[k])) {
+          var list = s[k].filter(function (v) { return typeof v === "number" && isFinite(v) && v > 0; }).slice(0, 6);
+          if (list.length) d[k] = list;
+        }
+      });
+      if (typeof s.tpPct === "number" && s.tpPct > 0 && s.tpPct <= 10000) d.tpPct = s.tpPct;
+      if (typeof s.slPct === "number" && s.slPct > 0 && s.slPct < 100) d.slPct = s.slPct;
+      var n = saved.notify || {};
+      ["price", "follow", "newcoin", "migrated", "devsell"].forEach(function (k) {
+        if (typeof n[k] === "boolean") state.notify[k] = n[k];
+      });
+      state.trade.slippage = d.slippageBps;
+    }
+    loadProfileSettings();
     function ds() {
       if (!state.datasets[state.chain]) state.datasets[state.chain] = { trending: null, baru: null };
       return state.datasets[state.chain];
@@ -1085,32 +1376,60 @@
     function ocKey(addr) { return state.chain + ":" + addr; }
     function getOc(addr) { return state.onchain[ocKey(addr)]; }
 
-    /* ================= RPC Solana ================= */
-    function rpcCall(method, params, urlIdx) {
-      var idx = urlIdx || 0;
-      return fetch(SOL_RPC_URLS[idx], {
+    /* ================= RPC Solana (rotasi multi-endpoint + retry berjeda) ================= */
+    function rpcOnce(url, method, params) {
+      return fetchT(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("RPC HTTP " + r.status);
+      }, 12000).then(function (r) {
+        if (!r.ok) {
+          var err = new Error("RPC HTTP " + r.status);
+          err.status = r.status;
+          throw err;
+        }
         return r.json();
       }).then(function (j) {
-        if (j.error) throw new Error(j.error.message || "RPC error");
+        if (j.error) {
+          var err2 = new Error(j.error.message || "RPC error");
+          if (j.error.code === 429 || /rate|too many/i.test(err2.message)) err2.status = 429;
+          throw err2;
+        }
         return j.result;
-      }).catch(function (e) {
-        if (idx + 1 < SOL_RPC_URLS.length) return rpcCall(method, params, idx + 1);
-        throw e;
       });
+    }
+    function rpcCall(method, params) {
+      /* Coba tiap endpoint bergiliran; rate limit (429) memicu jeda backoff sebelum endpoint berikutnya,
+         lalu satu putaran ulang penuh — supaya satu RPC yang membatasi tidak langsung menggagalkan cek. */
+      var order = SOL_RPC_URLS.slice();
+      var lastErr = null;
+      function attemptRound(round) {
+        var chain = Promise.reject(new Error("mulai"));
+        var first = true;
+        order.forEach(function (url, i) {
+          chain = chain.catch(function (e) {
+            if (!first) lastErr = e;
+            first = false;
+            var delay = lastErr && lastErr.status === 429 ? 700 * (i + 1) : 120 * i;
+            return sleepMs(delay).then(function () { return rpcOnce(url, method, params); });
+          });
+        });
+        return chain.catch(function (e) {
+          lastErr = e;
+          if (round < 1) return sleepMs(1600).then(function () { return attemptRound(round + 1); });
+          throw lastErr || e;
+        });
+      }
+      return attemptRound(0);
     }
     /* ================= RPC EVM (publik, untuk baca data) ================= */
     function evmRpc(chain, method, params, urlIdx) {
       var idx = urlIdx || 0;
-      return fetch(chain.rpcs[idx], {
+      return fetchT(chain.rpcs[idx], {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })
-      }).then(function (r) {
+      }, 12000).then(function (r) {
         if (!r.ok) throw new Error("RPC HTTP " + r.status);
         return r.json();
       }).then(function (j) {
@@ -1164,23 +1483,54 @@
         { key: "stab", name: "Stabilitas harga", pts: stabPts, max: 15, note: "Perubahan 1 jam " + fmtPct(pc.h1) + ", 24 jam " + fmtPct(pc.h24) + ". Lonjakan ekstrem sering berarti pump sesaat." }
       ];
       var total, partial = false;
+      var base = liqPts + agePts + ratioPts + balPts + stabPts; /* 70 poin dari data pasar */
+      function contractFactor(o) {
+        /* Komponen kontrak (maks 10): kewenangan mint/freeze (Solana) atau temuan GoPlus (EVM). */
+        var pts = 0, notes = [];
+        if (o.source === "goplus" && o.status === "partial") {
+          /* Jalur fallback: hanya status owner yang benar-benar terbaca dari kontrak. */
+          if (o.ownerRenounced) pts += 2;
+          return { pts: pts, note: "Data kontrak parsial dari jalur fallback: status owner terbaca langsung dari kontrak (lihat Verifikasi On-Chain). Honeypot, pajak, dan mintable belum terverifikasi — tidak diberi poin." };
+        }
+        if (o.source === "goplus") {
+          if (!o.honeypot) { pts += 4; } else { notes.push("honeypot terdeteksi"); }
+          if (!o.mintable) pts += 2; else notes.push("masih bisa mint");
+          if (o.ownerRenounced && !o.canTakeBack) pts += 2; else notes.push("ownership belum dilepas");
+          if (o.openSource) pts += 1;
+          if (o.sellTax != null && o.sellTax <= 10) pts += 1; else if (o.sellTax != null) notes.push("pajak jual " + idNum(o.sellTax, 1) + "%");
+          return { pts: pts, note: notes.length ? "Temuan kontrak: " + notes.join(", ") + "." : "Kontrak bersih menurut GoPlus: bukan honeypot, tidak bisa mint, ownership dilepas, kode terverifikasi." };
+        }
+        if (o.mintAuthority === null) pts += 5; else if (o.mintAuthority) notes.push("mint authority masih aktif");
+        if (o.freezeAuthority === null) pts += 5; else if (o.freezeAuthority) notes.push("freeze authority masih aktif");
+        if (o.mintAuthority === undefined && o.freezeAuthority === undefined) return { pts: 0, note: "Status mint/freeze authority belum terbaca dari akun mint — komponen kontrak tidak diberi poin." };
+        return { pts: pts, note: notes.length ? "Temuan kontrak: " + notes.join(", ") + "." : "Mint & freeze authority sudah dilepas — supply terkunci dan wallet holder tidak bisa dibekukan dev." };
+      }
+      function holderFactor(o) {
+        var t1 = o.top1Pct, t10 = o.top10Pct;
+        var t1Pts = t1 < 5 ? 8 : t1 < 10 ? 7 : t1 < 25 ? 5 : t1 < 40 ? 2 : 0;
+        var t10Pts = t10 <= 30 ? 8 : t10 <= 50 ? 6 : t10 <= 70 ? 4 : 0;
+        var hc = holderCountOf(o);
+        var hPts = hc >= 10 ? 4 : hc >= 5 ? 2 : 0;
+        return { pts: t1Pts + t10Pts + hPts, note: "Akun terbesar memegang " + idNum(t1, 1) + "% supply, 10 terbesar " + idNum(t10, 1) + "% (termasuk akun pool likuiditas). Total holder terdeteksi: " + (hc >= 1000 ? idNum(hc) : hc) + ". Makin menyebar, makin aman." };
+      }
       if (oc && oc.status === "ok") {
-        var t1 = oc.top1Pct, t10 = oc.top10Pct;
-        var t1Pts = t1 < 5 ? 12 : t1 < 10 ? 10 : t1 < 25 ? 7 : t1 < 40 ? 3 : 0;
-        var t10Pts = t10 <= 30 ? 12 : t10 <= 50 ? 9 : t10 <= 70 ? 6 : 0;
-        var hc = holderCountOf(oc);
-        var hPts = hc >= 10 ? 6 : hc >= 5 ? 3 : 0;
-        factors.push({ key: "holder", name: "Konsentrasi holder (on-chain)", pts: t1Pts + t10Pts + hPts, max: 30,
-          note: "Akun terbesar memegang " + idNum(t1, 1) + "% supply, 10 terbesar " + idNum(t10, 1) + "% (termasuk akun pool likuiditas). Total holder terdeteksi: " + (hc >= 1000 ? idNum(hc) : hc) + ". Makin menyebar, makin aman." });
-        total = liqPts + agePts + ratioPts + balPts + stabPts + t1Pts + t10Pts + hPts;
-        /* Batas keras dari verifikasi kontrak EVM (GoPlus) */
+        var hf = holderFactor(oc), cf = contractFactor(oc);
+        factors.push({ key: "holder", name: "Konsentrasi holder (on-chain)", pts: hf.pts, max: 20, note: hf.note });
+        factors.push({ key: "contract", name: "Verifikasi kontrak", pts: cf.pts, max: 10, note: cf.note });
+        total = base + hf.pts + cf.pts;
         if (oc.source === "goplus") {
           if (oc.honeypot) total = Math.min(total, 5);
           else if (oc.sellTax != null && oc.sellTax >= 50) total = Math.min(total, 10);
           else if (oc.sellTax != null && oc.sellTax > 15) total = Math.min(total, 35);
         }
+      } else if (oc && oc.status === "partial") {
+        /* Data kontrak berhasil didapat lewat jalur fallback, data holder belum — kontrak tetap dihitung. */
+        var cf2 = contractFactor(oc);
+        factors.push({ key: "contract", name: "Verifikasi kontrak", pts: cf2.pts, max: 10, note: cf2.note });
+        total = Math.round((base + cf2.pts) / 80 * 100);
+        partial = true;
       } else {
-        total = Math.round((liqPts + agePts + ratioPts + balPts + stabPts) / 70 * 100);
+        total = Math.round(base / 70 * 100);
         partial = true;
       }
       return { total: total, factors: factors, partial: partial };
@@ -1256,7 +1606,7 @@
     }
     function scoreOf(p) {
       var oc = getOc(p.baseToken.address);
-      return scoreFactors(p, oc && oc.status === "ok" ? oc : null).total;
+      return scoreFactors(p, verifyUsable(oc)).total;
     }
 
     /* ================= Render daftar ================= */
@@ -1267,7 +1617,7 @@
     }
     function scorePill(p) {
       var oc = getOc(p.baseToken.address);
-      var sc = scoreFactors(p, oc && oc.status === "ok" ? oc : null);
+      var sc = scoreFactors(p, verifyUsable(oc));
       var lb = scoreLabel(sc.total);
       var suffix = sc.partial ? ' <span title="Skor parsial — verifikasi on-chain belum termasuk">*</span>' : "";
       if (oc && oc.status === "ok" && oc.source === "goplus" && oc.honeypot) {
@@ -1339,53 +1689,103 @@
       });
     }
 
-    /* ================= Cek on-chain: Solana ================= */
-    function ensureOnchain(addr) {
+    /* ================= Cek on-chain (verifikasi) — cache, rotasi RPC, fallback berlapis =================
+       Jalur Solana: RPC publik bergiliran (4 endpoint, retry berjeda) → bila data holder tetap gagal,
+       fallback Jupiter Token API untuk kewenangan mint/freeze (status "partial": komponen kontrak
+       tetap dihitung, holder ditandai belum tersedia — tidak dikarang). Jalur EVM: GoPlus → fallback
+       baca owner() langsung dari kontrak via RPC chain + GeckoTerminal untuk konfirmasi token.
+       Hasil ok/partial di-cache 5 menit; hasil error masuk cooldown 45 detik dan UI memberi tahu
+       jam berapa tombol "Coba cek lagi" bisa dipakai lagi. Tombol itu memaksa jalur penuh dari awal. */
+    var VERIFY_TTL = 5 * 60 * 1000, VERIFY_COOLDOWN = 45 * 1000;
+    function verifyUsable(oc) { return oc && (oc.status === "ok" || oc.status === "partial") ? oc : null; }
+    function ensureOnchain(addr, opts) {
       var chain = curChain();
-      if (chain.type === "solana") return ensureOnchainSolana(addr);
-      return ensureOnchainEvm(chain, addr);
-    }
-    function ensureOnchainSolana(mint) {
-      var key = "solana:" + mint;
-      var cur = state.onchain[key];
-      if (cur && (cur.status === "loading" || cur.status === "ok")) return;
-      if (cur && cur.status === "error" && (cur.attempts || 0) >= 2) return;
-      var attempts = cur && cur.attempts ? cur.attempts + 1 : 1;
-      state.onchain[key] = { status: "loading", attempts: attempts };
-      var pLargest = rpcCall("getTokenLargestAccounts", [mint]);
-      var pSupply = rpcCall("getTokenSupply", [mint]);
-      var pInfo = rpcCall("getAccountInfo", [mint, { encoding: "jsonParsed" }]);
-      Promise.all([pLargest, pSupply, pInfo]).then(function (res) {
-        var largest = res[0] && res[0].value;
-        var supply = res[1] && res[1].uiAmount;
-        var info = res[2] && res[2].value && res[2].value.data && res[2].value.data.parsed && res[2].value.data.parsed.info;
-        if (!largest || !supply) throw new Error("data tidak lengkap");
-        var amounts = largest.map(function (a) { return a.uiAmount || 0; }).sort(function (a, b) { return b - a; });
-        var top1 = amounts.length ? amounts[0] / supply * 100 : 0;
-        var top10 = amounts.slice(0, 10).reduce(function (s, v) { return s + v; }, 0) / supply * 100;
-        state.onchain[key] = {
-          status: "ok", source: "solana",
-          top1Pct: top1, top10Pct: top10,
-          holderAccounts: largest.length, holderTotal: null,
-          decimals: info ? info.decimals : (res[1].decimals || 6),
-          mintAuthority: info ? info.mintAuthority : undefined,
-          freezeAuthority: info ? info.freezeAuthority : undefined
-        };
-      }).catch(function () {
-        /* RPC publik kadang membatasi method data holder — tandai error, jangan karang angka. */
-        state.onchain[key] = { status: "error", attempts: attempts };
-      }).then(function () {
-        renderList();
-        if (state.selectedAddr === mint) renderDetail(false);
-      });
-    }
-    /* ================= Cek on-chain: EVM via GoPlus Security ================= */
-    function ensureOnchainEvm(chain, addr) {
+      var force = !!(opts && opts.force);
       var key = chain.id + ":" + addr;
       var cur = state.onchain[key];
-      if (cur && (cur.status === "loading" || cur.status === "ok")) return;
-      if (cur && cur.status === "error" && (cur.attempts || 0) >= 2) return;
-      var attempts = cur && cur.attempts ? cur.attempts + 1 : 1;
+      var meta = state.verifyMeta[key] || {};
+      if (cur && cur.status === "loading") return;
+      if (!force && cur && (cur.status === "ok" || cur.status === "partial") && meta.cachedAt && (Date.now() - meta.cachedAt) < VERIFY_TTL) return;
+      if (!force && cur && cur.status === "error" && meta.nextRetryAt && Date.now() < meta.nextRetryAt) return;
+      if (chain.type === "solana") return runVerifySolana(addr);
+      return runVerifyEvm(chain, addr);
+    }
+    function verifyDone(key, addr, result) {
+      state.onchain[key] = result;
+      if (result.status === "ok" || result.status === "partial") {
+        state.verifyMeta[key] = { cachedAt: Date.now(), nextRetryAt: 0 };
+      } else {
+        state.verifyMeta[key] = { cachedAt: 0, nextRetryAt: Date.now() + VERIFY_COOLDOWN };
+      }
+      renderList();
+      if (state.selectedAddr === addr) renderDetail(false);
+    }
+    function runVerifySolana(mint) {
+      var key = "solana:" + mint;
+      var prev = state.onchain[key];
+      var attempts = (prev && prev.attempts ? prev.attempts : 0) + 1;
+      state.onchain[key] = { status: "loading", attempts: attempts };
+      var got = { largest: null, supply: null, info: null, lastErr: null };
+      function grab(method, params, field) {
+        return rpcCall(method, params).then(function (r) { got[field] = r; }).catch(function (e) { got.lastErr = e; });
+      }
+      Promise.all([
+        grab("getTokenLargestAccounts", [mint], "largest"),
+        grab("getTokenSupply", [mint], "supply"),
+        grab("getAccountInfo", [mint, { encoding: "jsonParsed" }], "info")
+      ]).then(function () {
+        var largest = got.largest && got.largest.value;
+        var supply = got.supply && got.supply.uiAmount;
+        var info = got.info && got.info.value && got.info.value.data && got.info.value.data.parsed && got.info.value.data.parsed.info;
+        if (largest && supply) {
+          var amounts = largest.map(function (a) { return a.uiAmount || 0; }).sort(function (a, b) { return b - a; });
+          var top1 = amounts.length ? amounts[0] / supply * 100 : 0;
+          var top10 = amounts.slice(0, 10).reduce(function (s, v) { return s + v; }, 0) / supply * 100;
+          verifyDone(key, mint, {
+            status: "ok", source: "solana", via: "RPC Solana (rotasi " + SOL_RPC_URLS.length + " endpoint)",
+            top1Pct: top1, top10Pct: top10,
+            holderAccounts: largest.length, holderTotal: null,
+            decimals: info ? info.decimals : (got.supply.decimals || 6),
+            mintAuthority: info ? info.mintAuthority : undefined,
+            freezeAuthority: info ? info.freezeAuthority : undefined
+          });
+          return;
+        }
+        /* Fallback berlapis bila data holder gagal:
+           (1) info akun mint dari RPC yang sama — method ini jarang ikut kena rate limit data holder,
+               jadi status mint/freeze authority biasanya tetap bisa diverifikasi;
+           (2) Jupiter Token API untuk kewenangan yang sama;
+           (3) baru nyatakan error dengan cooldown yang jelas. */
+        if (info) {
+          verifyDone(key, mint, {
+            status: "partial", source: "solana", via: "RPC Solana — info akun mint (fallback, data holder kena rate limit)",
+            decimals: info.decimals != null ? info.decimals : 6,
+            mintAuthority: info.mintAuthority, freezeAuthority: info.freezeAuthority,
+            holderAccounts: 0, holderTotal: null, top1Pct: null, top10Pct: null,
+            failReason: "Permintaan data holder (getTokenLargestAccounts) sedang dibatasi RPC publik (rate limit 429) di semua endpoint yang dicoba. Komponen kontrak di atas terverifikasi dari akun mint itu sendiri; komponen holder menyusul saat RPC longgar — pakai tombol Coba cek lagi."
+          });
+          return;
+        }
+        return fetchJson("https://lite-api.jup.ag/tokens/v1/token/" + encodeURIComponent(mint)).then(function (tj) {
+          if (!tj || (!("mintAuthority" in tj) && !("freezeAuthority" in tj))) throw new Error("fallback kosong");
+          verifyDone(key, mint, {
+            status: "partial", source: "solana", via: "Jupiter Token API (fallback — data holder RPC belum lolos)",
+            decimals: tj.decimals != null ? tj.decimals : 6,
+            mintAuthority: tj.mintAuthority != null ? tj.mintAuthority : null,
+            freezeAuthority: tj.freezeAuthority != null ? tj.freezeAuthority : null,
+            holderAccounts: 0, holderTotal: null, top1Pct: null, top10Pct: null,
+            failReason: "Semua endpoint RPC publik sedang membatasi permintaan data holder (rate limit). Komponen kontrak di atas sudah terverifikasi lewat jalur fallback; komponen holder menyusul saat RPC longgar."
+          });
+        }).catch(function () {
+          verifyDone(key, mint, { status: "error", attempts: attempts, kind: got.lastErr && got.lastErr.status === 429 ? "ratelimit" : "network" });
+        });
+      });
+    }
+    /* ================= Cek on-chain: EVM via GoPlus Security + fallback RPC/GeckoTerminal ================= */
+    function runVerifyEvm(chain, addr) {
+      var key = chain.id + ":" + addr;
+      var prev = state.onchain[key];
+      var attempts = (prev && prev.attempts ? prev.attempts : 0) + 1;
       state.onchain[key] = { status: "loading", attempts: attempts };
       var url = GOPLUS_API + "/token_security/" + chain.chainId + "?contract_addresses=" + encodeURIComponent(addr);
       fetchJson(url).then(function (j) {
@@ -1400,8 +1800,8 @@
         var holderTotal = d.holder_count != null && d.holder_count !== "" ? parseInt(d.holder_count, 10) : null;
         if (isNaN(holderTotal)) holderTotal = null;
         var ownerAddr = (d.owner_address || "").toLowerCase();
-        state.onchain[key] = {
-          status: "ok", source: "goplus",
+        verifyDone(key, addr, {
+          status: "ok", source: "goplus", via: "GoPlus Security",
           top1Pct: top1, top10Pct: top10,
           holderAccounts: holders.length, holderTotal: holderTotal,
           decimals: null,
@@ -1415,13 +1815,38 @@
           canTakeBack: d.can_take_back_ownership === "1",
           transferPausable: d.transfer_pausable === "1",
           blacklisted: d.is_blacklisted === "1"
-        };
+        });
       }).catch(function () {
-        /* GoPlus belum mendukung semua chain/token — tandai error, skor tetap parsial. */
-        state.onchain[key] = { status: "error", attempts: attempts };
-      }).then(function () {
-        renderList();
-        if (state.selectedAddr === addr && state.chain === chain.id) renderDetail(false);
+        /* Fallback EVM: baca owner() langsung dari kontrak via RPC chain (data on-chain asli),
+           plus konfirmasi token di GeckoTerminal. Holder & honeypot tidak dikarang. */
+        var ownerP = evmCall(chain, addr, "0x8da5cb5b").then(function (hex) {
+          if (!hex || hex === "0x") return undefined;
+          var a = "0x" + hex.slice(-40);
+          return a.toLowerCase() === ZERO_ADDR ? null : a;
+        }).catch(function () { return undefined; });
+        var gtP = (function () {
+          var net = GT_NETWORK[chain.id];
+          if (!net) return Promise.resolve(null);
+          return fetchJson("https://api.geckoterminal.com/api/v2/networks/" + net + "/tokens/" + encodeURIComponent(addr)).then(function (j) {
+            return j && j.data && j.data.attributes ? j.data.attributes : null;
+          }).catch(function () { return null; });
+        })();
+        Promise.all([ownerP, gtP]).then(function (arr) {
+          var owner = arr[0], gt = arr[1];
+          if (owner === undefined && !gt) {
+            verifyDone(key, addr, { status: "error", attempts: attempts, kind: "nodata" });
+            return;
+          }
+          verifyDone(key, addr, {
+            status: "partial", source: "goplus", via: "RPC " + chain.name + " langsung" + (gt ? " + GeckoTerminal" : "") + " (fallback — GoPlus belum memberi data)",
+            honeypot: null, buyTax: null, sellTax: null,
+            mintable: null, ownerRenounced: owner === null, canTakeBack: null,
+            openSource: null, proxy: false, transferPausable: false, blacklisted: false,
+            ownerAddr: owner || null, gtName: gt ? (gt.name || "") : "",
+            holderAccounts: 0, holderTotal: null, top1Pct: null, top10Pct: null, decimals: null,
+            failReason: "GoPlus belum punya data keamanan token ini. Status owner di atas dibaca langsung dari kontrak lewat RPC " + chain.name + "; data holder, honeypot, dan pajak belum bisa diverifikasi dari jalur fallback — skor holder tidak dikarang."
+          });
+        });
       });
     }
     /* Metadata token EVM (desimal) untuk panel trade */
@@ -1464,6 +1889,7 @@
     function openDetail(addr, focusTrade) {
       state.selectedAddr = addr;
       state.trade.quote = null;
+      state.trade.slippage = state.settings.slippageBps; /* default dari Profil → Pengaturan Perdagangan */
       var panel = $("#detailPanel");
       panel.classList.remove("hidden-mobile");
       if (window.innerWidth < 1080) panel.classList.add("as-sheet");
@@ -1488,17 +1914,48 @@
       panel.innerHTML = detailEmptyHtml();
       renderList();
     }
+    function retryInfoHtml(addr) {
+      var meta = state.verifyMeta[state.chain + ":" + addr] || {};
+      var now = Date.now();
+      if (meta.nextRetryAt && now < meta.nextRetryAt) {
+        var secs = Math.ceil((meta.nextRetryAt - now) / 1000);
+        var jam = "";
+        try { jam = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Jakarta" }).format(new Date(meta.nextRetryAt)) + " WIB"; } catch (e) { jam = ""; }
+        return '<div class="factor-note" style="margin-top:8px">Tombol di bawah aktif lagi dalam ±' + secs + " detik" + (jam ? " (" + jam + ")" : "") + " — jeda ini mencegah browsermu ikut membanjiri RPC yang sedang membatasi. Halaman ini menyegarkan statusnya sendiri; atau tekan setelah hitung mundur selesai untuk mencoba ulang lewat semua jalur (rotasi RPC → fallback).</div>" +
+          '<button class="btn" type="button" id="retryOcBtn" style="margin-top:10px" disabled>Coba cek lagi (' + secs + " dtk)</button>";
+      }
+      return '<button class="btn" type="button" id="retryOcBtn" style="margin-top:10px">Coba cek lagi</button>' +
+        '<div class="factor-note" style="margin-top:8px">Tombol ini menjalankan ulang cek penuh: rotasi ' + (curChain().type === "solana" ? SOL_RPC_URLS.length + " endpoint RPC Solana dengan retry berjeda, lalu fallback Jupiter Token API" : "GoPlus, lalu fallback baca kontrak langsung via RPC + GeckoTerminal") + " bila jalur utama gagal.</div>";
+    }
     function onchainHtmlFor(p, oc) {
       var chain = curChain();
       if (!oc || oc.status === "loading") {
-        return '<ul class="check-list"><li>' + checkIcon(null) + (chain.type === "solana" ? "Mengambil data dari blockchain Solana…" : "Mengambil data keamanan kontrak dari GoPlus Security…") + "</li></ul>";
+        return '<ul class="check-list"><li>' + checkIcon(null) + (chain.type === "solana" ? "Mengambil data dari blockchain Solana — merotasi beberapa endpoint RPC publik dengan retry berjeda…" : "Mengambil data keamanan kontrak dari GoPlus Security…") + "</li></ul>";
       }
       if (oc.status === "error") {
-        var msg = chain.type === "solana"
-          ? "RPC publik sedang membatasi permintaan data holder."
-          : "GoPlus belum punya data keamanan untuk token ini (chain/token belum terindeks) atau layanannya sedang membatasi permintaan.";
-        return '<ul class="check-list"><li>' + checkIcon(null) + msg + '</li></ul>' +
-          '<button class="btn" type="button" id="retryOcBtn" style="margin-top:10px">Coba cek lagi</button>';
+        var msg = oc.kind === "ratelimit"
+          ? "Semua endpoint RPC publik sedang membatasi permintaan data holder (rate limit 429) dan jalur fallback juga belum mengembalikan data. Ini batas layanan publik, bukan vonis soal koin ini — skor di atas dihitung tanpa komponen holder & kontrak."
+          : chain.type === "solana"
+            ? "Data verifikasi belum berhasil diambil dari semua jalur (rotasi RPC + fallback). Skor di atas dihitung tanpa komponen holder & kontrak."
+            : "GoPlus belum punya data keamanan untuk token ini dan jalur fallback (RPC chain + GeckoTerminal) juga belum mengembalikan data. Skor di atas dihitung tanpa komponen holder & kontrak.";
+        return '<ul class="check-list"><li>' + checkIcon(null) + msg + "</li></ul>" + retryInfoHtml(p.baseToken.address);
+      }
+      if (oc.status === "partial") {
+        var items = "";
+        if (oc.source === "solana") {
+          items =
+            "<li>" + checkIcon(oc.mintAuthority === null) + (oc.mintAuthority === null ? "Mint authority sudah dilepas — supply tidak bisa ditambah diam-diam" : "Mint authority MASIH AKTIF — dev bisa mencetak token baru") + "</li>" +
+            "<li>" + checkIcon(oc.freezeAuthority === null) + (oc.freezeAuthority === null ? "Freeze authority sudah dilepas — walletmu tidak bisa dibekukan dev" : "Freeze authority MASIH AKTIF — dev bisa membekukan wallet holder") + "</li>" +
+            "<li>" + checkIcon(null) + "Data holder (konsentrasi akun terbesar) belum berhasil diambil — komponen holder belum masuk skor.</li>";
+        } else {
+          items =
+            "<li>" + checkIcon(oc.ownerRenounced) + (oc.ownerRenounced ? "Ownership kontrak sudah dilepas (renounced) — terbaca langsung dari kontrak" : "Ownership kontrak masih dipegang owner: " + (oc.ownerAddr ? shortAddr(oc.ownerAddr) : "—")) + "</li>" +
+            (oc.gtName ? "<li>" + checkIcon(true) + "Token terkonfirmasi terdaftar di GeckoTerminal (" + esc(oc.gtName) + ")</li>" : "") +
+            "<li>" + checkIcon(null) + "Data holder, honeypot, dan pajak belum bisa diverifikasi dari jalur fallback — komponen itu belum masuk skor dan tidak dikarang.</li>";
+        }
+        return '<ul class="check-list">' + items + "</ul>" +
+          '<div class="factor-note" style="margin-top:8px"><b>Verifikasi parsial</b> via ' + esc(oc.via || "jalur fallback") + ". " + esc(oc.failReason || "") + "</div>" +
+          retryInfoHtml(p.baseToken.address);
       }
       if (oc.source === "solana") {
         return '<ul class="check-list">' +
@@ -1508,7 +1965,8 @@
           "<li>" + checkIcon(oc.mintAuthority === null) + (oc.mintAuthority === null ? "Mint authority sudah dilepas — supply tidak bisa ditambah diam-diam" : oc.mintAuthority === undefined ? "Mint authority belum diketahui" : "Mint authority MASIH AKTIF — dev bisa mencetak token baru") + "</li>" +
           "<li>" + checkIcon(oc.freezeAuthority === null) + (oc.freezeAuthority === null ? "Freeze authority sudah dilepas — walletmu tidak bisa dibekukan dev" : oc.freezeAuthority === undefined ? "Freeze authority belum diketahui" : "Freeze authority MASIH AKTIF — dev bisa membekukan wallet holder") + "</li>" +
           "</ul>" +
-          '<div class="factor-note" style="margin-top:8px">Akun terbesar di Solana sering kali adalah pool likuiditas itu sendiri, jadi angka konsentrasi ini adalah proksi — bukan vonis. Sumber: RPC Solana langsung.</div>';
+          '<div class="factor-note" style="margin-top:8px">Akun terbesar di Solana sering kali adalah pool likuiditas itu sendiri, jadi angka konsentrasi ini adalah proksi — bukan vonis. Sumber: ' + esc(oc.via || "RPC Solana langsung") + '. Hasil di-cache 5 menit di sesi ini.</div>' +
+          '<button class="btn" type="button" id="retryOcBtn" style="margin-top:10px">Cek ulang sekarang</button>';
       }
       /* GoPlus (EVM) */
       var hc = holderCountOf(oc);
@@ -1526,7 +1984,8 @@
         (oc.blacklisted ? "<li>" + checkIcon(false) + "Kontrak punya fungsi blacklist wallet</li>" : "") +
         (oc.proxy ? "<li>" + checkIcon(null) + "Kontrak proxy — logika bisa diganti owner lewat upgrade</li>" : "") +
         "</ul>" +
-        '<div class="factor-note" style="margin-top:8px">Holder teratas di EVM sering kali adalah pool likuiditas/kontrak itu sendiri, jadi angka konsentrasi ini adalah proksi — bukan vonis. Sumber: GoPlus Security.</div>';
+        '<div class="factor-note" style="margin-top:8px">Holder teratas di EVM sering kali adalah pool likuiditas/kontrak itu sendiri, jadi angka konsentrasi ini adalah proksi — bukan vonis. Sumber: ' + esc(oc.via || "GoPlus Security") + '. Hasil di-cache 5 menit di sesi ini.</div>' +
+        '<button class="btn" type="button" id="retryOcBtn" style="margin-top:10px">Cek ulang sekarang</button>';
       return html;
     }
     function renderDetail(scrollTop) {
@@ -1538,7 +1997,7 @@
       var chain = curChain();
       var b = p.baseToken, pc = p.priceChange || {}, tx = (p.txns && p.txns.h24) || { buys: 0, sells: 0 };
       var oc = getOc(addr);
-      var ocOk = oc && oc.status === "ok" ? oc : null;
+      var ocOk = verifyUsable(oc);
       var sc = scoreFactors(p, ocOk);
       var lb = scoreLabel(sc.total);
 
@@ -1558,9 +2017,14 @@
           '<div class="factor-note">' + esc(f.note) + "</div></div>";
       }).join("");
       if (sc.partial) {
+        var partialNote = oc && oc.status === "loading"
+          ? "Sedang mengambil data verifikasi…"
+          : oc && oc.status === "partial"
+            ? "Komponen kontrak sudah termasuk lewat jalur fallback (" + (oc.via || "") + "), tapi komponen holder belum berhasil diambil — jadi skor di atas adalah skor parsial. Tekan tombol cek ulang di bagian Verifikasi On-Chain untuk mencoba jalur penuh lagi."
+            : "Data verifikasi belum berhasil diambil, jadi skor di atas dihitung tanpa komponen holder & kontrak. Tekan tombol cek ulang di bagian Verifikasi On-Chain — tombol itu menjalankan rotasi RPC + jalur fallback sampai berhasil atau memberi tahu kapan bisa dicoba lagi.";
         factorsHtml += '<div class="factor"><div class="factor-top"><span>Verifikasi on-chain</span><span class="pts">' +
-          (oc && oc.status === "loading" ? "memuat…" : "belum termasuk") + '</span></div>' +
-          '<div class="factor-note">' + (oc && oc.status === "loading" ? "Sedang mengambil data verifikasi…" : "Data verifikasi belum berhasil diambil, jadi skor di atas dihitung tanpa komponen holder & kontrak. Tekan tombol cek ulang di bagian Verifikasi On-Chain.") + "</div></div>";
+          (oc && oc.status === "loading" ? "memuat…" : oc && oc.status === "partial" ? "parsial" : "belum termasuk") + '</span></div>' +
+          '<div class="factor-note">' + partialNote + "</div></div>";
       }
 
       var theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -1818,7 +2282,7 @@
         '<button type="button" id="sideSell" class="' + (t.side === "sell" ? "on-sell" : "") + '">Jual</button></div>';
       var presets = "";
       if (t.side === "buy") {
-        var amounts = chain.type === "solana" ? [0.1, 0.25, 0.5, 1] : [0.05, 0.1, 0.25, 0.5];
+        var amounts = chain.type === "solana" ? state.settings.quickSol : state.settings.quickEvm;
         amounts.forEach(function (v) {
           presets += '<button type="button" class="amt-chip" data-amt="' + v + '" aria-pressed="' + (String(t.amount) === String(v)) + '">' + idNum(v, 2) + " " + native + "</button>";
         });
@@ -1874,6 +2338,10 @@
         '<span class="sub" style="font-size:12px;color:var(--muted)">' + native + ' untuk limit beli · % saldo token untuk jual/TP/SL</span></div>' +
         '<div class="set-row"><button type="button" class="mini-btn" id="ordBtn">Pasang Order</button>' +
         '<button type="button" class="mini-btn" id="alertBtn">Pasang Alert di Harga Target</button></div>' +
+        '<div class="set-row"><span class="lbl">Cepat dari Profil:</span>' +
+        '<button type="button" class="mini-btn" id="tpQuickBtn">TP +' + idNum(state.settings.tpPct, 0) + '%</button>' +
+        '<button type="button" class="mini-btn" id="slQuickBtn">SL −' + idNum(state.settings.slPct, 0) + '%</button>' +
+        '<span class="sub" style="font-size:12px;color:var(--muted)">Mengisi jenis &amp; harga target dari harga sekarang — persennya diatur di Profil → Pengaturan Perdagangan.</span></div>' +
         "</div>";
       var note = chain.type === "solana"
         ? "Swap dirutekan oleh Jupiter ke pool dengan harga terbaik. Kamu menandatangani sendiri transaksinya di Phantom — tidak ada pihak (termasuk Tapis) yang bisa menyentuh danamu. Cek selalu alamat kontrak &amp; jumlah di layar Phantom sebelum menyetujui."
@@ -2186,9 +2654,10 @@
       if (copyBtn) copyBtn.addEventListener("click", function () { copyText(p.baseToken.address, "Alamat kontrak disalin"); });
       var retryBtn = $("#retryOcBtn");
       if (retryBtn) retryBtn.addEventListener("click", function () {
-        delete state.onchain[ocKey(p.baseToken.address)];
-        ensureOnchain(p.baseToken.address);
+        /* Paksa cek ulang penuh: abaikan cache & cooldown, jalankan rotasi RPC → fallback dari awal. */
+        ensureOnchain(p.baseToken.address, { force: true });
         renderDetail(false);
+        toast("Mengecek ulang verifikasi on-chain lewat semua jalur…");
       });
       var sb = $("#sideBuy"), ss = $("#sideSell");
       if (sb) sb.addEventListener("click", function () { state.trade.side = "buy"; state.trade.quote = null; renderDetail(false); });
@@ -2217,10 +2686,23 @@
         if (!isNaN(v) && v > 0 && v <= 50) { state.trade.slippage = Math.round(v * 100); renderDetail(false); toast("Slippage diatur ke " + idNum(v, 1) + "%"); }
       });
       document.querySelectorAll("[data-prio]").forEach(function (el) {
-        el.addEventListener("click", function () { state.settings.prioFee = el.getAttribute("data-prio"); renderDetail(false); });
+        el.addEventListener("click", function () { state.settings.prioFee = el.getAttribute("data-prio"); saveProfileSettings(); renderDetail(false); });
       });
       var am = $("#antiMevBtn");
-      if (am) am.addEventListener("click", function () { state.settings.antiMev = !state.settings.antiMev; renderDetail(false); });
+      if (am) am.addEventListener("click", function () { state.settings.antiMev = !state.settings.antiMev; saveProfileSettings(); renderDetail(false); });
+      var tpq = $("#tpQuickBtn"), slq = $("#slQuickBtn");
+      function fillTpSl(kind) {
+        var cur = parseFloat(p.priceUsd) || 0;
+        if (!(cur > 0)) { toast("Harga sekarang belum terbaca — coba lagi sebentar."); return; }
+        var pct = kind === "tp" ? state.settings.tpPct : state.settings.slPct;
+        var target = kind === "tp" ? cur * (1 + pct / 100) : cur * (1 - pct / 100);
+        var typeSel = $("#ordType"), priceInp = $("#ordPrice");
+        if (typeSel) typeSel.value = kind;
+        if (priceInp) priceInp.value = String(target).replace(".", ",");
+        toast((kind === "tp" ? "Take profit" : "Stop loss") + " diisi: target " + fmtPrice(target) + " — periksa ukuran lalu tekan Pasang Order.");
+      }
+      if (tpq) tpq.addEventListener("click", function () { fillTpSl("tp"); });
+      if (slq) slq.addEventListener("click", function () { fillTpSl("sl"); });
       var ob = $("#ordBtn");
       if (ob) ob.addEventListener("click", function () { createOrderFromPanel(p); });
       var ab = $("#alertBtn");
@@ -2968,6 +3450,7 @@
         if (state.chain !== chainId) return;
         pairs.sort(function (a, b) { return (b.pairCreatedAt || 0) - (a.pairCreatedAt || 0); });
         state.trenchPairs = pairs;
+        scanTrenchAlerts(pairs);
         renderTrenches();
         $("#trUpdated").textContent = "Diperbarui " + nowWib() + " · chain " + curChain().name + " (ganti chain di tab Pasar)";
       }).catch(function () {
@@ -2982,6 +3465,13 @@
     function renderTrenches() {
       var grid = $("#trenchGrid");
       var pairs = (state.trenchPairs || []).slice();
+      if (state.trenchTab === "migrating") {
+        pairs = pairs.filter(isMigratedPair);
+        if (!pairs.length) {
+          grid.innerHTML = '<div class="list-msg"><div class="big">Belum ada koin migrating yang terdeteksi</div><div>Tab ini menampung koin pump.fun (mint berakhiran "pump") yang pair-nya sudah pindah ke Raydium/PumpSwap — tanda koin sudah graduate dari bonding curve. Feed Trenches mengambil 60 koin terbaru dari DexScreener, jadi migrasi di luar jendela itu tidak tampil di sini; buka CA-nya lewat pencarian Pasar untuk memeriksa koin tertentu. Daftar disegarkan otomatis tiap ±30 detik selagi tab ini terbuka.</div></div>';
+          return;
+        }
+      }
       var minMc = trenchNum("trMinMc"), maxMc = trenchNum("trMaxMc"), minVol = trenchNum("trMinVol"), maxAge = trenchNum("trMaxAge");
       pairs = pairs.filter(function (p) {
         var mc = p.marketCap || p.fdv || 0;
@@ -3001,8 +3491,9 @@
         var b = p.baseToken, pc = p.priceChange || {};
         var chg = pc.h24 || 0;
         var isPump = /pump/i.test(p.dexId || "");
+        var mig = isMigratedPair(p);
         return '<button type="button" class="trench-card" data-trench="' + esc(b.address) + '">' +
-          '<span class="tc-top">' + iconHtml(p) + '<span style="min-width:0"><span class="tok-name">' + esc(b.name) + '</span><br><span class="tok-sub">$' + esc(b.symbol) + " · " + esc(p.dexId || "") + (isPump ? " · pump.fun" : "") + "</span></span>" +
+          '<span class="tc-top">' + iconHtml(p) + '<span style="min-width:0"><span class="tok-name">' + esc(b.name) + (mig ? '<span class="mig-badge">MIGRATED</span>' : "") + '</span><br><span class="tok-sub">$' + esc(b.symbol) + " · " + esc(p.dexId || "") + (isPump ? " · pump.fun" : "") + "</span></span>" +
           '<span style="margin-left:auto" class="mono">' + timeAgo(p.pairCreatedAt) + "</span></span>" +
           '<span class="tc-stats">' +
           '<span><span class="k">Harga</span><span class="v">' + fmtPrice(p.priceUsd) + "</span></span>" +
@@ -3013,6 +3504,99 @@
           '<span><span class="k">Tx 24j</span><span class="v">' + ((p.txns && p.txns.h24 ? (p.txns.h24.buys + p.txns.h24.sells) : 0)) + "</span></span>" +
           "</span></button>";
       }).join("");
+    }
+
+    /* ================= Trenches: Migrating, Migrated Snipe, Dev Sell ================= */
+    function isMigratedPair(p) {
+      /* Koin pump.fun yang sudah graduate: mint berakhiran "pump" tapi pair-nya sudah di Raydium/PumpSwap, bukan di kurva pump.fun lagi. */
+      if (!p || !p.baseToken) return false;
+      var dex = String(p.dexId || "").toLowerCase();
+      var addr = String(p.baseToken.address || "");
+      if (state.chain === "solana") return /pump$/.test(addr) && (dex.indexOf("raydium") >= 0 || dex.indexOf("pumpswap") >= 0 || dex.indexOf("meteora") >= 0);
+      return dex.indexOf("pumpswap") >= 0;
+    }
+    function pushSnipeAlert(kind, p, msg) {
+      state.snipeAlerts.unshift({ kind: kind, symbol: p && p.baseToken ? p.baseToken.symbol : "?", addr: p && p.baseToken ? p.baseToken.address : "", chain: state.chain, msg: msg, time: Date.now() });
+      if (state.snipeAlerts.length > 20) state.snipeAlerts.length = 20;
+      renderSnipeList();
+    }
+    function renderSnipeList() {
+      var box = $("#snipeList");
+      if (!box) return;
+      var dw = $("#devWatchInfo");
+      if (dw) dw.textContent = "Dev yang dipantau: " + state.devWatch.length + (state.devWatch.length ? " (" + state.devWatch.map(function (d) { return "$" + d.symbol; }).join(", ") + ")" : "");
+      if (!state.snipeAlerts.length) { box.innerHTML = ""; return; }
+      box.innerHTML = state.snipeAlerts.slice(0, 8).map(function (a) {
+        return '<div class="snipe-card' + (a.kind === "devsell" ? " devsell" : "") + '"><b>' + (a.kind === "devsell" ? "🔻 Dev Sell — $" : "🎯 Migrated Snipe — $") + esc(a.symbol) + "</b> · " + esc(CHAIN_MAP[a.chain] ? CHAIN_MAP[a.chain].name : a.chain) + " · " + timeAgo(a.time) + "<br>" + esc(a.msg) +
+          (a.addr ? ' <button class="mini-btn" type="button" data-snipe-open="' + esc(a.chain) + ":" + esc(a.addr) + '" style="margin-left:6px">Buka di Pasar</button>' : "") + "</div>";
+      }).join("");
+    }
+    function scanTrenchAlerts(pairs) {
+      /* Deteksi koin baru & migrasi dari snapshot trenches terbaru. Putaran pertama hanya mem-prime daftar "sudah terlihat" agar tidak membanjiri alert lama. */
+      var fresh = [], migrated = [];
+      (pairs || []).forEach(function (p) {
+        var addr = p.baseToken.address;
+        if (!state.trenchSeen[addr]) {
+          state.trenchSeen[addr] = 1;
+          if (state.trenchPrimed) {
+            if (isMigratedPair(p)) migrated.push(p);
+            else if (p.pairCreatedAt && (Date.now() - p.pairCreatedAt) < 5 * 60 * 1000) fresh.push(p);
+          }
+        } else if (state.trenchPrimed && isMigratedPair(p) && !state.trenchSeen[addr + ":mig"]) {
+          state.trenchSeen[addr + ":mig"] = 1;
+          migrated.push(p);
+        }
+        if (isMigratedPair(p)) state.trenchSeen[addr + ":mig"] = 1;
+      });
+      state.trenchPrimed = true;
+      migrated.slice(0, 3).forEach(function (p) {
+        pushSnipeAlert("migrated", p, "Koin pump.fun ini terdeteksi sudah migrasi ke " + (p.dexId || "DEX") + " — likuiditas pindah dari bonding curve ke pool. MC " + fmtUsd(p.marketCap || p.fdv) + ", likuiditas " + fmtUsd(p.liquidity && p.liquidity.usd) + ". Cek Skor Risikonya sebelum masuk.");
+        notifyUser("Migrated Snipe $" + p.baseToken.symbol, "Baru migrasi ke " + (p.dexId || "DEX") + " · MC " + fmtUsd(p.marketCap || p.fdv) + " di " + curChain().name + ".", "migrated");
+      });
+      fresh.slice(0, 2).forEach(function (p) {
+        notifyUser("Koin baru $" + p.baseToken.symbol, "Baru muncul " + timeAgo(p.pairCreatedAt) + " di Trenches (" + curChain().name + ") · MC " + fmtUsd(p.marketCap || p.fdv) + ".", "newcoin");
+      });
+    }
+    function setTrenchTab(tab) {
+      state.trenchTab = tab;
+      $("#ttabSemua").setAttribute("aria-pressed", tab === "semua" ? "true" : "false");
+      $("#ttabMigrating").setAttribute("aria-pressed", tab === "migrating" ? "true" : "false");
+      renderTrenches();
+    }
+    /* ----- Dev Sell watch ----- */
+    function registerDevWatch(creator, mint, symbol, heldUi) {
+      if (!creator || !mint || heldUi == null) return;
+      var exists = state.devWatch.some(function (d) { return d.mint === mint; });
+      if (exists) return;
+      state.devWatch.push({ creator: creator, mint: mint, symbol: symbol || "?", baseline: heldUi, last: heldUi, alerted: false });
+      renderSnipeList();
+    }
+    var devWatchBusy = false;
+    function pollDevWatch() {
+      if (devWatchBusy || !state.devWatch.length) return;
+      if (state.chain !== "solana") return; /* saldo dev dibaca via RPC Solana; chain lain menyusul dari data yang sama saat chain aktif Solana */
+      devWatchBusy = true;
+      var seq = Promise.resolve();
+      state.devWatch.forEach(function (d) {
+        seq = seq.then(function () {
+          return rpcCall("getTokenAccountsByOwner", [d.creator, { mint: d.mint }, { encoding: "jsonParsed" }]).then(function (res) {
+            var total = 0;
+            ((res && res.value) || []).forEach(function (acc) { total += acc.account.data.parsed.info.tokenAmount.uiAmount || 0; });
+            var prev = d.last;
+            d.last = total;
+            if (d.baseline > 0 && total <= d.baseline * 0.5 && !d.alerted) {
+              d.alerted = true;
+              var pseudo = { baseToken: { address: d.mint, symbol: d.symbol } };
+              pushSnipeAlert("devsell", pseudo, "Dev/creator " + shortAddr(d.creator) + " sekarang memegang " + fmtTokAmt(total) + " $" + d.symbol + " — turun dari pantauan awal " + fmtTokAmt(d.baseline) + " (≥50% keluar). Sinyal dev sell: pertimbangkan ulang posisi ini.");
+              notifyUser("Dev Sell $" + d.symbol, "Pegangan dev anjlok ke " + fmtTokAmt(total) + " token (dari " + fmtTokAmt(d.baseline) + "). Cek detail koinnya sebelum mengambil keputusan.", "devsell");
+            }
+            if (total > d.baseline * 0.5) d.alerted = false;
+            if (total > d.baseline) d.baseline = total;
+            if (prev !== total) renderSnipeList();
+          }).catch(function () { /* RPC sibuk — siklus berikut */ });
+        });
+      });
+      seq.then(function () { devWatchBusy = false; }, function () { devWatchBusy = false; });
     }
 
     /* ================= Tracker Dompet ================= */
@@ -3518,7 +4102,9 @@
         Notification.requestPermission().catch(function () { /* abaikan */ });
       }
     }
-    function notifyUser(title, body) {
+    function notifyUser(title, body, kind) {
+      /* Toggle di Profil → Pengaturan Pemberitahuan: kategori yang dimatikan tidak memicu notifikasi/toast sama sekali. */
+      if (kind && state.notify && state.notify[kind] === false) return;
       toast(title + " — " + body);
       if ("Notification" in window && Notification.permission === "granted") {
         try { new Notification(title, { body: body }); } catch (e) { /* abaikan */ }
@@ -3575,7 +4161,7 @@
           var hit = (a.base <= a.target && pr >= a.target) || (a.base > a.target && pr <= a.target);
           if (hit) {
             state.alerts = state.alerts.filter(function (x) { return x.id !== a.id; });
-            notifyUser("Alert harga $" + a.symbol, "Harga menyentuh targetmu " + fmtPrice(a.target) + " — sekarang " + fmtPrice(pr) + " di " + CHAIN_MAP[a.chain].name + ".");
+            notifyUser("Alert harga $" + a.symbol, "Harga menyentuh targetmu " + fmtPrice(a.target) + " — sekarang " + fmtPrice(pr) + " di " + CHAIN_MAP[a.chain].name + ".", "price");
             renderAlertList();
           }
         });
@@ -3679,7 +4265,7 @@
                 };
                 state.feed.unshift(entry);
                 if (state.feed.length > 60) state.feed.length = 60;
-                notifyUser("Wallet diikuti " + (ev.side === "buy" ? "membeli" : "menjual") + " $" + entry.symbol, "Ukuran " + idNum(ev.sol, 4) + " SOL · harga " + (entry.priceUsd ? fmtPrice(entry.priceUsd) : "—") + " · " + shortAddr(fw.addr));
+                notifyUser("Wallet diikuti " + (ev.side === "buy" ? "membeli" : "menjual") + " $" + entry.symbol, "Ukuran " + idNum(ev.sol, 4) + " SOL · harga " + (entry.priceUsd ? fmtPrice(entry.priceUsd) : "—") + " · " + shortAddr(fw.addr), "follow");
                 renderFeed();
               });
             }).catch(function () { /* abaikan */ });
@@ -3697,7 +4283,7 @@
         if (n > fw.lastNonce) {
           fw.lastNonce = n;
           state.feed.unshift({ id: "evm" + Date.now(), wallet: fw.addr, chain: fw.chain, side: "tx", mint: null, symbol: "", time: Date.now(), sig: null });
-          notifyUser("Wallet diikuti bertransaksi", shortAddr(fw.addr) + " mengirim transaksi baru di " + chain.name + ". Buka explorer chain untuk rinciannya.");
+          notifyUser("Wallet diikuti bertransaksi", shortAddr(fw.addr) + " mengirim transaksi baru di " + chain.name + ". Buka explorer chain untuk rinciannya.", "follow");
           renderFeed();
         }
       }).catch(function () { /* abaikan */ });
@@ -3727,8 +4313,12 @@
         var oc = getOc(addr);
         if (!oc || oc.status === "loading") { el.innerHTML = '<p class="sub" style="color:var(--muted);font-size:13px">Menunggu data keamanan kontrak…</p>'; return; }
         var html;
-        if (oc.status !== "ok") {
+        if (oc.status !== "ok" && oc.status !== "partial") {
           html = '<p class="sub" style="font-size:13px;color:var(--ink-2)">Data dev belum bisa dibaca — GoPlus belum punya data keamanan token ini. Yang bisa kamu nilai dari chain EVM tanpa indexer: status owner &amp; kewenangan kontrak di bagian Verifikasi On-Chain di atas.</p>';
+        } else if (oc.status === "partial") {
+          html = '<ul class="check-list">' +
+            "<li>" + checkIcon(oc.ownerRenounced) + (oc.ownerRenounced ? "Ownership kontrak sudah dilepas (renounced) — terbaca langsung dari kontrak via jalur fallback verifikasi" : "Ownership kontrak masih dipegang owner" + (oc.ownerAddr ? ": <span class=\"mono\">" + shortAddr(oc.ownerAddr) + "</span>" : "")) + "</li></ul>" +
+            '<p class="sub" style="font-size:13px;color:var(--ink-2);margin-top:8px">Data GoPlus untuk token ini belum tersedia, jadi riwayat mintable &amp; launch dev tidak ditampilkan daripada dikarang. Status owner di atas adalah data kontrak asli dari RPC chain.</p>';
         } else {
           html = '<ul class="check-list">' +
             "<li>" + checkIcon(oc.ownerRenounced) + (oc.ownerRenounced ? "Ownership kontrak sudah dilepas (renounced) — tidak ada lagi wallet dev yang mengendalikan kontrak ini" : "Ownership kontrak MASIH dipegang wallet owner" + (oc.canTakeBack ? " dan bisa diambil kembali bila pernah dilepas" : "")) + "</li>" +
@@ -3754,6 +4344,7 @@
         var createdP = fetchJson("https://frontend-api-v3.pump.fun/coins/user-created-coins/" + creator + "?offset=0&limit=20&includeNsfw=true").catch(function () { return []; });
         return Promise.all([holdP, supplyP, createdP]).then(function (arr) {
           var held = arr[0], supply = arr[1], created = arr[2] || [];
+          if (held != null && held > 0) registerDevWatch(creator, addr, p.baseToken.symbol, held);
           var pct = held != null && supply ? held / supply * 100 : null;
           var statusTxt = held == null ? "Saldo dev untuk token ini belum bisa dibaca (RPC membatasi)."
             : held <= 0 ? "Dev sudah TIDAK memegang token ini sama sekali — seluruh posisinya sudah keluar (dijual/ditransfer)."
@@ -3763,6 +4354,7 @@
             return "<tr><td><b>$" + esc(c.symbol || "?") + '</b> <span style="color:var(--muted)">' + esc(c.name || "") + '</span></td><td class="r mono">' + fmtUsd(c.usd_market_cap) + '</td><td class="r mono">' + (peak != null ? fmtUsd(peak) : "—") + '</td><td class="r">' + (c.complete ? "Sudah graduate" : "Masih di kurva") + "</td></tr>";
           }).join("");
           var html = '<ul class="check-list"><li>' + checkIcon(held != null && held <= 0 ? true : null) + "<span><b>Dev / creator:</b> <span class=\"mono\">" + shortAddr(creator) + '</span><br><span style="color:var(--ink-2)">' + esc(statusTxt) + "</span></span></li></ul>" +
+            (held != null && held > 0 ? '<p class="sub" style="font-size:12.5px;color:var(--ink-2);margin-top:8px">Saldo dev ini sekarang <b>dipantau untuk alert Dev Sell</b> (Trenches → Alert Trenches) selagi tab Tapis terbuka — kamu diberi tahu bila pegangannya anjlok ≥50% dari ' + fmtTokAmt(held) + " token.</p>" : "") +
             (rows ? '<h4 style="margin:14px 0 4px;font-size:13px">Koin lain dari dev yang sama (' + created.length + ' terdaftar di pump.fun)</h4><div class="table-scroll"><table class="mini-table"><thead><tr><th>Koin</th><th class="r">MC kini</th><th class="r">Peak MC</th><th class="r">Status</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
               '<p class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Peak MC hanya ditampilkan bila API pump.fun menyediakannya untuk koin itu (— = tidak tersedia, bukan nol).</p>'
               : '<p class="sub" style="font-size:13px;color:var(--ink-2);margin-top:8px">Dev ini tidak punya koin lain yang terdaftar di pump.fun — ini koin pertamanya di sana, atau koin lamanya sudah tidak terindeks.</p>');
@@ -3773,7 +4365,7 @@
       }).catch(function () {
         var oc2 = getOc(addr);
         var html;
-        if (oc2 && oc2.status === "ok" && oc2.mintAuthority) {
+        if (oc2 && (oc2.status === "ok" || oc2.status === "partial") && oc2.mintAuthority) {
           html = '<p class="sub" style="font-size:13px;color:var(--ink-2)">Mint authority token ini dipegang <span class="mono">' + shortAddr(oc2.mintAuthority) + '</span> — itu wallet pengendalinya saat ini. Riwayat launch dev tidak tersedia: token ini tidak terdaftar di API publik pump.fun (bukan token pump.fun, atau API-nya sedang tidak merespons).</p>';
         } else {
           html = '<p class="sub" style="font-size:13px;color:var(--ink-2)">Riwayat dev tidak tersedia untuk token ini dari sumber publik yang bisa diakses browser (API pump.fun tidak memberi data creator — kemungkinan token ini bukan token pump.fun). Untuk token pump.fun, seksi ini menampilkan creator, sisa pegangan dev, dan koin-koin lain buatannya.</p>';
@@ -4033,6 +4625,559 @@
       $("#pnlVideoBtn").addEventListener("click", recordPnlVideo);
     }
 
+    /* ================= Menu Profil ================= */
+    function openProfile() {
+      $("#profileModal").classList.add("show");
+      $("#profileBackdrop").classList.add("show");
+      showProfileHome();
+      renderProfileAll();
+    }
+    function closeProfile() {
+      $("#profileModal").classList.remove("show");
+      $("#profileBackdrop").classList.remove("show");
+    }
+    function showProfileHome() {
+      $("#pfHome").style.display = "";
+      ["trade", "notif", "wallets", "send", "security"].forEach(function (k) { $("#pfSub-" + k).classList.remove("show"); });
+    }
+    function showProfileSub(k) {
+      $("#pfHome").style.display = "none";
+      ["trade", "notif", "wallets", "send", "security"].forEach(function (x) { $("#pfSub-" + x).classList.toggle("show", x === k); });
+      renderProfileAll();
+    }
+    function renderProfileAll() {
+      renderTradeSettings();
+      syncNotifyToggles();
+      renderPfWallets();
+      renderWatchList();
+      renderSendInfo();
+      renderSessionInfo();
+    }
+    /* ----- Pengaturan Perdagangan ----- */
+    function renderTradeSettings() {
+      var s = state.settings;
+      var slipVals = [50, 100, 300, 500];
+      $("#pfSlipChips").innerHTML = slipVals.map(function (bp) {
+        return '<button type="button" class="amt-chip" data-pf-slip="' + bp + '" aria-pressed="' + (s.slippageBps === bp) + '">' + idNum(bp / 100, 1) + "%</button>";
+      }).join("");
+      $("#pfSlipChips").querySelectorAll("[data-pf-slip]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          s.slippageBps = parseInt(el.getAttribute("data-pf-slip"), 10);
+          state.trade.slippage = s.slippageBps;
+          $("#pfSlipCustom").value = "";
+          renderTradeSettings();
+          toast("Slippage default: " + idNum(s.slippageBps / 100, 1) + "%");
+        });
+      });
+      $("#pfPrioChips").innerHTML = ["normal", "cepat", "turbo"].map(function (lv) {
+        return '<button type="button" class="amt-chip" data-pf-prio="' + lv + '" aria-pressed="' + (s.prioFee === lv) + '">' + (lv === "normal" ? "Normal" : lv === "cepat" ? "Cepat" : "Turbo") + "</button>";
+      }).join("");
+      $("#pfPrioChips").querySelectorAll("[data-pf-prio]").forEach(function (el) {
+        el.addEventListener("click", function () { s.prioFee = el.getAttribute("data-pf-prio"); renderTradeSettings(); });
+      });
+      var am = $("#pfAntiMev");
+      am.setAttribute("aria-pressed", s.antiMev ? "true" : "false");
+      var qs = $("#pfQuickSol"); if (document.activeElement !== qs) qs.value = s.quickSol.join(", ");
+      var qe = $("#pfQuickEvm"); if (document.activeElement !== qe) qe.value = s.quickEvm.join(", ");
+      var tp = $("#pfTpPct"); if (document.activeElement !== tp) tp.value = String(s.tpPct).replace(".", ",");
+      var sl = $("#pfSlPct"); if (document.activeElement !== sl) sl.value = String(s.slPct).replace(".", ",");
+      saveProfileSettings();
+    }
+    function parseQuickList(txt) {
+      var out = [];
+      String(txt || "").split(",").forEach(function (part) {
+        var v = parseFloat(part.trim().replace(",", "."));
+        if (!isNaN(v) && v > 0) out.push(v);
+      });
+      return out.slice(0, 6);
+    }
+    function bindProfileTrade() {
+      $("#pfSlipCustom").addEventListener("change", function () {
+        var v = parseFloat(String(this.value).replace(",", "."));
+        if (!isNaN(v) && v > 0 && v <= 50) {
+          state.settings.slippageBps = Math.round(v * 100);
+          state.trade.slippage = state.settings.slippageBps;
+          renderTradeSettings();
+          toast("Slippage default: " + idNum(v, 1) + "%");
+        } else if (this.value.trim()) { toast("Slippage harus antara 0 dan 50%."); }
+      });
+      $("#pfAntiMev").addEventListener("click", function () { state.settings.antiMev = !state.settings.antiMev; renderTradeSettings(); });
+      $("#pfQuickSol").addEventListener("change", function () {
+        var list = parseQuickList(this.value);
+        if (list.length) { state.settings.quickSol = list; toast("Tombol beli cepat Solana diperbarui"); }
+        renderTradeSettings();
+      });
+      $("#pfQuickEvm").addEventListener("change", function () {
+        var list = parseQuickList(this.value);
+        if (list.length) { state.settings.quickEvm = list; toast("Tombol beli cepat EVM diperbarui"); }
+        renderTradeSettings();
+      });
+      $("#pfTpPct").addEventListener("change", function () {
+        var v = parseFloat(String(this.value).replace(",", "."));
+        if (!isNaN(v) && v > 0 && v <= 10000) state.settings.tpPct = v;
+        renderTradeSettings();
+      });
+      $("#pfSlPct").addEventListener("change", function () {
+        var v = parseFloat(String(this.value).replace(",", "."));
+        if (!isNaN(v) && v > 0 && v < 100) state.settings.slPct = v;
+        renderTradeSettings();
+      });
+    }
+    /* ----- Pengaturan Pemberitahuan ----- */
+    function syncNotifyToggles() {
+      document.querySelectorAll("[data-notify-toggle]").forEach(function (el) {
+        var k = el.getAttribute("data-notify-toggle");
+        el.setAttribute("aria-pressed", state.notify[k] ? "true" : "false");
+      });
+      var tgM = $("#tgMigrated"), tgD = $("#tgDevSell");
+      if (tgM) tgM.setAttribute("aria-pressed", state.notify.migrated ? "true" : "false");
+      if (tgD) tgD.setAttribute("aria-pressed", state.notify.devsell ? "true" : "false");
+      var perm = $("#pfNotifPerm");
+      if (perm) perm.textContent = ("Notification" in window) ? (Notification.permission === "granted" ? "diizinkan" : Notification.permission === "denied" ? "ditolak browser (ubah dari pengaturan situs di browser)" : "belum diminta") : "tidak didukung browser ini";
+      saveProfileSettings();
+    }
+    function bindProfileNotify() {
+      document.querySelectorAll("[data-notify-toggle]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var k = el.getAttribute("data-notify-toggle");
+          state.notify[k] = !state.notify[k];
+          if (state.notify[k]) ensureNotifyPermission();
+          syncNotifyToggles();
+        });
+      });
+      $("#pfNotifAsk").addEventListener("click", function () {
+        if (!("Notification" in window)) { toast("Browser ini tidak mendukung notifikasi."); return; }
+        Notification.requestPermission().then(function () { syncNotifyToggles(); }).catch(function () { syncNotifyToggles(); });
+      });
+      $("#tgMigrated").addEventListener("click", function () { state.notify.migrated = !state.notify.migrated; if (state.notify.migrated) ensureNotifyPermission(); syncNotifyToggles(); });
+      $("#tgDevSell").addEventListener("click", function () { state.notify.devsell = !state.notify.devsell; if (state.notify.devsell) ensureNotifyPermission(); syncNotifyToggles(); });
+      $("#snipeList").addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("[data-snipe-open]") : null;
+        if (!btn) return;
+        var parts = btn.getAttribute("data-snipe-open").split(":");
+        if (state.chain !== parts[0]) setChain(parts[0]);
+        setView("pasar");
+        $("#searchInput").value = parts[1];
+        runSearch(parts[1]);
+      });
+      $("#ttabSemua").addEventListener("click", function () { setTrenchTab("semua"); });
+      $("#ttabMigrating").addEventListener("click", function () { setTrenchTab("migrating"); });
+    }
+    /* ----- Pengelola Dompet ----- */
+    function renderPfWallets() {
+      var box = $("#pfWalletList");
+      if (!box) return;
+      var chain = curChain();
+      var html = "";
+      var w = state.wallet;
+      html += '<div class="wallet-card"><div class="wc-top"><span class="lbl-tag">Solana · Phantom</span>' +
+        (w.pubkey ? '<span class="wallet-dot"></span><span class="wc-addr">' + esc(w.pubkey) + '</span></div><div class="pf-d" style="margin-top:6px">Saldo: ' + (w.solBal != null ? idNum(w.solBal, 4) + " SOL" : "memuat…") + ' · dipakai untuk trade &amp; kirim di chain Solana</div><div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap"><button class="mini-btn" type="button" id="pfCopySol">Salin alamat</button><button class="mini-btn danger" type="button" id="pfDiscSol">Putuskan</button></div>'
+          : '</div><div class="pf-d" style="margin-top:6px">Belum terhubung.</div><div style="margin-top:8px"><button class="mini-btn" type="button" id="pfConnSol">' + (getPhantom() ? "Hubungkan Phantom" : "Pasang Phantom") + "</button></div>") + "</div>";
+      var ew = state.evmWallet;
+      html += '<div class="wallet-card"><div class="wc-top"><span class="lbl-tag">EVM · MetaMask</span>' +
+        (ew.address ? '<span class="wallet-dot"></span><span class="wc-addr">' + esc(ew.address) + '</span></div><div class="pf-d" style="margin-top:6px">Saldo di ' + esc(chain.type === "evm" ? chain.name : "chain aktif") + ": " + (ew.nativeBal != null && chain.type === "evm" ? idNum(ew.nativeBal, 4) + " " + chain.native : "—") + ' · satu koneksi MetaMask dipakai semua chain EVM (jaringan mengikuti chain aktif)</div><div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap"><button class="mini-btn" type="button" id="pfCopyEvm">Salin alamat</button><button class="mini-btn danger" type="button" id="pfDiscEvm">Lupakan di Tapis</button></div><div class="pf-d" style="margin-top:6px">MetaMask tidak menyediakan cara bagi situs untuk memutus koneksi secara program — tombol ini menghapus alamat dari sesi Tapis; cabut izin situsnya juga dari MetaMask → Connected sites.</div>'
+          : '</div><div class="pf-d" style="margin-top:6px">Belum terhubung.</div><div style="margin-top:8px"><button class="mini-btn" type="button" id="pfConnEvm">' + (getEth() ? "Hubungkan MetaMask" : "Pasang MetaMask") + "</button></div>") + "</div>";
+      box.innerHTML = html;
+      var cs = $("#pfConnSol"); if (cs) cs.addEventListener("click", function () { connectPhantom(); setTimeout(renderProfileAll, 1200); });
+      var ds2 = $("#pfDiscSol"); if (ds2) ds2.addEventListener("click", function () {
+        var prov = state.wallet.provider || getPhantom();
+        if (prov && prov.disconnect) prov.disconnect().catch(function () { /* abaikan */ });
+        state.wallet.provider = null; state.wallet.pubkey = null; state.wallet.solBal = null; state.wallet.tokenBal = {};
+        updateWalletBtn(); renderProfileAll(); toast("Phantom diputuskan dari Tapis");
+      });
+      var cp = $("#pfCopySol"); if (cp) cp.addEventListener("click", function () { copyText(state.wallet.pubkey, "Alamat Solana disalin"); });
+      var ce = $("#pfConnEvm"); if (ce) ce.addEventListener("click", function () { connectEvm(); setTimeout(renderProfileAll, 1200); });
+      var de = $("#pfDiscEvm"); if (de) de.addEventListener("click", function () {
+        state.evmWallet.address = null; state.evmWallet.nativeBal = null; state.evmWallet.tokenBal = {};
+        updateWalletBtn(); renderProfileAll(); toast("MetaMask dilupakan dari sesi Tapis — cabut juga izin situs dari ekstensi MetaMask");
+      });
+      var cpe = $("#pfCopyEvm"); if (cpe) cpe.addEventListener("click", function () { copyText(state.evmWallet.address, "Alamat EVM disalin"); });
+    }
+    function setWatchStatus(msg, kind) {
+      var el = $("#pfWatchStatus");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.className = "pf-status" + (msg ? " show " + (kind || "info") : "");
+    }
+    function renderWatchList() {
+      var box = $("#pfWatchList");
+      if (!box) return;
+      if (!state.watchWallets.length) { box.innerHTML = '<p class="sub" style="margin-top:10px">Belum ada wallet pantau.</p>'; return; }
+      box.innerHTML = state.watchWallets.map(function (ww, i) {
+        return '<div class="wallet-card"><div class="wc-top"><span class="lbl-tag">' + esc(CHAIN_MAP[ww.chain] ? CHAIN_MAP[ww.chain].name : ww.chain) + " · pantau</span>" +
+          (ww.label ? '<b style="font-size:13.5px">' + esc(ww.label) + "</b>" : "") +
+          '<span class="wc-addr">' + esc(ww.addr) + '</span></div>' +
+          '<div class="pf-d" style="margin-top:6px">Saldo native: ' + esc(ww.bal || "memuat…") + '</div>' +
+          '<div style="margin-top:8px;display:flex;gap:7px;flex-wrap:wrap"><button class="mini-btn" type="button" data-watch-track="' + i + '">Analisis di Tracker</button><button class="mini-btn" type="button" data-watch-follow="' + i + '">Follow</button><button class="mini-btn danger" type="button" data-watch-del="' + i + '">Hapus</button></div></div>';
+      }).join("");
+    }
+    function fetchWatchBalance(ww) {
+      var chain = CHAIN_MAP[ww.chain];
+      if (!chain) return;
+      if (chain.type === "solana") {
+        rpcCall("getBalance", [ww.addr]).then(function (r) {
+          ww.bal = idNum(((r && r.value) || 0) / 1e9, 4) + " SOL";
+          renderWatchList();
+        }).catch(function () { ww.bal = "belum terbaca (RPC sibuk)"; renderWatchList(); });
+      } else {
+        evmRpc(chain, "eth_getBalance", [ww.addr, "latest"]).then(function (hex) {
+          ww.bal = idNum(Number(hexToBig(hex)) / 1e18, 4) + " " + chain.native;
+          renderWatchList();
+        }).catch(function () { ww.bal = "belum terbaca (RPC sibuk)"; renderWatchList(); });
+      }
+    }
+    function bindProfileWallets() {
+      $("#pfWatchAdd").addEventListener("click", function () {
+        var addr = $("#pfWatchAddr").value.trim();
+        var label = $("#pfWatchLabel").value.trim();
+        var chainId = null;
+        if (isSolAddr(addr)) chainId = "solana";
+        else if (isEvmAddr(addr)) chainId = curChain().type === "evm" ? state.chain : "ethereum";
+        if (!chainId) { setWatchStatus("Alamat tidak valid — tempel alamat wallet Solana (base58) atau EVM (0x…) yang benar.", "err"); return; }
+        if (state.watchWallets.some(function (x) { return x.addr === addr; })) { setWatchStatus("Wallet ini sudah ada di daftar pantau.", "info"); return; }
+        var ww = { addr: addr, chain: chainId, label: label, bal: null };
+        state.watchWallets.push(ww);
+        $("#pfWatchAddr").value = ""; $("#pfWatchLabel").value = "";
+        setWatchStatus("Wallet pantau ditambahkan di chain " + CHAIN_MAP[chainId].name + ".", "ok");
+        renderWatchList();
+        fetchWatchBalance(ww);
+      });
+      $("#pfWatchList").addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target : null;
+        if (!t) return;
+        var del = t.closest("[data-watch-del]");
+        if (del) { state.watchWallets.splice(parseInt(del.getAttribute("data-watch-del"), 10), 1); renderWatchList(); return; }
+        var fol = t.closest("[data-watch-follow]");
+        if (fol) { var wf = state.watchWallets[parseInt(fol.getAttribute("data-watch-follow"), 10)]; if (wf) addFollow(wf.addr, wf.chain, wf.label || "Wallet pantau"); return; }
+        var trk = t.closest("[data-watch-track]");
+        if (trk) {
+          var wt = state.watchWallets[parseInt(trk.getAttribute("data-watch-track"), 10)];
+          if (!wt) return;
+          closeProfile();
+          if (state.chain !== wt.chain) setChain(wt.chain);
+          setView("dompet");
+          $("#trackAddr").value = wt.addr;
+          runTrack();
+        }
+      });
+    }
+    /* ----- Tarik & kirim ----- */
+    function sendContext() {
+      var chain = curChain();
+      if (chain.type === "solana") return { chain: chain, connected: !!state.wallet.pubkey, from: state.wallet.pubkey, walletName: "Phantom" };
+      return { chain: chain, connected: !!state.evmWallet.address, from: state.evmWallet.address, walletName: "MetaMask" };
+    }
+    function renderSendInfo() {
+      var info = $("#pfSendWalletInfo");
+      if (!info) return;
+      var ctx = sendContext();
+      var chain = ctx.chain;
+      var kind = state.sendKind;
+      $("#pfSendNative").setAttribute("aria-pressed", kind === "native" ? "true" : "false");
+      $("#pfSendToken").setAttribute("aria-pressed", kind === "token" ? "true" : "false");
+      $("#pfSendTokenFld").style.display = kind === "token" ? "" : "none";
+      $("#pfSendUnit").textContent = kind === "native" ? chain.native : "token";
+      if (!ctx.connected) {
+        info.innerHTML = '<div class="honest" style="margin-top:0"><b>Wallet belum terhubung</b> untuk chain ' + esc(chain.name) + '. Hubungkan ' + ctx.walletName + ' dulu (tombol wallet di kanan atas atau Pengelola Dompet), lalu kembali ke sini. Chain pengiriman mengikuti chain aktif di tab Pasar.</div>';
+        $("#pfSendBal").textContent = "—";
+        return;
+      }
+      info.innerHTML = '<div class="wallet-card" style="margin-top:0"><div class="wc-top"><span class="lbl-tag">' + esc(chain.name) + '</span><span class="wc-addr">' + esc(ctx.from) + '</span></div><div class="pf-d" style="margin-top:6px">Mengirim dari wallet ini — tanda tangan di ' + ctx.walletName + '.</div></div>';
+      if (kind === "native") {
+        var bal = chain.type === "solana" ? state.wallet.solBal : state.evmWallet.nativeBal;
+        $("#pfSendBal").textContent = "Saldo " + chain.native + ": " + (bal != null ? idNum(bal, 4) + " " + chain.native : "memuat…") + " (sisakan sedikit untuk biaya jaringan)";
+        if (bal == null) { if (chain.type === "solana") refreshSolBalance(); else refreshEvmBalance(); }
+      } else {
+        updateSendTokenInfo();
+      }
+    }
+    var sendTokenTimer = null;
+    function updateSendTokenInfo() {
+      var ctx = sendContext(), chain = ctx.chain;
+      var ca = $("#pfSendTokenAddr").value.trim();
+      var el = $("#pfSendTokenInfo");
+      if (!ctx.connected) return;
+      if (chain.type === "solana" ? !isSolAddr(ca) : !isEvmAddr(ca)) { el.textContent = "Tempel CA token yang valid untuk membaca saldonya."; $("#pfSendBal").textContent = "—"; return; }
+      el.textContent = "Membaca saldo token…";
+      if (chain.type === "solana") {
+        fetchSolTokenBalance(ca).then(function (tb) {
+          if (!tb) { el.textContent = "Saldo token belum terbaca (RPC sibuk) — kirim tetap bisa dicoba, wallet akan menolak bila saldo kurang."; return; }
+          el.textContent = "Saldo token ini di wallet-mu: " + fmtTokAmt(tb.ui) + " token.";
+          $("#pfSendBal").textContent = "Saldo: " + fmtTokAmt(tb.ui) + " token";
+          $("#pfSendUnit").textContent = "token";
+        });
+      } else {
+        fetchEvmTokenBalance(chain, ca).then(function (tb) {
+          if (!tb) { el.textContent = "Saldo token belum terbaca (RPC sibuk) — kirim tetap bisa dicoba, wallet akan menolak bila saldo kurang."; return; }
+          el.textContent = "Saldo token ini di wallet-mu: " + fmtTokAmt(tb.ui) + " token.";
+          $("#pfSendBal").textContent = "Saldo: " + fmtTokAmt(tb.ui) + " token";
+          $("#pfSendUnit").textContent = "token";
+        });
+      }
+    }
+    function setSendStatus(msg, kind, html) {
+      var el = $("#pfSendStatus");
+      if (!el) return;
+      if (html) el.innerHTML = msg; else el.textContent = msg || "";
+      el.className = "pf-status" + (msg ? " show " + (kind || "info") : "");
+    }
+    function runSend() {
+      var ctx = sendContext(), chain = ctx.chain;
+      var to = $("#pfSendTo").value.trim();
+      var amtTxt = $("#pfSendAmt").value.trim();
+      var amt = parseFloat(String(amtTxt).replace(",", "."));
+      if (!ctx.connected) { setSendStatus("Hubungkan " + ctx.walletName + " dulu untuk chain " + chain.name + ".", "err"); return; }
+      if (!(amt > 0)) { setSendStatus("Isi jumlah yang mau dikirim (lebih dari 0).", "err"); return; }
+      if (chain.type === "solana") {
+        if (!isSolAddr(to)) { setSendStatus("Alamat tujuan bukan alamat Solana yang valid — periksa lagi tempelannya.", "err"); return; }
+        if (to === ctx.from) { setSendStatus("Alamat tujuan sama dengan wallet-mu sendiri.", "err"); return; }
+        if (state.sendKind === "native") sendSolNative(to, amt);
+        else {
+          var ca = $("#pfSendTokenAddr").value.trim();
+          if (!isSolAddr(ca)) { setSendStatus("Tempel CA token Solana yang valid dulu.", "err"); return; }
+          sendSolToken(to, ca, amtTxt);
+        }
+      } else {
+        if (!isEvmAddr(to)) { setSendStatus("Alamat tujuan bukan alamat EVM (0x…) yang valid — periksa lagi tempelannya.", "err"); return; }
+        if (to.toLowerCase() === ctx.from.toLowerCase()) { setSendStatus("Alamat tujuan sama dengan wallet-mu sendiri.", "err"); return; }
+        if (state.sendKind === "native") sendEvmNative(to, amt);
+        else {
+          var ca2 = $("#pfSendTokenAddr").value.trim();
+          if (!isEvmAddr(ca2)) { setSendStatus("Tempel alamat kontrak token (0x…) yang valid dulu.", "err"); return; }
+          sendEvmToken(to, ca2, amtTxt);
+        }
+      }
+    }
+    function sendFail(e) {
+      var msg = (e && e.message) || "Pengiriman gagal.";
+      if (/reject|declined|user rejected|4001/i.test(msg)) msg = "Kamu membatalkan tanda tangan di wallet. Tidak ada dana yang bergerak.";
+      setSendStatus(msg, "err");
+      var b = $("#pfSendBtn"); if (b) { b.disabled = false; b.textContent = "Kirim — tanda tangani di wallet"; }
+    }
+    function sendBusy() {
+      var b = $("#pfSendBtn");
+      if (b) { b.disabled = true; b.textContent = "Memproses…"; }
+    }
+    function sendDone(url, label) {
+      var b = $("#pfSendBtn");
+      if (b) { b.disabled = false; b.textContent = "Kirim — tanda tangani di wallet"; }
+      setSendStatus("", "");
+      var el = $("#pfSendStatus");
+      el.className = "pf-status show ok";
+      el.innerHTML = "<b>Terkirim &amp; terkonfirmasi.</b> " + esc(label) + ' <a href="' + esc(url) + '" target="_blank" rel="noopener">Lihat transaksi di explorer</a>';
+      toast("Pengiriman berhasil terkonfirmasi");
+      renderSendInfo();
+    }
+    function sendSolNative(to, amt) {
+      if (typeof window.solanaWeb3 === "undefined") { setSendStatus("Library Solana gagal dimuat — segarkan halaman.", "err"); return; }
+      if (state.wallet.solBal != null && amt >= state.wallet.solBal) { setSendStatus("Jumlah melebihi saldo SOL (saldo " + idNum(state.wallet.solBal, 4) + " SOL) — sisakan untuk biaya jaringan.", "err"); return; }
+      sendBusy();
+      setSendStatus("Menunggu tanda tanganmu di Phantom…", "info");
+      var W = window.solanaWeb3;
+      var conn = new W.Connection(SOL_RPC_URLS[0], "confirmed");
+      var from = new W.PublicKey(state.wallet.pubkey);
+      var tx = new W.Transaction().add(W.SystemProgram.transfer({ fromPubkey: from, toPubkey: new W.PublicKey(to), lamports: Math.floor(amt * 1e9) }));
+      conn.getLatestBlockhash("confirmed").then(function (bh) {
+        tx.recentBlockhash = bh.blockhash; tx.feePayer = from;
+        var prov = state.wallet.provider || getPhantom();
+        if (!prov) throw new Error("Phantom tidak terdeteksi.");
+        state.wallet.provider = prov;
+        return prov.signTransaction(tx);
+      }).then(function (signed) {
+        setSendStatus("Terkirim — menunggu konfirmasi jaringan…", "info");
+        return sendSignedTxBase64(bytesToBase64(signed.serialize()));
+      }).then(function (sig) {
+        return waitSolConfirm(sig).then(function () { return sig; });
+      }).then(function (sig) {
+        refreshSolBalance();
+        sendDone("https://solscan.io/tx/" + sig, idNum(amt, 4) + " SOL ke " + shortAddr(to) + ".");
+      }).catch(sendFail);
+    }
+    function sendSolToken(to, mint, amtTxt) {
+      if (typeof window.solanaWeb3 === "undefined") { setSendStatus("Library Solana gagal dimuat — segarkan halaman.", "err"); return; }
+      sendBusy();
+      setSendStatus("Membaca desimal &amp; saldo token…", "info");
+      var W = window.solanaWeb3;
+      rpcCall("getTokenSupply", [mint]).then(function (sup) {
+        var dec = sup && sup.decimals != null ? sup.decimals : null;
+        if (dec == null) throw new Error("Desimal token tidak terbaca — CA ini mungkin bukan token SPL.");
+        var raw = toWeiStr(amtTxt, dec);
+        if (!raw || raw <= 0n) throw new Error("Jumlah tidak valid untuk desimal token ini.");
+        var tb = state.wallet.tokenBal[mint];
+        if (tb && tb.raw != null && BigInt(Math.floor(tb.raw)) < raw) throw new Error("Saldo token tidak cukup (saldo terbaca: " + fmtTokAmt(tb.ui) + ").");
+        var conn = new W.Connection(SOL_RPC_URLS[0], "confirmed");
+        var owner = new W.PublicKey(state.wallet.pubkey);
+        var mintPk = new W.PublicKey(mint);
+        var dest = new W.PublicKey(to);
+        var TOKEN_PROG = new W.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+        var ATA_PROG = new W.PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+        var srcAta = W.PublicKey.findProgramAddressSync([owner.toBytes(), TOKEN_PROG.toBytes(), mintPk.toBytes()], ATA_PROG)[0];
+        var dstAta = W.PublicKey.findProgramAddressSync([dest.toBytes(), TOKEN_PROG.toBytes(), mintPk.toBytes()], ATA_PROG)[0];
+        return conn.getAccountInfo(dstAta).then(function (accInfo) {
+          var tx = new W.Transaction();
+          if (!accInfo) {
+            /* Buat akun token tujuan (idempotent) — rent-nya dibayar pengirim, wallet menampilkannya sebelum tanda tangan. */
+            tx.add(new W.TransactionInstruction({
+              keys: [
+                { pubkey: owner, isSigner: true, isWritable: true },
+                { pubkey: dstAta, isSigner: false, isWritable: true },
+                { pubkey: dest, isSigner: false, isWritable: false },
+                { pubkey: mintPk, isSigner: false, isWritable: false },
+                { pubkey: W.SystemProgram.programId, isSigner: false, isWritable: false },
+                { pubkey: TOKEN_PROG, isSigner: false, isWritable: false }
+              ],
+              programId: ATA_PROG, data: new Uint8Array([1])
+            }));
+          }
+          tx.add(new W.TransactionInstruction({
+            keys: [
+              { pubkey: srcAta, isSigner: false, isWritable: true },
+              { pubkey: mintPk, isSigner: false, isWritable: false },
+              { pubkey: dstAta, isSigner: false, isWritable: true },
+              { pubkey: owner, isSigner: true, isWritable: false }
+            ],
+            programId: TOKEN_PROG, data: concatBytes([new Uint8Array([12]), u64le(raw), new Uint8Array([dec])])
+          }));
+          return conn.getLatestBlockhash("confirmed").then(function (bh) {
+            tx.recentBlockhash = bh.blockhash; tx.feePayer = owner;
+            var prov = state.wallet.provider || getPhantom();
+            if (!prov) throw new Error("Phantom tidak terdeteksi.");
+            state.wallet.provider = prov;
+            setSendStatus("Menunggu tanda tanganmu di Phantom…", "info");
+            return prov.signTransaction(tx);
+          });
+        });
+      }).then(function (signed) {
+        setSendStatus("Terkirim — menunggu konfirmasi jaringan…", "info");
+        return sendSignedTxBase64(bytesToBase64(signed.serialize()));
+      }).then(function (sig) {
+        return waitSolConfirm(sig).then(function () { return sig; });
+      }).then(function (sig) {
+        fetchSolTokenBalance(mint);
+        sendDone("https://solscan.io/tx/" + sig, "Token ke " + shortAddr(to) + ".");
+      }).catch(sendFail);
+    }
+    function sendEvmNative(to, amt) {
+      var chain = curChain(), eth = getEth();
+      if (!eth) { setSendStatus("MetaMask tidak terdeteksi.", "err"); return; }
+      if (state.evmWallet.nativeBal != null && amt >= state.evmWallet.nativeBal) { setSendStatus("Jumlah melebihi saldo " + chain.native + " — sisakan untuk gas.", "err"); return; }
+      sendBusy();
+      setSendStatus("Memastikan jaringan " + chain.name + " di MetaMask…", "info");
+      ensureEvmChain(chain).then(function () {
+        setSendStatus("Menunggu tanda tanganmu di MetaMask…", "info");
+        var wei = toWeiStr(String(amt), 18);
+        return eth.request({ method: "eth_sendTransaction", params: [{ from: state.evmWallet.address, to: to, value: "0x" + wei.toString(16) }] });
+      }).then(function (hash) {
+        setSendStatus("Terkirim — menunggu konfirmasi jaringan…", "info");
+        return waitEvmReceipt(chain, hash).then(function () { return hash; });
+      }).then(function (hash) {
+        refreshEvmBalance();
+        sendDone(chain.explorer + "/tx/" + hash, idNum(amt, 4) + " " + chain.native + " ke " + shortAddr(to) + ".");
+      }).catch(sendFail);
+    }
+    function sendEvmToken(to, tokenAddr, amtTxt) {
+      var chain = curChain(), eth = getEth();
+      if (!eth) { setSendStatus("MetaMask tidak terdeteksi.", "err"); return; }
+      sendBusy();
+      setSendStatus("Membaca desimal token…", "info");
+      ensureEvmDecimals(chain, tokenAddr).then(function (dec) {
+        var raw = toWeiStr(amtTxt, dec);
+        if (!raw || raw <= 0n) throw new Error("Jumlah tidak valid untuk desimal token ini.");
+        var tb = state.evmWallet.tokenBal[chain.id + ":" + tokenAddr];
+        if (tb && tb.raw != null && tb.raw < raw) throw new Error("Saldo token tidak cukup (saldo terbaca: " + fmtTokAmt(tb.ui) + ").");
+        return ensureEvmChain(chain).then(function () {
+          setSendStatus("Menunggu tanda tanganmu di MetaMask…", "info");
+          var data = "0xa9059cbb" + padAddr(to) + raw.toString(16).padStart(64, "0");
+          return eth.request({ method: "eth_sendTransaction", params: [{ from: state.evmWallet.address, to: tokenAddr, data: data }] });
+        });
+      }).then(function (hash) {
+        setSendStatus("Terkirim — menunggu konfirmasi jaringan…", "info");
+        return waitEvmReceipt(chain, hash).then(function () { return hash; });
+      }).then(function (hash) {
+        fetchEvmTokenBalance(chain, tokenAddr);
+        sendDone(chain.explorer + "/tx/" + hash, "Token ke " + shortAddr(to) + ".");
+      }).catch(sendFail);
+    }
+    function bindProfileSend() {
+      $("#pfSendNative").addEventListener("click", function () { state.sendKind = "native"; renderSendInfo(); });
+      $("#pfSendToken").addEventListener("click", function () { state.sendKind = "token"; renderSendInfo(); });
+      $("#pfSendTokenAddr").addEventListener("input", function () {
+        clearTimeout(sendTokenTimer);
+        sendTokenTimer = setTimeout(updateSendTokenInfo, 600);
+      });
+      $("#pfSendBtn").addEventListener("click", runSend);
+    }
+    /* ----- Keamanan ----- */
+    function renderSessionInfo() {
+      var box = $("#pfSessionInfo");
+      if (!box) return;
+      var dom = $("#pfDomain");
+      if (dom) dom.textContent = window.location && window.location.hostname ? window.location.hostname : "(tidak terbaca)";
+      var startTxt = "";
+      try { startTxt = new Date(state.sessionStart).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) + " WIB"; } catch (e) { startTxt = new Date(state.sessionStart).toLocaleString("id-ID"); }
+      var rows = [
+        ["Sesi dimulai", startTxt],
+        ["Wallet Solana", state.wallet.pubkey || "tidak terhubung"],
+        ["Wallet EVM", state.evmWallet.address || "tidak terhubung"],
+        ["Chain aktif", curChain().name],
+        ["Wallet pantau", state.watchWallets.length + " wallet"],
+        ["Di-follow", state.follows.length + " wallet"],
+        ["Order aktif", state.orders.length + " order"],
+        ["Alert harga aktif", state.alerts.length + " alert"],
+        ["Dev dipantau (Dev Sell)", state.devWatch.length + " dev"],
+        ["Kunci privat / seed phrase", "tidak pernah diminta, tidak pernah disimpan — tanda tangan selalu di ekstensi wallet"]
+      ];
+      box.innerHTML = '<div class="stat-grid">' + rows.map(function (r) {
+        return '<div class="stat"><div class="k">' + esc(r[0]) + '</div><div class="v" style="font-size:12.5px;word-break:break-all">' + esc(r[1]) + "</div></div>";
+      }).join("") + "</div>";
+    }
+    var disconnectArmed = false;
+    function bindProfileSecurity() {
+      $("#pfDisconnectAll").addEventListener("click", function () {
+        var btn = this;
+        var st = $("#pfSecStatus");
+        if (!disconnectArmed) {
+          disconnectArmed = true;
+          btn.textContent = "Yakin? Klik sekali lagi untuk memutuskan semua";
+          st.className = "pf-status show info";
+          st.textContent = "Ini menghapus seluruh data sesi di tab ini (wallet pantau, follow, order, alert, posisi & riwayat sesi) dan memutuskan wallet. Dana di wallet tidak terpengaruh.";
+          setTimeout(function () { disconnectArmed = false; btn.textContent = "Putuskan semua koneksi"; }, 6000);
+          return;
+        }
+        disconnectArmed = false;
+        btn.textContent = "Putuskan semua koneksi";
+        var prov = state.wallet.provider || getPhantom();
+        if (prov && prov.disconnect) prov.disconnect().catch(function () { /* abaikan */ });
+        state.wallet.provider = null; state.wallet.pubkey = null; state.wallet.solBal = null; state.wallet.tokenBal = {};
+        state.evmWallet.address = null; state.evmWallet.nativeBal = null; state.evmWallet.tokenBal = {};
+        state.watchWallets = []; state.follows = []; state.orders = []; state.alerts = [];
+        state.trades = []; state.feed = []; state.analyses = {}; state.devWatch = []; state.snipeAlerts = [];
+        updateWalletBtn();
+        renderFollowList(); renderFeed(); renderOrderList(); renderAlertList(); renderSnipeList();
+        renderProfileAll();
+        st.className = "pf-status show ok";
+        st.textContent = "Semua koneksi diputuskan dan data sesi dibersihkan. Untuk memutus izin situs sepenuhnya, cabut juga Tapis dari daftar Connected Apps di Phantom / Connected sites di MetaMask.";
+        toast("Semua koneksi diputuskan");
+        if (state.selectedAddr) renderDetail(false);
+      });
+    }
+    function bindProfileEvents() {
+      $("#profileBtn").addEventListener("click", openProfile);
+      $("#profileCloseBtn").addEventListener("click", closeProfile);
+      $("#profileBackdrop").addEventListener("click", closeProfile);
+      document.querySelectorAll("[data-pf-open]").forEach(function (el) {
+        el.addEventListener("click", function () { showProfileSub(el.getAttribute("data-pf-open")); });
+      });
+      document.querySelectorAll("[data-pf-back]").forEach(function (el) {
+        el.addEventListener("click", showProfileHome);
+      });
+      bindProfileTrade();
+      bindProfileNotify();
+      bindProfileWallets();
+      bindProfileSend();
+      bindProfileSecurity();
+    }
+
     /* ================= Binding fitur baru & init ================= */
     function bindFeatureEvents() {
       $("#trApplyBtn").addEventListener("click", renderTrenches);
@@ -4134,6 +5279,8 @@
       });
       bindEvLaunchEvents();
       bindPnlEvents();
+      bindProfileEvents();
+      renderSnipeList();
     }
     function setWalletTab(tab) {
       $("#wtabTracker").setAttribute("aria-pressed", tab === "tracker" ? "true" : "false");
@@ -4159,6 +5306,20 @@
     setInterval(function () { if (state.tab !== "search") refreshAll(true); }, 60000);
     setInterval(monitorTick, 20000);
     setInterval(pollFollows, 45000);
+    setInterval(pollDevWatch, 60000);
+    setInterval(function () {
+      /* Segarkan panel detail saat cooldown verifikasi berakhir supaya tombol "Coba cek lagi" aktif lagi tanpa reload. */
+      if (!state.selectedAddr) return;
+      var oc = getOc(state.selectedAddr);
+      if (oc && (oc.status === "error" || oc.status === "partial")) {
+        var meta = state.verifyMeta[state.chain + ":" + state.selectedAddr] || {};
+        if (meta.nextRetryAt && Date.now() >= meta.nextRetryAt && !window.__verifyRefreshed) {
+          window.__verifyRefreshed = true;
+          renderDetail(false);
+          setTimeout(function () { window.__verifyRefreshed = false; }, 4000);
+        }
+      }
+    }, 5000);
     setInterval(refreshFeedPrices, 60000);
     setInterval(function () { if (currentView === "trenches") loadTrenches(true); }, 30000);
     </script>
