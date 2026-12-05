@@ -1195,7 +1195,7 @@
 
     <footer>
       <div class="disc">
-        <span><strong>Cara kerja:</strong> data harga, likuiditas, dan volume semua chain diambil langsung dari DexScreener. Verifikasi keamanan: di Solana dicek langsung ke blockchain (mint/freeze authority + konsentrasi holder via RPC); di chain EVM dicek lewat GoPlus Security (honeypot, pajak beli/jual, mintable, owner, konsentrasi holder). Swap Solana dieksekusi lewat Jupiter + Phantom; swap EVM dirutekan LiFi dan ditandatangani di MetaMask. Peluncuran koin: di Solana lewat program pump.fun (metadata IPFS pump.fun, transaksi via PumpPortal) atau mint SPL langsung via RPC; di chain EVM lewat deploy kontrak ERC-20 fixed-supply dari browsermu sendiri + pembuatan pool di router resmi DEX chain tersebut (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — khusus Elysium baru tersedia deploy token saja karena likuiditasnya terpusat di PoolManager V4 milik launchpad tanpa router publik standar. Fitur tracker/feed/order berjalan client-side dari browser pengunjung dan hanya aktif selagi tab Tapis terbuka. Setiap transaksi ditandatangani olehmu di wallet-mu sendiri — Tapis tidak pernah memegang kunci privat atau danamu, dan tidak menyimpan data siapa pun.</span>
+        <span><strong>Cara kerja:</strong> data harga, likuiditas, dan volume semua chain diambil langsung dari DexScreener. Verifikasi keamanan: di Solana dicek langsung ke blockchain (mint/freeze authority + konsentrasi holder via RPC); di chain EVM dicek lewat GoPlus Security (honeypot, pajak beli/jual, mintable, owner, konsentrasi holder). Swap Solana dieksekusi lewat Jupiter + Phantom; swap EVM dirutekan LiFi dan ditandatangani di MetaMask. Peluncuran koin: di Solana lewat program pump.fun (metadata IPFS pump.fun, transaksi via PumpPortal) atau mint SPL langsung via RPC; di chain EVM lewat deploy kontrak ERC-20 fixed-supply dari browsermu sendiri + pembuatan pool di router resmi DEX chain tersebut (Uniswap V2, QuickSwap, Velodrome, HyperSwap, Uniswap V3) — khusus Elysium baru tersedia deploy token saja karena likuiditasnya terpusat di PoolManager V4 milik launchpad tanpa router publik standar. Grafik harga digambar sendiri di canvas: dari data OHLCV GeckoTerminal untuk chain yang dicakupnya (termasuk HyperEVM), dan untuk chain yang tidak dicakupnya (Robinhood, Elysium) candle disusun langsung dari log swap on-chain lewat RPC publik chain tersebut — event Swap pool dibaca dari blockchain, harga tiap swap dihitung, lalu dikelompokkan per timeframe. Fitur tracker/feed/order berjalan client-side dari browser pengunjung dan hanya aktif selagi tab Tapis terbuka. Setiap transaksi ditandatangani olehmu di wallet-mu sendiri — Tapis tidak pernah memegang kunci privat atau danamu, dan tidak menyimpan data siapa pun.</span>
         <span><strong>Penting:</strong> memecoin sangat berisiko — harga bisa jatuh ke nol dalam hitungan menit dan sebagian koin adalah penipuan. Skor Risiko adalah alat bantu saring dari data publik, bukan jaminan keamanan dan bukan saran keuangan. Selalu riset sendiri (DYOR) dan hanya pakai dana yang siap hilang.</span>
       </div>
     </footer>
@@ -1307,7 +1307,7 @@
       if (ctrl) o.signal = ctrl.signal;
       return fetch(url, o).then(function (r) { if (timer) clearTimeout(timer); return r; }, function (e) { if (timer) clearTimeout(timer); throw e; });
     }
-    var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana" };
+    var GT_NETWORK = { ethereum: "eth", base: "base", bsc: "bsc", arbitrum: "arbitrum", optimism: "optimism", polygon: "polygon_pos", avalanche: "avax", solana: "solana", hyperevm: "hyperevm" };
     function sleepMs(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
     var CHAINS = [
       { id: "solana",    name: "Solana",    type: "solana", native: "SOL",  color: "#9945ff", explorer: "https://solscan.io", wrapped: "So11111111111111111111111111111111111111112" },
@@ -2094,19 +2094,35 @@
     }
 
     /* ================= Grafik harga buatan sendiri (canvas) =================
-       Candlestick + volume digambar manual di canvas dari data OHLCV publik GeckoTerminal —
-       tanpa iframe/embed DexScreener sama sekali. Timeframe 1m/5m/15m/1j/4j/1d, garis MA 7 & 25,
-       garis putus-putus + label harga terakhir. Hasil fetch di-cache per pool+timeframe di sesi ini. */
+       Candlestick + volume digambar manual di canvas — tanpa iframe/embed DexScreener sama sekali.
+       Timeframe 1m/5m/15m/1j/4j/1d, garis MA 7 & 25, garis putus-putus + label harga terakhir.
+       Jalur utama: data OHLCV publik GeckoTerminal untuk chain yang dicakupnya (termasuk HyperEVM).
+       Jalur cadangan untuk chain yang TIDAK dicakup GeckoTerminal (Robinhood, Elysium, dst.):
+       candle dibangun sendiri dari log swap on-chain lewat RPC publik chain itu — persis cara
+       GMGN menyusun grafiknya. Event Swap Uniswap V2/V3 dibaca dari kontrak pair, event Swap
+       Uniswap V4 dibaca dari PoolManager berdasarkan pool ID, untuk Solana dibaca perubahan
+       saldo vault pool dari transaksi-transaksinya. Harga tiap swap dihitung dari datanya lalu
+       dikelompokkan per timeframe. Jangkauan dibatasi (12 jam–7 hari, maks ±6.000 swap) agar
+       tetap ringan. Hanya bila RPC chain itu pun gagal barulah grafik dinyatakan tidak tersedia,
+       dengan alasannya — tidak pernah grafik kosong tanpa penjelasan atau data karangan.
+       Hasil di-cache per pool+timeframe di sesi ini. */
     var CHART_TFS = [
-      { id: "1m", label: "1m", tf: "minute", agg: 1 },
-      { id: "5m", label: "5m", tf: "minute", agg: 5 },
-      { id: "15m", label: "15m", tf: "minute", agg: 15 },
-      { id: "1j", label: "1j", tf: "hour", agg: 1 },
-      { id: "4j", label: "4j", tf: "hour", agg: 4 },
-      { id: "1d", label: "1d", tf: "day", agg: 1 }
+      { id: "1m", label: "1m", tf: "minute", agg: 1, bucket: 60, windowSec: 12 * 3600 },
+      { id: "5m", label: "5m", tf: "minute", agg: 5, bucket: 300, windowSec: 24 * 3600 },
+      { id: "15m", label: "15m", tf: "minute", agg: 15, bucket: 900, windowSec: 3 * 86400 },
+      { id: "1j", label: "1j", tf: "hour", agg: 1, bucket: 3600, windowSec: 7 * 86400 },
+      { id: "4j", label: "4j", tf: "hour", agg: 4, bucket: 14400, windowSec: 7 * 86400 },
+      { id: "1d", label: "1d", tf: "day", agg: 1, bucket: 86400, windowSec: 7 * 86400 }
     ];
     var chartState = { key: null, tf: "15m", candles: null, pair: null };
-    var chartCache = {};
+    var chartCache = {};   // key|tf -> { candles, source, note }
+    var OC_SWAP_CAP = 6000;
+    var V2_SWAP_TOPIC = "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822";
+    var V3_SWAP_TOPIC = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67";
+    var V4_SWAP_TOPIC = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f";
+    /* PoolManager Uniswap V4 yang alamatnya sudah terverifikasi on-chain per chain.
+       Chain lain yang pool-nya V4 tetap bisa dibaca: log dicari berdasarkan pool ID saja. */
+    var V4_MANAGERS = { robinhood: "0x8366a39cc670b4001a1121b8f6a443a643e40951" };
     function chartSectionHtml(p) {
       var btns = CHART_TFS.map(function (x) {
         return '<button type="button" class="tf-btn" data-tf="' + x.id + '" aria-pressed="' + (chartState.tf === x.id) + '">' + x.label + "</button>";
@@ -2115,7 +2131,7 @@
         '<div class="chart-box"><canvas class="tapis-chart" id="tapisChart" height="300"></canvas></div>' +
         '<div class="chart-legend"><span><span class="sw" style="background:var(--accent)"></span>MA 7</span><span><span class="sw" style="background:#e08a00"></span>MA 25</span><span id="chartLast"></span></div>' +
         '<div class="chart-status" id="chartStatus">Memuat data grafik…</div>' +
-        '<div class="factor-note">Grafik digambar sendiri oleh Tapis di canvas dari data OHLCV publik GeckoTerminal — bukan embed pihak ketiga.</div>';
+        '<div class="factor-note" id="chartNote">Grafik digambar sendiri oleh Tapis di canvas — bukan embed pihak ketiga. Sumber candle: OHLCV publik GeckoTerminal bila chain-nya dicakup; bila tidak, disusun dari log swap on-chain lewat RPC chain itu sendiri.</div>';
     }
     function initChart(p) {
       var chain = curChain();
@@ -2129,48 +2145,396 @@
           loadChart();
         });
       });
-      var st = $("#chartStatus");
-      if (!GT_NETWORK[chain.id] || !p.pairAddress) {
-        if (st) st.textContent = "Data grafik tidak tersedia — API OHLCV publik (GeckoTerminal) tidak mencakup chain/pool ini, jadi grafik tidak ditampilkan daripada memakai data karangan.";
-        return;
-      }
       loadChart();
+    }
+    function chartTfDef() { return CHART_TFS.filter(function (x) { return x.id === chartState.tf; })[0] || CHART_TFS[2]; }
+    function setChartNote(txt) { var n = $("#chartNote"); if (n) n.textContent = txt; }
+    function chartApplyCandles(cacheKey, candles, source, note) {
+      chartCache[cacheKey] = { candles: candles, source: source, note: note };
+      chartState.candles = candles;
+      var st = $("#chartStatus"); if (st) st.textContent = "";
+      setChartNote(note);
+      drawChart();
+    }
+    function chartFail(msg) {
+      chartState.candles = null;
+      drawChartEmpty();
+      var st = $("#chartStatus"); if (st) st.textContent = msg;
     }
     function loadChart() {
       var p = chartState.pair, chain = curChain();
-      if (!p || !p.pairAddress) return;
-      var net = GT_NETWORK[chain.id];
-      if (!net) return;
-      var tfDef = CHART_TFS.filter(function (x) { return x.id === chartState.tf; })[0] || CHART_TFS[2];
+      if (!p) return;
+      var tfDef = chartTfDef();
       var cacheKey = chartState.key + "|" + tfDef.id;
       var st = $("#chartStatus");
       if (chartCache[cacheKey]) {
-        chartState.candles = chartCache[cacheKey];
+        chartState.candles = chartCache[cacheKey].candles;
         if (st) st.textContent = "";
+        setChartNote(chartCache[cacheKey].note);
         drawChart();
         return;
       }
-      if (st) st.textContent = "Memuat candle " + tfDef.label + " dari GeckoTerminal…";
-      var url = "https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/ohlcv/" + tfDef.tf + "?aggregate=" + tfDef.agg + "&limit=180&currency=usd";
+      if (!p.pairAddress) {
+        chartFail("Data grafik tidak tersedia — pool ini tidak punya alamat pair/pool yang terbaca dari sumber data Tapis, jadi tidak ada sumber swap untuk menyusun grafiknya.");
+        return;
+      }
       var myKey = chartState.key, myTf = tfDef.id;
-      fetchJson(url).then(function (j) {
+      var net = GT_NETWORK[chain.id];
+      if (net) {
+        if (st) st.textContent = "Memuat candle " + tfDef.label + " dari GeckoTerminal…";
+        fetchGtCandles(net, p, tfDef).then(function (candles) {
+          if (chartState.key !== myKey || chartState.tf !== myTf) return;
+          chartApplyCandles(cacheKey, candles, "geckoterminal", "Grafik digambar sendiri oleh Tapis di canvas dari data OHLCV publik GeckoTerminal — bukan embed pihak ketiga.");
+        }).catch(function () {
+          if (chartState.key !== myKey || chartState.tf !== myTf) return;
+          loadChartOnchain(tfDef, cacheKey, myKey, true);
+        });
+      } else {
+        loadChartOnchain(tfDef, cacheKey, myKey, false);
+      }
+    }
+    function fetchGtCandles(net, p, tfDef) {
+      var url = "https://api.geckoterminal.com/api/v2/networks/" + net + "/pools/" + encodeURIComponent(p.pairAddress) + "/ohlcv/" + tfDef.tf + "?aggregate=" + tfDef.agg + "&limit=180&currency=usd";
+      return fetchJson(url).then(function (j) {
         var list = j && j.data && j.data.attributes && j.data.attributes.ohlcv_list;
         if (!list || !list.length) throw new Error("kosong");
         var candles = list.map(function (r) { return { t: r[0] * 1000, o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }; })
           .filter(function (c) { return c.h > 0 || c.c > 0; })
           .sort(function (a, b) { return a.t - b.t; });
         if (!candles.length) throw new Error("kosong");
-        chartCache[cacheKey] = candles;
-        if (chartState.key !== myKey || chartState.tf !== myTf) return;
-        chartState.candles = candles;
-        var st2 = $("#chartStatus"); if (st2) st2.textContent = "";
-        drawChart();
-      }).catch(function () {
-        if (chartState.key !== myKey || chartState.tf !== myTf) return;
-        chartState.candles = null;
-        drawChartEmpty();
-        var st3 = $("#chartStatus");
-        if (st3) st3.textContent = "Data grafik belum bisa diambil dari GeckoTerminal untuk pool ini (pool mungkin terlalu baru, atau API publik sedang membatasi permintaan). Coba timeframe lain atau buka lagi sebentar.";
+        return candles;
+      });
+    }
+    /* ================= Fallback grafik on-chain (chain tanpa cakupan GeckoTerminal) ================= */
+    function loadChartOnchain(tfDef, cacheKey, myKey, gtTried) {
+      var p = chartState.pair, chain = curChain();
+      var st = $("#chartStatus");
+      if (st) st.textContent = "Menyusun candle " + tfDef.label + " dari swap on-chain " + chain.name + " — membaca log swap lewat RPC publik, bisa makan beberapa detik…";
+      buildOnchainCandles(chain, p, tfDef).then(function (res) {
+        if (chartState.key !== myKey || chartState.tf !== tfDef.id) return;
+        var lead = GT_NETWORK[chain.id]
+          ? "API OHLCV publik tidak mengembalikan candle untuk pool ini, jadi grafik ini dibangun Tapis dari "
+          : "Chain " + chain.name + " belum dicakup API OHLCV publik, jadi grafik ini dibangun Tapis dari ";
+        chartApplyCandles(cacheKey, res.candles, "on-chain",
+          lead + res.swaps + " swap on-chain yang dibaca langsung lewat RPC " + chain.name + " (" + res.proto + ") — harga tiap swap dihitung dari datanya lalu disusun jadi candle " + tfDef.label + ", cara yang sama seperti GMGN menyusun grafiknya. Rentang data: " + res.rangeLabel + ".");
+      }).catch(function (e) {
+        if (chartState.key !== myKey || chartState.tf !== tfDef.id) return;
+        var reason = (e && e.message) || "RPC tidak mengembalikan data";
+        chartFail("Grafik belum bisa ditampilkan untuk pool ini di chain " + chain.name + ". " +
+          (gtTried
+            ? "API OHLCV publik (GeckoTerminal) tidak mengembalikan candle untuk pool ini, dan jalur on-chain-nya juga gagal: "
+            : "Chain ini tidak dicakup API OHLCV publik (GeckoTerminal), dan jalur on-chain-nya gagal: ") +
+          reason + ". Tapis tidak menampilkan grafik kosong atau data karangan — coba lagi sebentar, atau buka pool lain di chain ini.");
+      });
+    }
+    function buildOnchainCandles(chain, p, tfDef) {
+      if (chain.type === "solana") return buildSolanaCandles(p, tfDef);
+      return buildEvmCandles(chain, p, tfDef);
+    }
+    function hexNum(h) { var n = parseInt(h, 16); return isNaN(n) ? 0 : n; }
+    function wordAt(data, i) { return data.slice(2 + i * 64, 2 + (i + 1) * 64); }
+    function wordUint(data, i) { try { return BigInt("0x" + (wordAt(data, i) || "0")); } catch (e) { return 0n; } }
+    function wordInt(data, i) {
+      var v = wordUint(data, i);
+      if (v >= (1n << 255n)) v -= (1n << 256n);
+      return v;
+    }
+    function windowLabel(tfDef) {
+      return tfDef.windowSec >= 86400 ? Math.round(tfDef.windowSec / 86400) + " hari" : Math.round(tfDef.windowSec / 3600) + " jam";
+    }
+    /* Harga USD token quote pool — untuk mengonversi harga swap (dalam token quote) ke USD. */
+    function chartQuoteUsd(chain, p) {
+      var qAddr = ((p.quoteToken && p.quoteToken.address) || "").toLowerCase();
+      var qSym = ((p.quoteToken && p.quoteToken.symbol) || "").toUpperCase();
+      if (!qAddr || qAddr === ZERO_ADDR || qAddr === (chain.wrapped || "").toLowerCase() || qAddr === SOL_MINT.toLowerCase()) {
+        return nativeUsdPrice(chain);
+      }
+      return pairsForAddresses([p.quoteToken.address], chain.id).then(function (pairs) {
+        if (pairs.length && parseFloat(pairs[0].priceUsd)) return parseFloat(pairs[0].priceUsd);
+        if (/^(USDC|USDT|DAI|USD)$/.test(qSym)) return 1;
+        return null;
+      });
+    }
+    function priceFromSqrt(sqrtP, baseIs0, dec0, dec1) {
+      var s = Number(sqrtP) / Math.pow(2, 96);
+      var raw = s * s;   // token1 (raw) per token0 (raw)
+      if (!(raw > 0) || !isFinite(raw)) return null;
+      return baseIs0 ? raw * Math.pow(10, dec0 - dec1) : (1 / raw) * Math.pow(10, dec1 - dec0);
+    }
+    function finishTrades(trades, tfDef, quoteUsd, latestTs, protoLabel) {
+      trades.sort(function (a, b) { return a.t - b.t; });
+      var cutoff = (latestTs - tfDef.windowSec) * 1000;
+      trades = trades.filter(function (tr) { return tr.t >= cutoff && tr.price > 0 && isFinite(tr.price); });
+      if (trades.length < 2) throw new Error("hanya " + trades.length + " swap on-chain terbaca dalam " + windowLabel(tfDef) + " terakhir — belum cukup untuk menyusun candle (pool mungkin sepi atau baru dibuat)");
+      var built = tradesToCandles(trades, tfDef, quoteUsd);
+      if (built.candles.length < 2) throw new Error("swap on-chain dalam rentang ini belum cukup membentuk dua candle");
+      built.swaps = trades.length;
+      built.proto = protoLabel;
+      return built;
+    }
+    function tradesToCandles(trades, tfDef, quoteUsd) {
+      var bucketMs = tfDef.bucket * 1000;
+      var map = {}, first = null, last = null;
+      trades.forEach(function (tr) {
+        var b = Math.floor(tr.t / bucketMs) * bucketMs;
+        var usd = tr.price * quoteUsd;
+        var c = map[b];
+        if (!c) {
+          c = map[b] = { t: b, o: usd, h: usd, l: usd, c: usd, v: 0 };
+          if (first === null || b < first) first = b;
+          if (last === null || b > last) last = b;
+        }
+        if (usd > c.h) c.h = usd;
+        if (usd < c.l) c.l = usd;
+        c.c = usd;
+        c.v += tr.baseAmt * usd;
+      });
+      var out = [], prev = null;
+      for (var b = first; b <= last; b += bucketMs) {
+        if (map[b]) { out.push(map[b]); prev = map[b]; }
+        else if (prev) out.push({ t: b, o: prev.c, h: prev.c, l: prev.c, c: prev.c, v: 0 });
+      }
+      function dstr(ms) { return new Date(ms).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+      return { candles: out.slice(-300), rangeLabel: dstr(first) + " – " + dstr(last) };
+    }
+    /* Pindai eth_getLogs dari blok terbaru mundur sejauh jendela timeframe, berhenti lebih awal
+       bila batas swap tercapai. Ukuran chunk menyusut otomatis bila RPC membatasi rentang blok. */
+    function scanEvmLogRange(chain, filter, fromBlock, toBlock) {
+      var logs = [];
+      var chunk = filter.address ? 100000 : 30000;
+      var anyOk = false, lastErr = null;
+      function oneChunk(f, t) {
+        var q = { fromBlock: "0x" + f.toString(16), toBlock: "0x" + t.toString(16), topics: filter.topics };
+        if (filter.address) q.address = filter.address;
+        return evmRpc(chain, "eth_getLogs", [q]);
+      }
+      function walk(t) {
+        if (t < fromBlock || logs.length >= OC_SWAP_CAP) return Promise.resolve();
+        var f = Math.max(fromBlock, t - chunk + 1);
+        return oneChunk(f, t).then(function (res) {
+          anyOk = true;
+          if (Array.isArray(res) && res.length) logs = res.concat(logs);
+          return walk(f - 1);
+        }).catch(function (e) {
+          lastErr = e;
+          var msg = String((e && e.message) || "");
+          if (/range|too many|limit|exceed|timeout|413/i.test(msg) && chunk > 2000) {
+            chunk = Math.max(2000, Math.floor(chunk / 4));
+            return walk(t);
+          }
+          return walk(f - 1);
+        });
+      }
+      return walk(toBlock).then(function () {
+        if (!anyOk && lastErr) throw new Error("RPC " + chain.name + " tidak menjawab permintaan log swap (" + ((lastErr && lastErr.message) || "koneksi gagal") + ")");
+        return logs;
+      });
+    }
+    function scanEvmLogs(chain, filter, tfDef) {
+      return evmRpc(chain, "eth_blockNumber", []).then(function (latestHex) {
+        var latest = hexNum(latestHex);
+        return Promise.all([
+          evmRpc(chain, "eth_getBlockByNumber", ["0x" + latest.toString(16), false]),
+          evmRpc(chain, "eth_getBlockByNumber", ["0x" + Math.max(0, latest - 5000).toString(16), false])
+        ]).then(function (blks) {
+          var lt = blks[0] && blks[0].timestamp ? hexNum(blks[0].timestamp) : Math.floor(Date.now() / 1000);
+          var ot = blks[1] && blks[1].timestamp ? hexNum(blks[1].timestamp) : lt - 5000;
+          var blockSec = (lt - ot) / 5000;
+          if (!(blockSec > 0.01)) blockSec = 0.25;
+          var fromBlock = Math.max(0, Math.floor(latest - (tfDef.windowSec / blockSec) * 1.15));
+          return scanEvmLogRange(chain, filter, fromBlock, latest).then(function (logs) {
+            return { logs: logs.slice(-OC_SWAP_CAP), latestTs: lt };
+          });
+        });
+      });
+    }
+    /* Timestamp per swap: pakai blockTimestamp dari log bila RPC menyediakannya; bila tidak,
+       ambil timestamp ±25 blok jangkar yang memuat swap lalu interpolasi linier per nomor blok
+       (blok chain cepat seperti Robinhood/Elysium nyaris beraturan, jadi galatnya detik). */
+    function attachEvmTimestamps(chain, logs) {
+      var haveTs = logs.length > 0 && logs.every(function (lg) { return lg.blockTimestamp && hexNum(lg.blockTimestamp) > 0; });
+      if (haveTs) {
+        logs.forEach(function (lg) { lg.ts = hexNum(lg.blockTimestamp) * 1000; });
+        return Promise.resolve(logs);
+      }
+      var seen = {}, blocks = [];
+      logs.forEach(function (lg) { var b = hexNum(lg.blockNumber); if (!seen[b]) { seen[b] = 1; blocks.push(b); } });
+      blocks.sort(function (a, b) { return a - b; });
+      if (!blocks.length) return Promise.resolve(logs);
+      var anchors = [], step = Math.max(1, Math.floor(blocks.length / 24));
+      for (var i = 0; i < blocks.length; i += step) anchors.push(blocks[i]);
+      if (anchors[anchors.length - 1] !== blocks[blocks.length - 1]) anchors.push(blocks[blocks.length - 1]);
+      return Promise.all(anchors.map(function (b) {
+        return evmRpc(chain, "eth_getBlockByNumber", ["0x" + b.toString(16), false]).then(function (blk) {
+          return { b: b, ts: blk && blk.timestamp ? hexNum(blk.timestamp) * 1000 : null };
+        }).catch(function () { return { b: b, ts: null }; });
+      })).then(function (pts) {
+        pts = pts.filter(function (x) { return x.ts != null; }).sort(function (a, b) { return a.b - b.b; });
+        if (!pts.length) throw new Error("timestamp blok tidak bisa dibaca dari RPC " + chain.name);
+        function tsOf(b) {
+          if (b <= pts[0].b) return pts[0].ts;
+          for (var i = 1; i < pts.length; i++) {
+            if (b <= pts[i].b) {
+              var a = pts[i - 1], c = pts[i];
+              return c.b === a.b ? c.ts : a.ts + (c.ts - a.ts) * (b - a.b) / (c.b - a.b);
+            }
+          }
+          return pts[pts.length - 1].ts;
+        }
+        logs.forEach(function (lg) { lg.ts = tsOf(hexNum(lg.blockNumber)); });
+        return logs;
+      });
+    }
+    function parseV2Swap(lg, baseIs0, decB, decQ) {
+      var d = lg.data;
+      if (!d || d.length < 2 + 256) return null;
+      var tot0 = wordUint(d, 0) + wordUint(d, 2);
+      var tot1 = wordUint(d, 1) + wordUint(d, 3);
+      if (tot0 === 0n || tot1 === 0n) return null;
+      var baseRaw = baseIs0 ? tot0 : tot1, quoteRaw = baseIs0 ? tot1 : tot0;
+      var price = (Number(quoteRaw) / Number(baseRaw)) * Math.pow(10, decB - decQ);
+      if (!(price > 0) || !isFinite(price)) return null;
+      return { price: price, baseAmt: Number(baseRaw) / Math.pow(10, decB) };
+    }
+    function parseSqrtSwap(lg, baseIs0, dec0, dec1, decB) {
+      /* Layout data Swap Uniswap V3 & V4 sama di tiga word pertama: amount0, amount1, sqrtPriceX96. */
+      var d = lg.data;
+      if (!d || d.length < 2 + 192) return null;
+      var a0 = wordInt(d, 0), a1 = wordInt(d, 1), sqrtP = wordUint(d, 2);
+      if (sqrtP === 0n) return null;
+      var price = priceFromSqrt(sqrtP, baseIs0, dec0, dec1);
+      if (price == null) return null;
+      var baseRaw = baseIs0 ? a0 : a1;
+      return { price: price, baseAmt: Math.abs(Number(baseRaw)) / Math.pow(10, decB) };
+    }
+    function buildEvmCandles(chain, p, tfDef) {
+      var pairAddr = (p.pairAddress || "").toLowerCase();
+      return chartQuoteUsd(chain, p).then(function (quoteUsd) {
+        if (!quoteUsd) throw new Error("harga USD token quote pool ini tidak ditemukan, jadi harga swap on-chain tidak bisa dikonversi ke USD");
+        if (/^0x[0-9a-f]{64}$/.test(pairAddr)) return evmV4Trades(chain, p, tfDef, pairAddr, quoteUsd);
+        return evmPairTrades(chain, p, tfDef, pairAddr, quoteUsd);
+      });
+    }
+    function evmPairTrades(chain, p, tfDef, pairAddr, quoteUsd) {
+      return Promise.all([evmCall(chain, pairAddr, "0x0dfe1681"), evmCall(chain, pairAddr, "0xd21220a7")]).then(function (res) {
+        var t0 = "0x" + String(res[0] || "").slice(-40).toLowerCase();
+        var t1 = "0x" + String(res[1] || "").slice(-40).toLowerCase();
+        if (!/^0x[0-9a-f]{40}$/.test(t0) || !/^0x[0-9a-f]{40}$/.test(t1)) {
+          throw new Error("alamat pair ini bukan kontrak pool standar (token0/token1 tidak terbaca dari RPC) — kemungkinan pool-nya dikelola terpusat oleh launchpad (mis. PoolManager) yang tidak membuka log swap per-pair secara publik");
+        }
+        var baseAddr = (p.baseToken.address || "").toLowerCase();
+        var baseIs0 = baseAddr === t0;
+        if (!baseIs0 && baseAddr !== t1) throw new Error("token pada pair ini tidak cocok dengan kontrak pool-nya");
+        var quoteAddr = ((p.quoteToken && p.quoteToken.address) || "").toLowerCase();
+        var decQuoteP = quoteAddr === ZERO_ADDR ? Promise.resolve(18) : ensureEvmDecimals(chain, p.quoteToken.address);
+        return Promise.all([ensureEvmDecimals(chain, p.baseToken.address), decQuoteP]).then(function (decs) {
+          var decB = decs[0], decQ = decs[1];
+          var dec0 = baseIs0 ? decB : decQ, dec1 = baseIs0 ? decQ : decB;
+          return evmCall(chain, pairAddr, "0x0902f1ac").then(function (hex) {
+            return hex && hex.length >= 194 ? "v2" : "v3";
+          }).catch(function () { return "v3"; }).then(function (proto) {
+            var filter = { address: pairAddr, topics: [proto === "v2" ? V2_SWAP_TOPIC : V3_SWAP_TOPIC] };
+            return scanEvmLogs(chain, filter, tfDef).then(function (scan) {
+              return attachEvmTimestamps(chain, scan.logs).then(function (logs) {
+                var trades = [];
+                logs.forEach(function (lg) {
+                  var tr = proto === "v2" ? parseV2Swap(lg, baseIs0, decB, decQ) : parseSqrtSwap(lg, baseIs0, dec0, dec1, decB);
+                  if (tr && lg.ts) { tr.t = lg.ts; trades.push(tr); }
+                });
+                return finishTrades(trades, tfDef, quoteUsd, scan.latestTs, proto === "v2" ? "Uniswap V2" : "Uniswap V3");
+              });
+            });
+          });
+        });
+      });
+    }
+    function evmV4Trades(chain, p, tfDef, poolId, quoteUsd) {
+      var baseAddr = (p.baseToken.address || "").toLowerCase();
+      var quoteAddr = ((p.quoteToken && p.quoteToken.address) || "").toLowerCase();
+      var baseIs0 = BigInt(baseAddr || "0x0") < BigInt(quoteAddr || "0x0");
+      var decBaseP = baseAddr === ZERO_ADDR ? Promise.resolve(18) : ensureEvmDecimals(chain, p.baseToken.address);
+      var decQuoteP = quoteAddr === ZERO_ADDR ? Promise.resolve(18) : ensureEvmDecimals(chain, p.quoteToken.address);
+      return Promise.all([decBaseP, decQuoteP]).then(function (decs) {
+        var decB = decs[0], decQ = decs[1];
+        var filter = { topics: [V4_SWAP_TOPIC, poolId] };
+        if (V4_MANAGERS[chain.id]) filter.address = V4_MANAGERS[chain.id];
+        return scanEvmLogs(chain, filter, tfDef).then(function (scan) {
+          return attachEvmTimestamps(chain, scan.logs).then(function (logs) {
+            function build(bIs0) {
+              var d0 = bIs0 ? decB : decQ, d1 = bIs0 ? decQ : decB;
+              var out = [];
+              logs.forEach(function (lg) {
+                var tr = parseSqrtSwap(lg, bIs0, d0, d1, decB);
+                if (tr && lg.ts) { tr.t = lg.ts; out.push(tr); }
+              });
+              return out.sort(function (a, b) { return a.t - b.t; });
+            }
+            var trades = build(baseIs0);
+            var ref = parseFloat(p.priceUsd);
+            if (ref && trades.length) {
+              var lastUsd = trades[trades.length - 1].price * quoteUsd;
+              if (!(lastUsd / ref >= 0.05 && lastUsd / ref <= 20)) {
+                var flipped = build(!baseIs0);
+                var fUsd = flipped.length ? flipped[flipped.length - 1].price * quoteUsd : 0;
+                if (fUsd && fUsd / ref >= 0.05 && fUsd / ref <= 20) trades = flipped;
+                else throw new Error("harga yang dihitung dari log swap PoolManager tidak cocok dengan harga pasar terakhir token ini, jadi grafik tidak ditampilkan daripada memakai skala harga yang salah");
+              }
+            }
+            return finishTrades(trades, tfDef, quoteUsd, scan.latestTs, "Uniswap V4 (PoolManager)");
+          });
+        });
+      });
+    }
+    /* Solana: harga swap pool dibaca dari perubahan saldo vault token base & quote pada
+       transaksi-transaksi pool (getSignaturesForAddress + getTransaction via RPC, pola yang
+       sama dengan Wallet Tracker). Dibatasi 96 transaksi terakhir dalam jendela timeframe. */
+    function solPoolTrade(p, tx) {
+      if (!tx || !tx.meta || tx.meta.err || !tx.blockTime) return null;
+      function maxDelta(mint) {
+        var byAcct = {};
+        function apply(list, sign) {
+          (list || []).forEach(function (b, i) {
+            if (b.mint !== mint) return;
+            var ui = (b.uiTokenAmount && b.uiTokenAmount.uiAmount) || 0;
+            var key = b.accountIndex != null ? b.accountIndex : i;
+            byAcct[key] = (byAcct[key] || 0) + sign * ui;
+          });
+        }
+        apply(tx.meta.preTokenBalances, -1);
+        apply(tx.meta.postTokenBalances, 1);
+        var best = 0;
+        Object.keys(byAcct).forEach(function (k) { if (Math.abs(byAcct[k]) > Math.abs(best)) best = byAcct[k]; });
+        return best;
+      }
+      var db = maxDelta(p.baseToken.address), dq = maxDelta(p.quoteToken.address);
+      if (!db || !dq) return null;
+      return { t: tx.blockTime * 1000, price: Math.abs(dq) / Math.abs(db), baseAmt: Math.abs(db) };
+    }
+    function buildSolanaCandles(p, tfDef) {
+      var chain = CHAIN_MAP.solana;
+      return chartQuoteUsd(chain, p).then(function (quoteUsd) {
+        if (!quoteUsd) throw new Error("harga USD token quote pool ini tidak ditemukan, jadi harga swap on-chain tidak bisa dikonversi ke USD");
+        return rpcCall("getSignaturesForAddress", [p.pairAddress, { limit: 1000 }]).then(function (sigs) {
+          var cutoff = Math.floor(Date.now() / 1000) - tfDef.windowSec;
+          var list = (sigs || []).filter(function (s) { return !s.err && s.blockTime && s.blockTime >= cutoff; }).slice(0, 96);
+          if (list.length < 2) throw new Error("hanya " + list.length + " transaksi pool terbaca dalam " + windowLabel(tfDef) + " terakhir — belum cukup untuk menyusun candle");
+          var txs = [];
+          var chainP = Promise.resolve();
+          for (var i = 0; i < list.length; i += 8) {
+            (function (chunk) {
+              chainP = chainP.then(function () {
+                return Promise.all(chunk.map(function (sg) {
+                  return rpcCall("getTransaction", [sg.signature, { encoding: "jsonParsed", maxSupportedTransactionVersion: 0 }]).catch(function () { return null; });
+                })).then(function (rs) { txs = txs.concat(rs); });
+              });
+            })(list.slice(i, i + 8));
+          }
+          return chainP.then(function () {
+            var trades = [];
+            txs.forEach(function (tx) { var tr = solPoolTrade(p, tx); if (tr) trades.push(tr); });
+            return finishTrades(trades, tfDef, quoteUsd, Math.floor(Date.now() / 1000), "transaksi pool via RPC Solana");
+          });
+        });
       });
     }
     function smaArr(candles, n) {
