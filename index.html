@@ -409,6 +409,39 @@
       .launch-status.err { background: var(--bahaya-bg); color: var(--bahaya); }
       .launch-status.ok { background: var(--aman-bg); color: var(--aman); }
       .launch-status a { font-weight: 800; }
+      /* ---------- Launchpad ala Tendies: hero, mode reward, fee split, daftar launch ---------- */
+      .lp-hero { display: grid; gap: 12px; margin-bottom: 16px; }
+      @media (min-width: 900px) { .lp-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); } }
+      .lp-hero-main { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+      .lp-hero-main h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-family: "Sora", sans-serif; }
+      .lp-hero-main p { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 580px; }
+      .lp-hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .lp-hero-stats .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 15px; box-shadow: var(--shadow-sm); }
+      .soon-tag { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; background: var(--waspada-bg); color: var(--waspada); vertical-align: 2px; margin-left: 6px; white-space: nowrap; }
+      .mode-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 640px) { .mode-grid { grid-template-columns: 1fr 1fr; } }
+      .mode-opt { text-align: left; border: 1.5px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 11px 13px; cursor: pointer; font-family: inherit; min-height: 2.75rem; }
+      .mode-opt .mo-t { display: block; font-weight: 800; font-size: 14px; color: var(--ink); }
+      .mode-opt .mo-d { display: block; font-size: 12.5px; color: var(--ink-2); font-weight: 600; margin-top: 3px; line-height: 1.45; }
+      .mode-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+      .mode-opt[aria-pressed="true"] .mo-t { color: var(--accent-strong); }
+      .fee-block + .fee-block { margin-top: 18px; }
+      .fee-block .fee-t { font-weight: 800; font-size: 14px; margin-bottom: 2px; }
+      .fee-rows { display: grid; }
+      .fee-row { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+      .fee-row:last-child { border-bottom: 0; }
+      .fee-row .fk { color: var(--ink-2); }
+      .fee-row .fv { font-family: "IBM Plex Mono", monospace; font-weight: 600; text-align: right; }
+      .lp-rows { display: grid; gap: 10px; }
+      .lp-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+      .lp-row .lp-ic { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-family: "Sora", sans-serif; font-weight: 800; font-size: 13px; color: var(--accent); overflow: hidden; }
+      .lp-row .lp-ic img { width: 100%; height: 100%; object-fit: cover; }
+      .lp-row .lp-main { flex: 1 1 190px; min-width: 0; }
+      .lp-row .lp-name { font-weight: 800; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lp-row .lp-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+      .lp-row .lp-prog { flex: 1 1 180px; min-width: 160px; }
+      .lp-row .lp-prog .factor-top { font-size: 11.5px; color: var(--ink-2); }
+      .lp-row .lp-acts { display: flex; gap: 7px; flex: none; flex-wrap: wrap; }
       .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
       .steps li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
       .steps li:last-child { border-bottom: 0; }
@@ -747,7 +780,7 @@
         <div class="view-nav" role="group" aria-label="Switch view">
           <button type="button" id="navPasar" aria-pressed="true">Market</button>
           <button type="button" id="navTrenches" aria-pressed="false">Trenches</button>
-          <button type="button" id="navLaunch" aria-pressed="false">Launch Token</button>
+          <button type="button" id="navLaunch" aria-pressed="false">Launchpad</button>
           <button type="button" id="navDompet" aria-pressed="false">Wallet Tracker</button>
           <button type="button" id="navSosial" aria-pressed="false">Social Feed</button>
           <button type="button" id="navTape" aria-pressed="false">Live Tape</button>
@@ -798,6 +831,18 @@
     </div>
 
     <section class="launch-wrap" id="launchView" aria-label="Launch a new token">
+      <div class="lp-hero">
+        <div class="lp-hero-main">
+          <h1>Tapis Launchpad</h1>
+          <p>Launch a token on a bonding curve — free to launch, no presale, no hidden team allocation. Pick a reward mode, make the creator first buy inside the same transaction, and watch the curve fill toward graduation.</p>
+        </div>
+        <div class="lp-hero-stats">
+          <div class="stat"><div class="k">Launch fee</div><div class="v">Free</div></div>
+          <div class="stat"><div class="k">Creator first buy</div><div class="v">Min 0.1 SOL</div></div>
+          <div class="stat"><div class="k">Creator cap</div><div class="v">Max 10% of supply</div></div>
+          <div class="stat"><div class="k">Graduation</div><div class="v">±$69K market cap</div></div>
+        </div>
+      </div>
       <div class="launch-chain-row">
         <span class="strip-label">Launch chain</span>
         <div class="chain-chips" id="launchChainChips" role="group" aria-label="Pick launch chain"></div>
@@ -852,18 +897,37 @@
               <input type="url" id="lnWebsite" placeholder="https://…" autocomplete="off" />
             </div>
             <div class="fld">
-              <label>Initial buy (dev buy)</label>
+              <label>Quote pair</label>
               <div class="amt-row" style="margin-top:0">
-                <button type="button" class="amt-chip" data-devbuy="0" aria-pressed="false">0 SOL</button>
+                <button type="button" class="amt-chip" data-quote="SOL" aria-pressed="true">SOL</button>
+                <button type="button" class="amt-chip" data-quote="USDC" aria-pressed="false">USDC</button>
+              </div>
+              <div class="hint" id="lnQuoteHint">Your token trades against SOL on the curve. USDC pairs arrive with the Tapis launchpad program — selecting USDC records your preference only.</div>
+            </div>
+            <div class="fld">
+              <label>Reward mode <span class="soon-tag">Tapis program · coming soon</span></label>
+              <div class="mode-grid" role="group" aria-label="Reward mode">
+                <button type="button" class="mode-opt" data-mode="dividend" aria-pressed="false"><span class="mo-t">Dividend</span><span class="mo-d">The reward share of trading fees is paid out pro-rata to holders, in SOL.</span></button>
+                <button type="button" class="mode-opt" data-mode="buyback" aria-pressed="false"><span class="mo-t">Buyback &amp; Burn</span><span class="mo-d">The reward share automatically market-buys the token and burns it, shrinking supply.</span></button>
+                <button type="button" class="mode-opt" data-mode="treasury" aria-pressed="false"><span class="mo-t">Treasury</span><span class="mo-d">The reward share accumulates in a project treasury wallet for development &amp; marketing.</span></button>
+                <button type="button" class="mode-opt" data-mode="creator" aria-pressed="true"><span class="mo-t">Creator</span><span class="mo-d">The reward share goes straight to you, the creator — the mode that matches today's pump.fun creator fee.</span></button>
+              </div>
+              <div class="hint">Picked once at launch and locked forever for that token. Honest note: reward modes are enforced by the Tapis launchpad program, which is <b>not deployed yet</b>. Launches today run on pump.fun, where the fee that actually applies is the pump.fun creator fee (0.30% of trades, paid to the creator). Your chosen mode is saved with your launch and takes effect when the program goes live — it does not change today's fees.</div>
+            </div>
+            <div class="fld">
+              <label>Creator first buy (required)</label>
+              <div class="amt-row" style="margin-top:0">
                 <button type="button" class="amt-chip" data-devbuy="0.1" aria-pressed="true">0.1 SOL</button>
                 <button type="button" class="amt-chip" data-devbuy="0.5" aria-pressed="false">0.5 SOL</button>
                 <button type="button" class="amt-chip" data-devbuy="1" aria-pressed="false">1 SOL</button>
+                <button type="button" class="amt-chip" data-devbuy="2" aria-pressed="false">2 SOL</button>
               </div>
               <div class="amt-input">
                 <input id="lnBuyAmt" type="text" inputmode="decimal" placeholder="0.0" value="0.1" aria-label="Initial buy amount in SOL" />
                 <span class="unit">SOL</span>
               </div>
               <div class="hint" id="lnBuyEst">Curve estimate: —</div>
+              <div class="hint">Minimum 0.1 SOL, executed inside the same transaction as the launch itself, and capped at 10% of total supply. Tapis estimates your share from the curve before you sign and blocks amounts outside those bounds.</div>
             </div>
             <div class="fld">
               <div class="toggle-row">
@@ -916,6 +980,36 @@
                 <li><span class="check-ic ok">3</span><span><b>Graduates to PumpSwap.</b> When the curve fills (±85 SOL raised, market cap around $69K), the 200M reserve tokens + the SOL raised automatically become a liquidity pool on PumpSwap and the LP is burned — after that the free market sets the price and swaps route through Jupiter like any other trading app.</span></li>
                 <li><span class="check-ic ok">4</span><span><b>You hold the keys.</b> The mint is created from your wallet; the initial buy lands in your wallet. No one can withdraw funds or change the supply afterwards.</span></li>
               </ul>
+            </div>
+          </div>
+
+          <div class="launch-card">
+            <div class="lc-head">
+              <h2 style="font-size:18px">Fees &amp; reward split</h2>
+              <p>Two regimes, shown side by side: the fees that actually apply to a launch today, and the Tapis program split that applies once the program ships.</p>
+            </div>
+            <div style="padding:14px 20px 20px">
+              <div class="fee-block">
+                <div class="fee-t">Today — launches via pump.fun <span class="lbl-tag smart">live</span></div>
+                <div class="fee-rows">
+                  <div class="fee-row"><span class="fk">Launch fee</span><span class="fv">Free</span></div>
+                  <div class="fee-row"><span class="fk">Creator fee</span><span class="fv">0.30% of trades → creator</span></div>
+                  <div class="fee-row"><span class="fk">Reward mode</span><span class="fv">Recorded, not enforced yet</span></div>
+                  <div class="fee-row"><span class="fk">Quote pair</span><span class="fv">SOL only</span></div>
+                </div>
+              </div>
+              <div class="fee-block">
+                <div class="fee-t">Tapis launchpad program <span class="soon-tag">coming soon</span></div>
+                <div class="fee-rows">
+                  <div class="fee-row"><span class="fk">Fee on the curve</span><span class="fv">2%</span></div>
+                  <div class="fee-row"><span class="fk">Fee after graduation</span><span class="fv">1.5%</span></div>
+                  <div class="fee-row"><span class="fk">→ Reward engine (your mode)</span><span class="fv">70%</span></div>
+                  <div class="fee-row"><span class="fk">→ Tapis team</span><span class="fv">15%</span></div>
+                  <div class="fee-row"><span class="fk">→ Buyback &amp; burn</span><span class="fv">15%</span></div>
+                  <div class="fee-row"><span class="fk">Quote pairs</span><span class="fv">SOL · USDC</span></div>
+                </div>
+              </div>
+              <p class="sub" style="margin-top:12px">The program is not deployed yet, so Tapis charges nothing of its own today — every launch uses the live pump.fun path above, and reward-mode payouts start only when the program goes live.</p>
             </div>
           </div>
 
@@ -1016,6 +1110,26 @@
               <ol class="steps" id="evStepsList"></ol>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:18px;margin-top:18px">
+        <div class="launch-card">
+          <div class="lc-head">
+            <h2 style="font-size:18px">Your launches</h2>
+            <p>Tokens launched from this browser, tracked live — market cap and progress toward the ±$69K graduation point for curve tokens.</p>
+          </div>
+          <div style="padding:12px 20px 20px"><div class="lp-rows" id="myLaunches"><div class="list-msg">Loading…</div></div></div>
+        </div>
+        <div class="launch-card">
+          <div class="lc-head" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1 1 260px;min-width:0">
+              <h2 style="font-size:18px">Fresh on the curve</h2>
+              <p>The newest Solana launches right now, live from DexScreener. The bar shows market cap progress toward graduation (±$69K); graduated tokens have already moved to PumpSwap/Raydium.</p>
+            </div>
+            <button class="mini-btn" type="button" id="lpFreshRefresh">Refresh list</button>
+          </div>
+          <div style="padding:12px 20px 20px"><div class="lp-rows" id="freshLaunches"><div class="list-msg">Loading the newest launches…</div></div></div>
         </div>
       </div>
     </section>
@@ -1653,7 +1767,7 @@
       wallet: { provider: null, pubkey: null, solBal: null, tokenBal: {} },
       evmWallet: { address: null, nativeBal: null, tokenBal: {} },
       trade: { side: "buy", amount: "", sellPct: 100, slippage: 100, quote: null, busy: false, tpPct: null, slPct: null, trailOn: false, trailPct: 10, tpslPct: 100, ladderRungs: [{ pct: 25, mult: 2 }, { pct: 25, mult: 3 }, { pct: 50, mult: 5 }], ladderArm: false },
-      launch: { devBuy: 0.1, slippage: 10, imgFile: null, busy: false, lastMint: null },
+      launch: { devBuy: 0.1, slippage: 10, imgFile: null, busy: false, lastMint: null, rewardMode: "creator", quote: "SOL" },
       evLaunch: { pool: true, busy: false, lastToken: null },
       settings: { prioFee: "normal", antiMev: false, slippageBps: 100, quickSol: [0.1, 0.25, 0.5, 1], quickEvm: [0.05, 0.1, 0.25, 0.5], tpPct: 50, slPct: 20 },
       notify: { price: true, follow: true, newcoin: false, migrated: true, devsell: true },
@@ -4133,9 +4247,16 @@
       if (isNaN(amt)) amt = 0;
       state.launch.devBuy = amt;
       var est = curveEstimate(amt);
-      $("#lnBuyEst").textContent = amt > 0
-        ? "Curve estimate: ±" + fmtTokAmt(est.tokens) + " tokens for " + idNum(amt, 3) + " SOL (the curve price moves with every other transaction, the final figure follows on-chain execution)."
-        : "No initial buy: you launch the token without holding any initial supply; the first buyer enters from the curve.";
+      var estEl = $("#lnBuyEst");
+      if (amt > 0 && est.tokens > CURVE.supply * 0.10) {
+        estEl.textContent = "Over the creator cap: ±" + fmtTokAmt(est.tokens) + " tokens = ±" + idNum(est.tokens / CURVE.supply * 100, 1) + "% of total supply. The first buy is capped at 10% — lower the amount.";
+      } else if (amt > 0 && amt < 0.1) {
+        estEl.textContent = "Below the minimum: the creator first buy must be at least 0.1 SOL.";
+      } else {
+        estEl.textContent = amt > 0
+          ? "Curve estimate: ±" + fmtTokAmt(est.tokens) + " tokens for " + idNum(amt, 3) + " SOL = ±" + idNum(est.tokens / CURVE.supply * 100, 2) + "% of supply (the curve price moves with every other transaction, the final figure follows on-chain execution)."
+          : "Enter your first buy amount — minimum 0.1 SOL, executed inside the launch transaction.";
+      }
       $("#curvePct").textContent = idNum(est.pct, 2) + "%";
       $("#curveFill").style.width = Math.min(100, est.pct) + "%";
       document.querySelectorAll("[data-devbuy]").forEach(function (el) {
@@ -4163,7 +4284,7 @@
         $("#" + NAV_IDS[k]).setAttribute("aria-pressed", k === view ? "true" : "false");
       });
       document.querySelectorAll("[data-mnav]").forEach(function (el) { el.setAttribute("aria-pressed", el.getAttribute("data-mnav") === view ? "true" : "false"); });
-      if (view === "launch") renderLaunchMode();
+      if (view === "launch") { renderLaunchMode(); renderMyLaunches(); loadFreshLaunches(false); }
       if (view === "trenches") loadTrenches();
       if (view === "posisi") { renderPositionsView(); renderRules(); }
       if (view === "sosial") { renderFollowList(); renderFeed(); }
@@ -4208,6 +4329,10 @@
       if (!state.wallet.pubkey) { connectPhantom(); setLaunchStatus("Connect Phantom first, then press Launch Token again.", "info"); return; }
       var err = validateLaunch(f);
       if (err) { setLaunchStatus(err, "err"); return; }
+      if (state.launch.quote === "USDC") { setLaunchStatus("USDC pairs are not live yet — they arrive with the Tapis launchpad program. Switch the quote pair back to SOL to launch now; your USDC preference stays recorded above.", "err"); return; }
+      if (f.amt < 0.1) { setLaunchStatus("The creator first buy minimum is 0.1 SOL — on this launchpad the creator must buy in inside the launch transaction itself.", "err"); return; }
+      var estCap = curveEstimate(f.amt);
+      if (estCap.tokens > CURVE.supply * 0.10) { setLaunchStatus("That first buy comes to ±" + idNum(estCap.tokens / CURVE.supply * 100, 1) + "% of total supply — over the 10% creator cap. Lower the amount (on a fresh curve the cap binds at roughly 3.1 SOL).", "err"); return; }
       if (typeof window.solanaWeb3 === "undefined") { setLaunchStatus("Solana library failed to load — refresh the page and try again.", "err"); return; }
       L.busy = true;
       $("#launchBtn").disabled = true;
@@ -4284,6 +4409,7 @@
           $("#searchInput").value = mint;
           runSearch(mint);
         });
+        recordLaunch({ addr: mint, name: f.name, symbol: f.symbol, chainId: "solana", chainName: "Solana", kind: "curve", mode: state.launch.rewardMode, ts: Date.now() });
         toast("Token $" + f.symbol + " launched successfully");
         refreshSolBalance();
       }).catch(function (err2) {
@@ -4406,6 +4532,7 @@
           '<div class="success-ca"><span class="mono">' + esc(mintStr) + '</span><button class="icon-btn" type="button" id="copyMintBtn2" aria-label="Copy contract address">⧉</button></div>' +
           '<div style="margin-top:10px"><a href="https://solscan.io/token/' + esc(mintStr) + '" target="_blank" rel="noopener">View token on Solscan</a> · <a href="https://solscan.io/tx/' + esc(sig) + '" target="_blank" rel="noopener">Mint transaction</a></div>';
         $("#copyMintBtn2").addEventListener("click", function () { copyText(mintStr, "Contract address copied"); });
+        recordLaunch({ addr: mintStr, name: f.name, symbol: f.symbol, chainId: "solana", chainName: "Solana", kind: "spl", mode: null, ts: Date.now() });
         toast("Token $" + f.symbol + " created successfully");
         refreshSolBalance();
       }).catch(function (err3) {
@@ -4415,6 +4542,117 @@
         var msg = (err3 && err3.message) || "Fallback deploy failed.";
         if (/reject|declined|user rejected/i.test(msg)) msg = "You cancelled the signature in Phantom. No funds moved.";
         setLaunchStatus(msg, "err");
+      });
+    }
+    /* ================= Launchpad: daftar token launch (milik user + fresh dari kurva) ================= */
+    var LAUNCHES_KEY = "tapis_launches_v1";
+    var GRAD_MC = 69000;
+    var MODE_LABELS = { dividend: "Dividend", buyback: "Buyback & Burn", treasury: "Treasury", creator: "Creator" };
+    function loadMyLaunches() {
+      try { var raw = localStorage.getItem(LAUNCHES_KEY); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch (e) { return []; }
+    }
+    function recordLaunch(rec) {
+      try {
+        var arr = loadMyLaunches().filter(function (r) { return !r || r.addr !== rec.addr; });
+        arr.unshift(rec);
+        localStorage.setItem(LAUNCHES_KEY, JSON.stringify(arr.slice(0, 30)));
+      } catch (e) {}
+      renderMyLaunches();
+    }
+    function lpGraduated(addr, pair) {
+      if (!pair) return false;
+      var dex = String(pair.dexId || "").toLowerCase();
+      return /pump$/i.test(String(addr || "")) && (dex.indexOf("raydium") >= 0 || dex.indexOf("pumpswap") >= 0 || dex.indexOf("meteora") >= 0);
+    }
+    function lpPairFor(addr, pairs) {
+      var low = String(addr || "").toLowerCase();
+      for (var i = 0; i < (pairs || []).length; i++) {
+        var p = pairs[i];
+        if (p && p.baseToken && String(p.baseToken.address).toLowerCase() === low) return p;
+      }
+      return null;
+    }
+    function lpRowHtml(rec, pair) {
+      var img = pair && pair.info && pair.info.imageUrl
+        ? '<img src="' + esc(pair.info.imageUrl) + '" alt="" loading="lazy" />'
+        : esc((rec.symbol || "?").slice(0, 2).toUpperCase());
+      var mc = pair ? (pair.marketCap || pair.fdv || null) : null;
+      var graduated = lpGraduated(rec.addr, pair);
+      var pct = mc ? Math.min(100, mc / GRAD_MC * 100) : 0;
+      var status;
+      if (rec.kind === "curve") status = graduated ? '<span class="lbl-tag smart">Graduated</span>' : '<span class="lbl-tag">On the curve</span>';
+      else if (rec.kind === "spl") status = '<span class="lbl-tag">SPL · no pool yet</span>';
+      else status = '<span class="lbl-tag">' + esc(rec.chainName || "EVM") + (rec.kind === "pool" ? " · pool live" : " · deploy only") + "</span>";
+      var prog = rec.kind === "curve"
+        ? '<div class="lp-prog"><div class="factor-top"><span>MC ' + (mc ? fmtUsd(mc) : "—") + ' / ±$69K</span><span class="pts">' + (mc ? idNum(pct, 1) + "%" : "—") + '</span></div><div class="prog"><div class="prog-fill" style="width:' + pct + '%"></div></div></div>'
+        : '<div class="lp-prog"><div class="factor-top"><span>Market cap</span><span class="pts">' + (mc ? fmtUsd(mc) : "—") + "</span></div></div>";
+      return '<div class="lp-row">' +
+        '<div class="lp-ic">' + img + "</div>" +
+        '<div class="lp-main"><div class="lp-name">$' + esc(rec.symbol || "?") + (rec.name ? " · " + esc(rec.name) : "") + "</div>" +
+        '<div class="lp-sub">' + esc(rec.chainName || "") + (rec.mode ? " · Reward: " + esc(MODE_LABELS[rec.mode] || rec.mode) : "") + (rec.ts ? " · " + timeAgo(rec.ts) : "") + "</div>" +
+        '<div style="margin-top:5px">' + status + "</div></div>" +
+        prog +
+        '<div class="lp-acts"><button class="mini-btn" type="button" data-lp-open="' + esc(rec.chainId) + ":" + esc(rec.addr) + '">Trade</button>' +
+        '<button class="mini-btn" type="button" data-lp-copy="' + esc(rec.addr) + '">Copy CA</button></div>' +
+        "</div>";
+    }
+    function bindLpRowActs(box) {
+      if (!box) return;
+      box.querySelectorAll("[data-lp-open]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var raw = el.getAttribute("data-lp-open");
+          var cid = raw.slice(0, raw.indexOf(":"));
+          var addr = raw.slice(raw.indexOf(":") + 1);
+          if (state.chain !== cid) setChain(cid);
+          setView("pasar");
+          $("#searchInput").value = addr;
+          runSearch(addr);
+        });
+      });
+      box.querySelectorAll("[data-lp-copy]").forEach(function (el) {
+        el.addEventListener("click", function () { copyText(el.getAttribute("data-lp-copy"), "Contract address copied"); });
+      });
+    }
+    function renderMyLaunches() {
+      var box = $("#myLaunches");
+      if (!box) return;
+      var arr = loadMyLaunches();
+      if (!arr.length) {
+        box.innerHTML = '<div class="list-msg"><div class="big">No launches from this browser yet</div><div>Tokens you launch with the form above appear here with live market cap and graduation progress.</div></div>';
+        return;
+      }
+      var byChain = {};
+      arr.forEach(function (r) { if (r && r.addr && r.chainId) (byChain[r.chainId] = byChain[r.chainId] || []).push(r.addr); });
+      var jobs = Object.keys(byChain).map(function (cid) { return pairsForAddresses(byChain[cid], cid); });
+      Promise.all(jobs).then(function (results) {
+        var pairs = [];
+        results.forEach(function (r) { pairs = pairs.concat(r); });
+        box.innerHTML = arr.map(function (r) { return lpRowHtml(r, lpPairFor(r.addr, pairs)); }).join("");
+        bindLpRowActs(box);
+      }).catch(function () {
+        box.innerHTML = arr.map(function (r) { return lpRowHtml(r, null); }).join("");
+        bindLpRowActs(box);
+      });
+    }
+    var lpFreshAt = 0, lpFreshBusy = false;
+    function loadFreshLaunches(force) {
+      var box = $("#freshLaunches");
+      if (!box || lpFreshBusy) return;
+      if (!force && lpFreshAt && Date.now() - lpFreshAt < 60000) return;
+      if (force) delete state.feedRaw.baru;
+      lpFreshBusy = true;
+      loadDexPairs("baru", "solana").then(function (pairs) {
+        lpFreshBusy = false;
+        lpFreshAt = Date.now();
+        pairs = (pairs || []).slice().sort(function (a, b) { return (b.pairCreatedAt || 0) - (a.pairCreatedAt || 0); }).slice(0, 12);
+        if (!pairs.length) { box.innerHTML = '<div class="list-msg">No fresh launches readable right now — press Refresh list to try again.</div>'; return; }
+        box.innerHTML = pairs.map(function (p) {
+          return lpRowHtml({ addr: p.baseToken.address, name: p.baseToken.name, symbol: p.baseToken.symbol, chainId: "solana", chainName: "Solana", kind: "curve", mode: null, ts: p.pairCreatedAt }, p);
+        }).join("");
+        bindLpRowActs(box);
+      }).catch(function () {
+        lpFreshBusy = false;
+        box.innerHTML = '<div class="list-msg"><div class="big">Fresh launches could not be loaded</div><div>DexScreener is not responding. Check your connection, then press Refresh list.</div></div>';
       });
     }
     function bindLaunchEvents() {
@@ -4453,6 +4691,23 @@
           document.querySelectorAll("[data-lslip]").forEach(function (x) { x.setAttribute("aria-pressed", x === el ? "true" : "false"); });
         });
       });
+      document.querySelectorAll("[data-mode]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          state.launch.rewardMode = el.getAttribute("data-mode");
+          document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", x === el ? "true" : "false"); });
+        });
+      });
+      document.querySelectorAll("[data-quote]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          state.launch.quote = el.getAttribute("data-quote");
+          document.querySelectorAll("[data-quote]").forEach(function (x) { x.setAttribute("aria-pressed", x === el ? "true" : "false"); });
+          $("#lnQuoteHint").textContent = state.launch.quote === "USDC"
+            ? "USDC pairs arrive with the Tapis launchpad program (coming soon). While USDC is selected, Launch stops with an explanation instead of silently pairing your token with SOL."
+            : "Your token trades against SOL on the curve. USDC pairs arrive with the Tapis launchpad program — selecting USDC records your preference only.";
+        });
+      });
+      var lpRef = $("#lpFreshRefresh");
+      if (lpRef) lpRef.addEventListener("click", function () { loadFreshLaunches(true); });
       $("#lnBuyAmt").addEventListener("input", updateCurveUi);
       updateCurveUi();
     }
@@ -4696,6 +4951,7 @@
         S.busy = false;
         $("#evLaunchBtn").disabled = false;
         refreshEvmBalance();
+        recordLaunch({ addr: tokenAddr, name: f.name, symbol: f.symbol, chainId: chain.id, chainName: chain.name, kind: wantPool ? "pool" : "deploy", mode: null, ts: Date.now() });
         var dexLine = wantPool
           ? "<b>The " + esc(L.dex) + " liquidity pool is created</b> and funded — your token can now be bought/sold publicly. The LP tokens/position are in your wallet (not locked automatically)."
           : (L.kind === "deployonly" ? "The token has no pool yet (see the Elysium note above) — the token is valid & the entire supply is in your wallet." : "You chose to deploy without a pool — the entire supply is in your wallet; create a pool anytime via the " + esc(L.dex || "DEX") + " router.");
